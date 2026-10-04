@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function updateSession(request: NextRequest) {
@@ -12,28 +12,38 @@ export async function updateSession(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(
+          cookiesToSet: {
+            name: string;
+            value: string;
+            options?: CookieOptions;
+          }[]
+        ) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           );
+
           response = NextResponse.next({ request });
+
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options)
           );
-        }
-      }
+        },
+      },
     }
   );
 
   const {
-    data: { user }
+    data: { user },
   } = await supabase.auth.getUser();
 
   const url = request.nextUrl;
+
   const isAuthPage =
     url.pathname.startsWith("/login") ||
     url.pathname.startsWith("/register") ||
     url.pathname.startsWith("/forgot-password");
+
   const isAdminArea = url.pathname.startsWith("/admin");
   const isDashArea = url.pathname.startsWith("/dashboard");
 
@@ -54,6 +64,10 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(new URL("/login", url));
     }
 
+    if (profile.status === "suspended") {
+      return NextResponse.redirect(new URL("/login", url));
+    }
+
     if (isAdminArea && profile.role !== "admin") {
       return NextResponse.redirect(new URL("/dashboard", url));
     }
@@ -70,7 +84,9 @@ export async function updateSession(request: NextRequest) {
       .select("role")
       .eq("id", user.id)
       .single();
+
     const dest = profile?.role === "admin" ? "/admin" : "/dashboard";
+
     return NextResponse.redirect(new URL(dest, url));
   }
 
