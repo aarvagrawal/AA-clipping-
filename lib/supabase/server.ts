@@ -1,7 +1,4 @@
-import {
-  createServerClient,
-  type CookieOptions,
-} from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
 export function createClient() {
@@ -29,7 +26,7 @@ export function createClient() {
             });
           } catch {
             // Server Components cannot set cookies.
-            // Middleware handles cookie refresh.
+            // Middleware handles session refresh.
           }
         },
       },
