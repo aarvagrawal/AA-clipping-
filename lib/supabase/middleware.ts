@@ -2,93 +2,103 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function updateSession(request: NextRequest) {
-  let response = NextResponse.next({ request });
+let response = NextResponse.next({ request });
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(
-          cookiesToSet: {
-            name: string;
-            value: string;
-            options?: CookieOptions;
-          }[]
-        ) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          );
+const supabase = createServerClient(
+process.env.NEXT_PUBLIC_SUPABASE_URL!,
+process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+{
+cookies: {
+getAll() {
+return request.cookies.getAll();
+},
 
-          response = NextResponse.next({ request });
+```
+    setAll(
+      cookiesToSet: {
+        name: string;
+        value: string;
+        options: CookieOptions;
+      }[]
+    ) {
+      cookiesToSet.forEach(({ name, value }) => {
+        request.cookies.set(name, value);
+      });
 
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
+      response = NextResponse.next({ request });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+      cookiesToSet.forEach(({ name, value, options }) => {
+        response.cookies.set(name, value, options);
+      });
+    },
+  },
+}
+```
 
-  const url = request.nextUrl;
+);
 
-  const isAuthPage =
-    url.pathname.startsWith("/login") ||
-    url.pathname.startsWith("/register") ||
-    url.pathname.startsWith("/forgot-password");
+const {
+data: { user },
+} = await supabase.auth.getUser();
 
-  const isAdminArea = url.pathname.startsWith("/admin");
-  const isDashArea = url.pathname.startsWith("/dashboard");
+const url = request.nextUrl;
 
-  // Unauthenticated user hitting protected areas → login
-  if (!user && (isAdminArea || isDashArea)) {
-    return NextResponse.redirect(new URL("/login", url));
-  }
+const isAuthPage =
+url.pathname.startsWith("/login") ||
+url.pathname.startsWith("/register") ||
+url.pathname.startsWith("/forgot-password");
 
-  // Authenticated user in a protected area → check role
-  if (user && (isAdminArea || isDashArea)) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role,status")
-      .eq("id", user.id)
-      .single();
+const isAdminArea = url.pathname.startsWith("/admin");
+const isDashArea = url.pathname.startsWith("/dashboard");
 
-    if (!profile) {
-      return NextResponse.redirect(new URL("/login", url));
-    }
+// Unauthenticated user hitting protected areas → login
+if (!user && (isAdminArea || isDashArea)) {
+return NextResponse.redirect(new URL("/login", url));
+}
 
-    if (profile.status === "suspended") {
-      return NextResponse.redirect(new URL("/login", url));
-    }
+// Authenticated user in a protected area → check role
+if (user && (isAdminArea || isDashArea)) {
+const { data: profile } = await supabase
+.from("profiles")
+.select("role,status")
+.eq("id", user.id)
+.single();
 
-    if (isAdminArea && profile.role !== "admin") {
-      return NextResponse.redirect(new URL("/dashboard", url));
-    }
+```
+if (!profile) {
+  return NextResponse.redirect(new URL("/login", url));
+}
 
-    if (isDashArea && profile.role === "admin") {
-      return NextResponse.redirect(new URL("/admin", url));
-    }
-  }
+if (profile.status === "suspended") {
+  return NextResponse.redirect(new URL("/login", url));
+}
 
-  // Authenticated user trying to hit login/register → send home
-  if (user && isAuthPage) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
+if (isAdminArea && profile.role !== "admin") {
+  return NextResponse.redirect(new URL("/dashboard", url));
+}
 
-    const dest = profile?.role === "admin" ? "/admin" : "/dashboard";
+if (isDashArea && profile.role === "admin") {
+  return NextResponse.redirect(new URL("/admin", url));
+}
+```
 
-    return NextResponse.redirect(new URL(dest, url));
-  }
+}
 
-  return response;
+// Authenticated user trying to hit login/register → send home
+if (user && isAuthPage) {
+const { data: profile } = await supabase
+.from("profiles")
+.select("role")
+.eq("id", user.id)
+.single();
+
+```
+const dest = profile?.role === "admin" ? "/admin" : "/dashboard";
+
+return NextResponse.redirect(new URL(dest, url));
+```
+
+}
+
+return response;
 }
