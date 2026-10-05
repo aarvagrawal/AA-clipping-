@@ -35,57 +35,79 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  function set<K extends keyof typeof form>(k: K, v: string) {
-    setForm((f) => ({ ...f, [k]: v }));
+  function set<K extends keyof typeof form>(key: K, value: string) {
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+    }));
   }
 
   function validate(): Errors {
-    const e: Errors = {};
+    const validationErrors: Errors = {};
 
     if (!form.full_name.trim()) {
-      e.full_name = "Full name is required.";
+      validationErrors.full_name = "Full name is required.";
     } else if (form.full_name.trim().length < 2) {
-      e.full_name = "Enter your full name.";
+      validationErrors.full_name = "Enter your full name.";
     }
 
     if (!form.username.trim()) {
-      e.username = "Username is required.";
-    } else if (!/^[a-zA-Z0-9_]{3,20}$/.test(form.username.trim())) {
-      e.username = "3–20 characters, letters, numbers or underscore.";
+      validationErrors.username = "Username is required.";
+    } else if (
+      !/^[a-zA-Z0-9_]{3,20}$/.test(form.username.trim())
+    ) {
+      validationErrors.username =
+        "3–20 characters, letters, numbers or underscore.";
     }
 
     if (!form.email.trim()) {
-      e.email = "Email is required.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      e.email = "Enter a valid email.";
+      validationErrors.email = "Email is required.";
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
+    ) {
+      validationErrors.email = "Enter a valid email.";
     }
 
     if (!form.password) {
-      e.password = "Password is required.";
+      validationErrors.password = "Password is required.";
     } else if (form.password.length < 8) {
-      e.password = "At least 8 characters.";
-    } else if (!/[A-Za-z]/.test(form.password) || !/\d/.test(form.password)) {
-      e.password = "Must contain a letter and a number.";
+      validationErrors.password = "At least 8 characters.";
+    } else if (
+      !/[A-Za-z]/.test(form.password) ||
+      !/\d/.test(form.password)
+    ) {
+      validationErrors.password =
+        "Must contain a letter and a number.";
     }
 
-    if (form.confirm !== form.password) {
-      e.confirm = "Passwords do not match.";
+    if (!form.confirm) {
+      validationErrors.confirm = "Please confirm your password.";
+    } else if (form.confirm !== form.password) {
+      validationErrors.confirm = "Passwords do not match.";
     }
 
-    return e;
+    return validationErrors;
   }
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function onSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
 
     const validationErrors = validate();
+
     setErrors(validationErrors);
 
-    if (Object.keys(validationErrors).length) {
+    if (Object.keys(validationErrors).length > 0) {
       return;
     }
 
     setLoading(true);
+    setErrors({});
+
+    const siteUrl =
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      window.location.origin;
 
     const { data, error } = await supabase.auth.signUp({
       email: form.email.trim(),
@@ -95,49 +117,61 @@ export default function RegisterPage() {
           full_name: form.full_name.trim(),
           username: form.username.trim().toLowerCase(),
         },
-        emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/dashboard`,
+        emailRedirectTo:
+          `${siteUrl}/auth/callback?next=/dashboard`,
       },
     });
 
     if (error) {
       setLoading(false);
 
-      const msg = error.message.toLowerCase();
+      const message = error.message.toLowerCase();
 
-      let friendly =
+      let friendlyMessage =
         "Could not create your account. Please try again.";
 
       if (
-        msg.includes("user already registered") ||
-        msg.includes("already")
+        message.includes("user already registered") ||
+        message.includes("already registered") ||
+        message.includes("already exists")
       ) {
-        friendly = "That email is already registered.";
+        friendlyMessage =
+          "That email is already registered.";
       } else if (
-        msg.includes("duplicate") &&
-        msg.includes("username")
+        message.includes("duplicate") &&
+        message.includes("username")
       ) {
-        friendly = "That username is already taken.";
+        friendlyMessage =
+          "That username is already taken.";
       }
 
-      setErrors({ form: friendly });
-      toast.push("error", friendly);
+      setErrors({
+        form: friendlyMessage,
+      });
+
+      toast.push("error", friendlyMessage);
       return;
     }
 
-    // Detect duplicate signup attempt
     if (
       data.user &&
-      (!data.user.identities || data.user.identities.length === 0)
+      (!data.user.identities ||
+        data.user.identities.length === 0)
     ) {
       setLoading(false);
 
-      const msg = "That email or username is already registered.";
+      const message =
+        "That email is already registered.";
 
-      setErrors({ form: msg });
-      toast.push("error", msg);
+      setErrors({
+        form: message,
+      });
+
+      toast.push("error", message);
       return;
     }
 
+    setLoading(false);
     setSuccess(true);
 
     toast.push(
@@ -146,13 +180,11 @@ export default function RegisterPage() {
     );
 
     if (data.session) {
-      // Email confirmation is disabled — user is already signed in
       setTimeout(() => {
         router.push("/dashboard");
         router.refresh();
       }, 1400);
     } else {
-      // Email confirmation is on — send them to login
       setTimeout(() => {
         router.push("/login");
       }, 2400);
@@ -165,8 +197,14 @@ export default function RegisterPage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{
+        opacity: 0,
+        y: 12,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
       transition={{
         duration: 0.5,
         ease: [0.22, 1, 0.36, 1],
@@ -189,10 +227,13 @@ export default function RegisterPage() {
           label="Full Name"
           name="full_name"
           placeholder="Jane Doe"
+          autoComplete="name"
           value={form.full_name}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            set("full_name", e.target.value)
-          }
+          onChange={(
+            event: React.ChangeEvent<HTMLInputElement>
+          ) => {
+            set("full_name", event.target.value);
+          }}
           error={errors.full_name}
         />
 
@@ -202,9 +243,11 @@ export default function RegisterPage() {
           placeholder="jane_clips"
           autoComplete="username"
           value={form.username}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            set("username", e.target.value)
-          }
+          onChange={(
+            event: React.ChangeEvent<HTMLInputElement>
+          ) => {
+            set("username", event.target.value);
+          }}
           error={errors.username}
           hint="This is how other clippers will see you."
         />
@@ -216,9 +259,11 @@ export default function RegisterPage() {
           placeholder="you@example.com"
           autoComplete="email"
           value={form.email}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            set("email", e.target.value)
-          }
+          onChange={(
+            event: React.ChangeEvent<HTMLInputElement>
+          ) => {
+            set("email", event.target.value);
+          }}
           error={errors.email}
         />
 
@@ -229,9 +274,11 @@ export default function RegisterPage() {
           placeholder="At least 8 characters"
           autoComplete="new-password"
           value={form.password}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            set("password", e.target.value)
-          }
+          onChange={(
+            event: React.ChangeEvent<HTMLInputElement>
+          ) => {
+            set("password", event.target.value);
+          }}
           error={errors.password}
         />
 
@@ -242,9 +289,11 @@ export default function RegisterPage() {
           placeholder="Repeat your password"
           autoComplete="new-password"
           value={form.confirm}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            set("confirm", e.target.value)
-          }
+          onChange={(
+            event: React.ChangeEvent<HTMLInputElement>
+          ) => {
+            set("confirm", event.target.value);
+          }}
           error={errors.confirm}
         />
 
@@ -284,8 +333,14 @@ export default function RegisterPage() {
 function SuccessCard() {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{
+        opacity: 0,
+        scale: 0.96,
+      }}
+      animate={{
+        opacity: 1,
+        scale: 1,
+      }}
       transition={{
         type: "spring",
         stiffness: 300,
@@ -294,8 +349,14 @@ function SuccessCard() {
       className="text-center py-10"
     >
       <motion.div
-        initial={{ scale: 0.5, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
+        initial={{
+          scale: 0.5,
+          opacity: 0,
+        }}
+        animate={{
+          scale: 1,
+          opacity: 1,
+        }}
         transition={{
           delay: 0.1,
           type: "spring",
@@ -316,8 +377,12 @@ function SuccessCard() {
         >
           <motion.path
             d="M4 12l5 5L20 7"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
+            initial={{
+              pathLength: 0,
+            }}
+            animate={{
+              pathLength: 1,
+            }}
             transition={{
               delay: 0.25,
               duration: 0.5,
@@ -331,7 +396,8 @@ function SuccessCard() {
       </h2>
 
       <p className="mt-2 text-text-soft">
-        Your account is ready. Check your email to confirm and then sign in.
+        Your account is ready. Check your email to confirm
+        and then sign in.
       </p>
     </motion.div>
   );
