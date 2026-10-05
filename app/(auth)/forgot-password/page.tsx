@@ -16,26 +16,34 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const trimmedEmail = email.trim();
+
+    if (
+      !trimmedEmail ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+    ) {
       toast.push("error", "Enter a valid email.");
       return;
     }
 
     setLoading(true);
 
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
     const { error } = await supabase.auth.resetPasswordForEmail(
-      email.trim(),
+      trimmedEmail,
       {
-        redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/reset-password`,
+        redirectTo: `${siteUrl}/auth/callback?next=/reset-password`,
       }
     );
 
     setLoading(false);
 
     if (error) {
+      console.error("Password reset error:", error);
       toast.push("error", "Could not send reset email.");
       return;
     }
@@ -67,7 +75,11 @@ export default function ForgotPasswordPage() {
           its way.
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="mt-8 space-y-5" noValidate>
+        <form
+          onSubmit={onSubmit}
+          className="mt-8 space-y-5"
+          noValidate
+        >
           <Input
             label="Email"
             name="email"
@@ -104,3 +116,4 @@ export default function ForgotPasswordPage() {
     </motion.div>
   );
 }
+```
