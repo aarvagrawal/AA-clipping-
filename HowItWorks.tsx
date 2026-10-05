@@ -1,23 +1,51 @@
 "use client";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { UserPlus, FileUp, BadgeCheck } from "lucide-react";
+
+function RegisterIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+      <circle cx="9.5" cy="7" r="3.5" />
+      <path d="M19 8v6M22 11h-6" />
+    </svg>
+  );
+}
+
+function UploadIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 16V4" />
+      <path d="M7 9l5-5 5 5" />
+      <path d="M20 16.5v1.5A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-1.5" />
+    </svg>
+  );
+}
+
+function CheckBadgeIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2l7 4v6c0 5.25-3.5 9-7 10-3.5-1-7-4.75-7-10V6l7-4z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
 
 const steps = [
   {
-    icon: UserPlus,
+    icon: RegisterIcon,
     num: "01",
     title: "Register",
     body: "Create your AA Clipping account in seconds. No approvals, no waiting."
   },
   {
-    icon: FileUp,
+    icon: UploadIcon,
     num: "02",
     title: "Create & Submit",
     body: "Clip your videos, then submit the title and link for verification."
   },
   {
-    icon: BadgeCheck,
+    icon: CheckBadgeIcon,
     num: "03",
     title: "Get Verified",
     body: "Our team reviews your submission and confirms it as verified."

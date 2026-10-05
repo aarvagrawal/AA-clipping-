@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { Inbox } from "lucide-react";
+
+function InboxIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 14l4 4h8l4-4" />
+      <path d="M4 14V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7" />
+      <path d="M8 10h8" />
+    </svg>
+  );
+}
 
 export function Empty({
   title,
@@ -19,7 +28,7 @@ export function Empty({
         className="mx-auto w-14 h-14 rounded-2xl bg-primary-soft
                    flex items-center justify-center text-primary-dark"
       >
-        <Inbox size={22} />
+        <InboxIcon size={22} />
       </div>
       <h3 className="mt-4 font-semibold">{title}</h3>
       {body && (

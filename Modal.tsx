@@ -2,7 +2,15 @@
 
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+
+function XIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 6L6 18" />
+      <path d="M6 6l12 12" />
+    </svg>
+  );
+}
 
 export function Modal({
   open,
@@ -41,7 +49,7 @@ export function Modal({
               className="absolute top-4 right-4 text-text-soft hover:text-text"
               aria-label="Close"
             >
-              <X size={18} />
+              <XIcon size={18} />
             </button>
             {title && (
               <h3 className="text-lg font-semibold mb-4 pr-8">{title}</h3>

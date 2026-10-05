@@ -1,10 +1,44 @@
 import Link from "next/link";
-import { PlusCircle, ArrowRight, BadgeCheck, Clock } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { ClipRow } from "@/components/dashboard/ClipRow";
 import { Empty } from "@/components/dashboard/Empty";
+
+function PlusIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="M13 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+function BadgeCheckIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2l7 4v6c0 5.25-3.5 9-7 10-3.5-1-7-4.75-7-10V6l7-4z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
+
+function ClockIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +70,6 @@ export default async function ClipperDashboard() {
   const verifications = verificationsResult.data ?? [];
 
   const all = clips;
-  // Show the latest request for each platform.
   const seen = new Set<string>();
   const uniqueVerifications = verifications.filter(v => {
     if (seen.has(v.platform)) return false;
@@ -74,7 +107,7 @@ export default async function ClipperDashboard() {
                      transition-all hover:-translate-y-0.5
                      self-start sm:self-auto"
         >
-          <PlusCircle size={16} /> Submit Clip
+          <PlusIcon size={16} /> Submit Clip
         </Link>
       </div>
 
@@ -87,89 +120,3 @@ export default async function ClipperDashboard() {
           but you cannot submit new ones. Please contact an administrator.
         </div>
       )}
-
-      {uniqueVerifications.length > 0 && (
-        <div className="mt-6 flex flex-wrap gap-2">
-          {uniqueVerifications.map(v => (
-            <Link
-              key={v.id}
-              href="/dashboard/verify-channel"
-              className={`inline-flex items-center gap-1.5 text-xs font-medium
-                px-3 py-1.5 rounded-full border transition-colors ${
-                  v.status === "verified"
-                    ? "bg-success/10 text-success border-success/25 hover:bg-success/15"
-                    : "bg-warning/10 text-warning border-warning/25 hover:bg-warning/15"
-                }`}
-            >
-              {v.status === "verified" ? (
-                <>
-                  <BadgeCheck size={13} />✓ {PLATFORM_LABEL[v.platform] ?? v.platform} Channel Verified
-                </>
-              ) : (
-                <>
-                  <Clock size={13} />
-                  {PLATFORM_LABEL[v.platform] ?? v.platform} pending
-                </>
-              )}
-            </Link>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          label="Total Clips"
-          value={totals.total}
-          tone="primary"
-          delay={0.02}
-        />
-        <StatCard
-          label="Verified"
-          value={totals.verified}
-          tone="success"
-          delay={0.06}
-        />
-        <StatCard
-          label="Pending"
-          value={totals.pending}
-          tone="warning"
-          delay={0.1}
-        />
-        <StatCard
-          label="Rejected"
-          value={totals.rejected}
-          tone="danger"
-          delay={0.14}
-        />
-      </div>
-
-      <div className="mt-10 flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Recent Submissions</h2>
-        {all.length > 0 && (
-          <Link
-            href="/dashboard/clips"
-            className="text-sm text-primary-dark font-medium hover:underline
-                       inline-flex items-center gap-1"
-          >
-            View all <ArrowRight size={14} />
-          </Link>
-        )}
-      </div>
-
-      <div className="mt-4 space-y-3">
-        {recent.length === 0 ? (
-          <Empty
-            title="No clips submitted yet."
-            body="Your first submission is one link away."
-            action={{
-              label: "Submit Your First Clip",
-              href: "/dashboard/clips/new"
-            }}
-          />
-        ) : (
-          recent.map(c => <ClipRow key={c.id} clip={c} />)
-        )}
-      </div>
-    </div>
-  );
-}

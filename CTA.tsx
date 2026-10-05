@@ -1,9 +1,25 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Reveal } from "@/components/motion/Reveal";
-import { ArrowRight } from "lucide-react";
+
+function ArrowRightIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="M13 5l7 7-7 7" />
+    </svg>
+  );
+}
 
 export function CTA() {
   return (
@@ -54,7 +70,7 @@ export function CTA() {
                              shadow-[0_6px_20px_rgba(255,201,60,0.45)]
                              transition-all hover:-translate-y-0.5"
                 >
-                  JOIN AS A CLIPPER <ArrowRight size={18} />
+                  JOIN AS A CLIPPER <ArrowRightIcon size={18} />
                 </Link>
                 <Link
                   href="/login"

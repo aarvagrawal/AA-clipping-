@@ -1,7 +1,15 @@
 import { Card } from "@/components/ui/Card";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CheckCircle2 } from "lucide-react";
+
+function CheckCircleIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 2l7 4v6c0 5.25-3.5 9-7 10-3.5-1-7-4.75-7-10V6l7-4z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
 
 export const dynamic = "force-dynamic";
 
@@ -69,7 +77,7 @@ export default async function AdminSettingsPage() {
         <ul className="mt-4 space-y-3">
           {checks.map(c => (
             <li key={c.label} className="flex items-center gap-3 text-sm">
-              <CheckCircle2
+              <CheckCircleIcon
                 size={18}
                 className={c.ok ? "text-success" : "text-danger"}
               />
@@ -98,10 +106,3 @@ export default async function AdminSettingsPage() {
             <div className="text-2xl font-bold">{clipCount ?? 0}</div>
           </div>
         </div>
-        <p className="mt-4 text-xs text-text-soft">
-          Manage data directly in your Supabase dashboard if needed.
-        </p>
-      </Card>
-    </div>
-  );
-}

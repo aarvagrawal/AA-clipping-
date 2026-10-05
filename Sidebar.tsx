@@ -4,10 +4,36 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Brand } from "@/components/Brand";
 import { useToast } from "@/lib/toast";
+
+function MenuIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  );
+}
+
+function XIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 6L6 18" />
+      <path d="M6 6l12 12" />
+    </svg>
+  );
+}
+
+function LogOutIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="M16 17l5-5-5-5" />
+      <path d="M21 12H9" />
+    </svg>
+  );
+}
 
 type NavItem = { href: string; label: string; icon: React.ReactNode };
 
@@ -67,14 +93,13 @@ export function Sidebar({
                    text-sm text-text-soft hover:bg-danger/5 hover:text-danger
                    transition-colors"
       >
-        <LogOut size={16} /> Logout
+        <LogOutIcon size={16} /> Logout
       </button>
     </nav>
   );
 
   return (
     <>
-      {/* Mobile top bar */}
       <div
         className="md:hidden sticky top-0 z-40 bg-white/90 backdrop-blur
                    border-b border-border"
@@ -82,12 +107,11 @@ export function Sidebar({
         <div className="h-14 px-4 flex items-center justify-between">
           <Brand size="sm" />
           <button onClick={() => setOpen(true)} aria-label="Open menu">
-            <Menu size={22} />
+            <MenuIcon size={22} />
           </button>
         </div>
       </div>
 
-      {/* Desktop sidebar */}
       <aside
         className="hidden md:flex flex-col w-64 p-5 border-r border-border
                    bg-white h-screen sticky top-0"
@@ -108,63 +132,3 @@ export function Sidebar({
             >
               {userName.charAt(0).toUpperCase()}
             </div>
-            <div className="min-w-0">
-              <div className="text-sm font-medium truncate">{userName}</div>
-              <div className="text-xs text-text-soft">{roleLabel}</div>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="md:hidden fixed inset-0 bg-text/40 z-40"
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              initial={{ x: -300 }}
-              animate={{ x: 0 }}
-              exit={{ x: -300 }}
-              transition={{ type: "spring", stiffness: 320, damping: 30 }}
-              className="md:hidden fixed inset-y-0 left-0 w-72 bg-white
-                         border-r border-border z-50 p-5 flex flex-col"
-            >
-              <div className="flex items-center justify-between mb-6">
-                <Brand size="sm" />
-                <button
-                  onClick={() => setOpen(false)}
-                  aria-label="Close menu"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-              <div className="flex-1">{Nav}</div>
-              <div
-                className="mt-6 pt-5 border-t border-border
-                           flex items-center gap-3"
-              >
-                <div
-                  className="w-9 h-9 rounded-full bg-gradient-to-br
-                             from-primary to-accent flex items-center
-                             justify-center text-white text-sm font-semibold"
-                >
-                  {userName.charAt(0).toUpperCase()}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-medium truncate">{userName}</div>
-                  <div className="text-xs text-text-soft">{roleLabel}</div>
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
-  );
-}
