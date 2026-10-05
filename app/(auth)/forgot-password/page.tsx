@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
@@ -17,22 +17,28 @@ export default function ForgotPasswordPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       toast.push("error", "Enter a valid email.");
       return;
     }
+
     setLoading(true);
+
     const { error } = await supabase.auth.resetPasswordForEmail(
       email.trim(),
       {
-        redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/reset-password`
+        redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/reset-password`,
       }
     );
+
     setLoading(false);
+
     if (error) {
       toast.push("error", "Could not send reset email.");
       return;
     }
+
     setSent(true);
     toast.push("success", "Reset link sent. Check your inbox.");
   }
@@ -43,7 +49,10 @@ export default function ForgotPasswordPage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <h1 className="text-3xl font-bold tracking-tight">Reset password</h1>
+      <h1 className="text-3xl font-bold tracking-tight">
+        Reset password
+      </h1>
+
       <p className="mt-2 text-text-soft">
         Enter your email and we'll send you a reset link.
       </p>
@@ -65,8 +74,11 @@ export default function ForgotPasswordPage() {
             placeholder="you@example.com"
             autoComplete="email"
             value={email}
-            onChange={e => setEmail(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setEmail(e.target.value)
+            }
           />
+
           <Button
             type="submit"
             className="w-full"
