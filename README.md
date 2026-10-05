@@ -92,3 +92,9 @@ If you skip this, everything still works — users just need to refresh.
 
 Copy the example file:
 
+
+## Channel Verification
+
+This project includes the Channel Verification feature for Instagram, YouTube, and TikTok.
+
+Before deploying the feature, run `supabase/channel_verifications.sql` in the Supabase SQL Editor against the same project used by this application. The migration adds the verification table, indexes, RLS policies, and admin guard trigger without replacing the existing `profiles` or `clips` schema.
