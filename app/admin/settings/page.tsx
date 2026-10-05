@@ -6,7 +6,8 @@ import { CheckCircle2 } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
-  const { profile } = await requireAdmin();
+  const admin = await requireAdmin();
+  const profile = admin.profile;
   const supabase = createClient();
 
   const { count: clipperCount } = await supabase
