@@ -2,7 +2,7 @@
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-function RegisterIcon({ size = 22 }: { size?: number }) {
+function UserPlusIcon({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
@@ -12,17 +12,17 @@ function RegisterIcon({ size = 22 }: { size?: number }) {
   );
 }
 
-function UploadIcon({ size = 22 }: { size?: number }) {
+function FileUpIcon({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 16V4" />
       <path d="M7 9l5-5 5 5" />
-      <path d="M20 16.5v1.5A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-1.5" />
+      <path d="M20 16.5v1.5A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 18v-1.5" />
     </svg>
   );
 }
 
-function CheckBadgeIcon({ size = 22 }: { size?: number }) {
+function BadgeCheckIcon({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 2l7 4v6c0 5.25-3.5 9-7 10-3.5-1-7-4.75-7-10V6l7-4z" />
@@ -33,19 +33,19 @@ function CheckBadgeIcon({ size = 22 }: { size?: number }) {
 
 const steps = [
   {
-    icon: RegisterIcon,
+    icon: UserPlusIcon,
     num: "01",
     title: "Register",
     body: "Create your AA Clipping account in seconds. No approvals, no waiting."
   },
   {
-    icon: UploadIcon,
+    icon: FileUpIcon,
     num: "02",
     title: "Create & Submit",
     body: "Clip your videos, then submit the title and link for verification."
   },
   {
-    icon: CheckBadgeIcon,
+    icon: BadgeCheckIcon,
     num: "03",
     title: "Get Verified",
     body: "Our team reviews your submission and confirms it as verified."

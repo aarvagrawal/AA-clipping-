@@ -5,10 +5,12 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { ClipRow } from "@/components/dashboard/ClipRow";
 import { Empty } from "@/components/dashboard/Empty";
 
-function PlusIcon({ size = 16 }: { size?: number }) {
+function PlusCircleIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 5v14M5 12h14" />
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v8" />
+      <path d="M8 12h8" />
     </svg>
   );
 }
@@ -107,7 +109,7 @@ export default async function ClipperDashboard() {
                      transition-all hover:-translate-y-0.5
                      self-start sm:self-auto"
         >
-          <PlusIcon size={16} /> Submit Clip
+          <PlusCircleIcon size={16} /> Submit Clip
         </Link>
       </div>
 

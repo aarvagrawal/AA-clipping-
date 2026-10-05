@@ -8,18 +8,18 @@ import React, {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-function CheckCircleIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
+function CheckCircleIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 2l7 4v6c0 5.25-3.5 9-7 10-3.5-1-7-4.75-7-10V6l7-4z" />
       <path d="M9 12l2 2 4-4" />
     </svg>
   );
 }
 
-function AlertCircleIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
+function AlertCircleIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
       <path d="M12 8v4" />
       <path d="M12 16h.01" />
@@ -27,9 +27,9 @@ function AlertCircleIcon({ size = 18, className = "" }: { size?: number; classNa
   );
 }
 
-function InfoIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
+function InfoIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
       <path d="M12 11v5" />
       <path d="M12 7h.01" />
