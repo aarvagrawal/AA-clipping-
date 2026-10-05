@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BadgeCheck, Upload, Zap } from "lucide-react";
+import { BadgeCheck, FileUp, Zap } from "lucide-react";
 
 export function AuthSide() {
   return (
@@ -50,7 +50,7 @@ export function AuthSide() {
         <div className="mt-10 space-y-3">
           {[
             {
-              icon: Upload,
+              icon: FileUp,
               t: "Submit clips in seconds",
             },
             {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { UserPlus, Upload, BadgeCheck } from "lucide-react";
+import { UserPlus, FileUp, BadgeCheck } from "lucide-react";
 
 const steps = [
   {
@@ -11,7 +11,7 @@ const steps = [
     body: "Create your AA Clipping account in seconds. No approvals, no waiting."
   },
   {
-    icon: Upload,
+    icon: FileUp,
     num: "02",
     title: "Create & Submit",
     body: "Clip your videos, then submit the title and link for verification."
