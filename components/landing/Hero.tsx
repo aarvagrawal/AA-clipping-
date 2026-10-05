@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Zap, Play } from "lucide-react";
+import { ArrowRight, Sparkles, Play } from "lucide-react";
 
 export function Hero() {
   return (
@@ -11,12 +11,10 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-gradient-to-b
                    from-primary-soft/60 via-bg to-bg"
       />
-
       <div
         className="absolute -top-40 -right-40 w-[600px] h-[600px] -z-10
                    rounded-full bg-accent/10 blur-3xl"
       />
-
       <div
         className="absolute -bottom-40 -left-40 w-[600px] h-[600px] -z-10
                    rounded-full bg-primary/10 blur-3xl"
@@ -35,7 +33,7 @@ export function Hero() {
                        text-primary-dark bg-primary-soft border border-primary/20
                        px-3 py-1.5 rounded-full"
           >
-            <Zap size={14} /> Clipping Agency Platform
+            <Sparkles size={14} /> Clipping Agency Platform
           </motion.div>
 
           <motion.h1
@@ -46,7 +44,6 @@ export function Hero() {
                        tracking-tight leading-[1.05] text-text"
           >
             AA CLIPPING
-
             <span
               className="block mt-2 bg-gradient-to-r from-primary-dark
                          to-accent bg-clip-text text-transparent"
@@ -81,7 +78,6 @@ export function Hero() {
             >
               JOIN AS A CLIPPER <ArrowRight size={18} />
             </Link>
-
             <Link
               href="/login"
               className="inline-flex items-center justify-center gap-2
@@ -116,15 +112,10 @@ function HeroVisual() {
           className="absolute inset-0 bg-gradient-to-br from-primary-soft
                      via-white to-accent-soft"
         />
-
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
             animate={{ scale: [1, 1.04, 1] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             className="w-20 h-20 rounded-2xl bg-white shadow-glow
                        flex items-center justify-center"
           >
@@ -142,21 +133,18 @@ function HeroVisual() {
           dot="bg-success"
           label="Verified"
         />
-
         <FloatingChip
           className="top-1/4 right-6"
           delay={0.3}
           dot="bg-warning"
           label="Pending"
         />
-
         <FloatingChip
           className="bottom-24 left-10"
           delay={0.6}
           dot="bg-primary"
           label="+128 clips"
         />
-
         <FloatingChip
           className="bottom-8 right-10"
           delay={0.9}
@@ -172,7 +160,7 @@ function FloatingChip({
   className,
   delay,
   dot,
-  label,
+  label
 }: {
   className: string;
   delay: number;
@@ -185,12 +173,7 @@ function FloatingChip({
       animate={{ opacity: 1, y: [0, -6, 0] }}
       transition={{
         opacity: { duration: 0.5, delay },
-        y: {
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay,
-        },
+        y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay }
       }}
       className={`absolute ${className} inline-flex items-center gap-2
                   bg-white border border-border rounded-full

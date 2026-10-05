@@ -4,7 +4,8 @@ import {
   LayoutDashboard,
   Film,
   PlusCircle,
-  User
+  User,
+  BadgeCheck
 } from "lucide-react";
 
 export default async function DashboardLayout({
@@ -25,6 +26,11 @@ export default async function DashboardLayout({
       href: "/dashboard/clips/new",
       label: "Submit Clip",
       icon: <PlusCircle size={16} />
+    },
+    {
+      href: "/dashboard/verify-channel",
+      label: "Verify Channel",
+      icon: <BadgeCheck size={16} />
     },
     { href: "/dashboard/profile", label: "Profile", icon: <User size={16} /> }
   ];

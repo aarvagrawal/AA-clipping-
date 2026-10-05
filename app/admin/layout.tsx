@@ -32,6 +32,11 @@ export default async function AdminLayout({
       icon: <Film size={16} />
     },
     {
+      href: "/admin/verifications",
+      label: "Channel Verification",
+      icon: <BadgeCheck size={16} />
+    },
+    {
       href: "/admin/clips?status=verified",
       label: "Verified Clips",
       icon: <BadgeCheck size={16} />
