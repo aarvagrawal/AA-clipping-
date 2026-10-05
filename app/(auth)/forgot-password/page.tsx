@@ -16,7 +16,9 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(
+    e: React.FormEvent<HTMLFormElement>
+  ) {
     e.preventDefault();
 
     const trimmedEmail = email.trim();
@@ -31,25 +33,41 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
 
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const siteUrl =
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      window.location.origin;
 
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      trimmedEmail,
-      {
-        redirectTo: `${siteUrl}/auth/callback?next=/reset-password`,
-      }
-    );
+    const { error } =
+      await supabase.auth.resetPasswordForEmail(
+        trimmedEmail,
+        {
+          redirectTo:
+            `${siteUrl}/auth/callback?next=/reset-password`,
+        }
+      );
 
     setLoading(false);
 
     if (error) {
-      console.error("Password reset error:", error);
-      toast.push("error", "Could not send reset email.");
+      console.error(
+        "Password reset error:",
+        error
+      );
+
+      toast.push(
+        "error",
+        "Could not send reset email."
+      );
+
       return;
     }
 
     setSent(true);
-    toast.push("success", "Reset link sent. Check your inbox.");
+
+    toast.push(
+      "success",
+      "Reset link sent. Check your inbox."
+    );
   }
 
   return (
@@ -71,7 +89,8 @@ export default function ForgotPasswordPage() {
           className="mt-8 p-4 rounded-xl bg-success/5 border border-success/20
                      text-sm text-success"
         >
-          If an account exists for <strong>{email}</strong>, a reset link is on
+          If an account exists for{" "}
+          <strong>{email}</strong>, a reset link is on
           its way.
         </div>
       ) : (
@@ -87,9 +106,9 @@ export default function ForgotPasswordPage() {
             placeholder="you@example.com"
             autoComplete="email"
             value={email}
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setEmail(e.target.value)
-            }
+            onChange={(
+              e: ChangeEvent<HTMLInputElement>
+            ) => setEmail(e.target.value)}
           />
 
           <Button
