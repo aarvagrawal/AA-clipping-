@@ -23,31 +23,41 @@ export default function LoginPage() {
     form?: string;
   }>({});
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrors({});
 
     const errs: typeof errors = {};
-    if (!email.trim()) errs.email = "Email is required.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+
+    if (!email.trim()) {
+      errs.email = "Email is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errs.email = "Enter a valid email.";
-    if (!password) errs.password = "Password is required.";
+    }
+
+    if (!password) {
+      errs.password = "Password is required.";
+    }
+
     if (Object.keys(errs).length) {
       setErrors(errs);
       return;
     }
 
     setLoading(true);
+
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
-      password
+      password,
     });
 
     if (error) {
       setLoading(false);
+
       const msg = error.message.toLowerCase().includes("invalid")
         ? "Wrong email or password."
         : "Could not sign you in. Please try again.";
+
       setErrors({ form: msg });
       toast.push("error", msg);
       return;
@@ -62,7 +72,7 @@ export default function LoginPage() {
     if (!profile) {
       setLoading(false);
       setErrors({
-        form: "Your account is missing a profile. Contact support."
+        form: "Your account is missing a profile. Contact support.",
       });
       return;
     }
@@ -77,6 +87,7 @@ export default function LoginPage() {
     }
 
     const dest = profile.role === "admin" ? "/admin" : "/dashboard";
+
     router.push(dest);
     router.refresh();
   }
@@ -85,14 +96,24 @@ export default function LoginPage() {
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.5,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
-      <h1 className="text-3xl font-bold tracking-tight">Welcome back</h1>
+      <h1 className="text-3xl font-bold tracking-tight">
+        Welcome back
+      </h1>
+
       <p className="mt-2 text-text-soft">
         Sign in to your AA Clipping account
       </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-5" noValidate>
+      <form
+        onSubmit={onSubmit}
+        className="mt-8 space-y-5"
+        noValidate
+      >
         <Input
           label="Email"
           name="email"
@@ -100,9 +121,12 @@ export default function LoginPage() {
           autoComplete="email"
           placeholder="you@example.com"
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setEmail(e.target.value)
+          }
           error={errors.email}
         />
+
         <Input
           label="Password"
           name="password"
@@ -110,7 +134,9 @@ export default function LoginPage() {
           autoComplete="current-password"
           placeholder="••••••••"
           value={password}
-          onChange={e => setPassword(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setPassword(e.target.value)
+          }
           error={errors.password}
         />
 
