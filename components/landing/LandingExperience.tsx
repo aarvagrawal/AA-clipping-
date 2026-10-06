@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
+  BadgeCheck,
   Camera,
   CheckCircle2,
   Eye,
   Instagram,
+  LockKeyhole,
   Mail,
   Menu,
   Play,
@@ -19,9 +22,14 @@ import {
   Youtube,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
+
+import { createClient } from "@/lib/supabase/client";
+import { useToast } from "@/lib/toast";
 
 const RED = "#ff1020";
+
+type LoginMode = "clipper" | "visitor";
 
 const services = [
   { icon: Video, title: "Short Form Videos", body: "Reels, TikToks and YouTube Shorts built to stop the scroll." },
@@ -45,12 +53,12 @@ export function LandingExperience() {
     <div className="min-h-screen overflow-x-hidden bg-[#050505] text-white selection:bg-[#ff1020] selection:text-white">
       <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_58%_20%,rgba(255,16,32,0.16),transparent_28%),radial-gradient(circle_at_10%_60%,rgba(120,0,10,0.14),transparent_28%)]" />
 
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/65 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <Link href="#top" className="group flex items-center gap-3" onClick={() => setMenuOpen(false)}>
+          <a href="#top" className="group flex items-center gap-3" onClick={() => setMenuOpen(false)}>
             <span className="text-2xl font-black tracking-[-0.08em] text-[#ff1020]">AA</span>
             <span className="text-lg font-semibold tracking-[0.12em] text-white">CLIPPING</span>
-          </Link>
+          </a>
 
           <nav className="hidden items-center gap-8 text-sm text-white/65 md:flex">
             <a href="#top" className="transition hover:text-white">Home</a>
@@ -82,6 +90,7 @@ export function LandingExperience() {
               ))}
               <Link href="/login" onClick={() => setMenuOpen(false)} className="mt-2 rounded-xl border border-white/15 px-4 py-3 text-center">Login as Clipper</Link>
               <Link href="/register" onClick={() => setMenuOpen(false)} className="rounded-xl bg-[#ff1020] px-4 py-3 text-center font-semibold">Join as Clipper</Link>
+              <a href="#services" onClick={() => setMenuOpen(false)} className="rounded-xl border border-white/10 px-4 py-3 text-center">Continue as Visitor</a>
             </div>
           </motion.div>
         )}
@@ -98,9 +107,11 @@ export function LandingExperience() {
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.08 }} className="max-w-3xl text-5xl font-black leading-[0.92] tracking-[-0.06em] sm:text-6xl lg:text-7xl xl:text-[88px]">
                 <span className="text-[#ff1020]">AA</span> CLIPPING
               </motion.h1>
+
               <motion.h2 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.16 }} className="mt-6 max-w-xl text-2xl font-semibold uppercase leading-tight tracking-[0.12em] text-white/90 sm:text-3xl">
                 Turning moments into <span className="text-[#ff1020]">viral</span> stories.
               </motion.h2>
+
               <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.24 }} className="mt-6 max-w-xl text-sm leading-7 text-white/55 sm:text-base">
                 We are a modern video editing agency helping creators, brands and businesses create scroll-stopping short-form content.
               </motion.p>
@@ -122,7 +133,6 @@ export function LandingExperience() {
             </div>
 
             <CameraVisual />
-
             <LoginPanel />
           </div>
 
@@ -155,7 +165,7 @@ export function LandingExperience() {
           <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <SectionIntro eyebrow="Recent Work" title="Ideas + Editing = Impact" body="A few of the formats AA Clipping is built around. Your content stays yours; we make it hit harder." />
-              <a href="#contact" className="inline-flex items-center gap-2 text-sm font-semibold text-[#ff1020]">Work with us <ArrowRight size={15} /></a>
+              <Link href="/register" className="inline-flex items-center gap-2 text-sm font-semibold text-[#ff1020]">Work with us <ArrowRight size={15} /></Link>
             </div>
             <div className="mt-12 grid gap-4 md:grid-cols-2">
               {work.map((item, index) => (
@@ -169,7 +179,7 @@ export function LandingExperience() {
                       <h3 className="mt-2 text-3xl font-bold tracking-tight">{item.title}</h3>
                       <p className="mt-2 text-sm text-white/45">{item.body}</p>
                     </div>
-                    <div className="mt-7 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition group-hover:border-[#ff1020] group-hover:bg-[#ff1020]"><ArrowRight size={15} /></div>
+                    <Link href="/register" aria-label={`Work with AA Clipping for ${item.title}`} className="mt-7 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition group-hover:border-[#ff1020] group-hover:bg-[#ff1020]"><ArrowRight size={15} /></Link>
                   </div>
                 </motion.article>
               ))}
@@ -180,8 +190,8 @@ export function LandingExperience() {
         <section id="about" className="border-b border-white/10 bg-[#070707] py-24">
           <div className="mx-auto grid max-w-[1500px] gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
             <div className="relative min-h-[380px] overflow-hidden rounded-3xl border border-[#ff1020]/20 bg-[radial-gradient(circle_at_50%_45%,rgba(255,16,32,0.35),transparent_30%),linear-gradient(145deg,#250509,#070707_60%)]">
-              <div className="absolute inset-10 rounded-full border border-[#ff1020]/20" />
-              <div className="absolute inset-20 rounded-full border border-white/10" />
+              <motion.div animate={{ rotate: 360 }} transition={{ duration: 22, repeat: Infinity, ease: "linear" }} className="absolute inset-10 rounded-full border border-[#ff1020]/20" />
+              <motion.div animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }} className="absolute inset-20 rounded-full border border-white/10" />
               <div className="absolute inset-0 flex items-center justify-center text-center">
                 <div>
                   <div className="text-6xl font-black tracking-[-0.08em] text-[#ff1020]">50M+</div>
@@ -219,15 +229,16 @@ export function LandingExperience() {
           <div>
             <div className="flex items-center gap-3"><span className="text-2xl font-black tracking-[-0.08em] text-[#ff1020]">AA</span><span className="text-lg font-semibold tracking-[0.12em]">CLIPPING</span></div>
             <p className="mt-3 max-w-sm text-xs leading-6 text-white/35">Turning moments into viral stories through editing, creative direction and scalable content systems.</p>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-white/25">Founder · AARV AGRAWAL</p>
           </div>
           <div className="flex items-center gap-4 text-white/40">
-            <a href="#contact" aria-label="Email"><Mail size={17} /></a>
+            <a href="#contact" aria-label="Contact"><Mail size={17} /></a>
             <a href="#services" aria-label="Instagram"><Instagram size={17} /></a>
             <a href="#work" aria-label="YouTube"><Youtube size={17} /></a>
           </div>
         </div>
         <div className="mx-auto mt-10 max-w-[1500px] px-5 text-center text-[10px] uppercase tracking-[0.28em] text-white/25 sm:px-8 lg:px-12">
-          © {new Date().getFullYear()} AA Clipping · Founder AARV AGRAWAL
+          © {new Date().getFullYear()} AA Clipping · All rights reserved.
         </div>
       </footer>
     </div>
@@ -282,28 +293,114 @@ function CameraVisual() {
 }
 
 function LoginPanel() {
+  const router = useRouter();
+  const toast = useToast();
+  const supabase = createClient();
+
+  const [mode, setMode] = useState<LoginMode>("clipper");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function signIn(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError("");
+
+    if (!email.trim() || !password) {
+      setError("Enter your email and password.");
+      return;
+    }
+
+    setLoading(true);
+
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+
+    if (authError || !data.user) {
+      setLoading(false);
+      const message = authError?.message?.toLowerCase().includes("invalid")
+        ? "Wrong email or password."
+        : "Could not sign you in. Please try again.";
+      setError(message);
+      toast.push("error", message);
+      return;
+    }
+
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role,status")
+      .eq("id", data.user.id)
+      .single();
+
+    if (!profile) {
+      setLoading(false);
+      setError("Your account is missing a profile. Please contact support.");
+      toast.push("error", "Your account profile is missing.");
+      return;
+    }
+
+    toast.push("success", "Welcome back.");
+    router.push(profile.role === "admin" ? "/admin" : "/dashboard");
+    router.refresh();
+  }
+
+  function continueAsVisitor() {
+    setMode("visitor");
+    setTimeout(() => {
+      document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
+  }
+
   return (
-    <motion.aside initial={{ opacity: 0, x: 25 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="order-3 rounded-3xl border border-[#ff1020]/45 bg-black/70 p-5 shadow-[0_0_45px_rgba(255,16,32,0.08)] backdrop-blur-xl">
+    <motion.aside initial={{ opacity: 0, x: 25 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="order-3 rounded-3xl border border-[#ff1020]/45 bg-black/75 p-5 shadow-[0_0_45px_rgba(255,16,32,0.08)] backdrop-blur-xl">
       <div className="flex items-center gap-2 text-sm font-bold tracking-[0.08em]"><span className="text-[#ff1020]">AA</span> CLIPPING</div>
-      <h3 className="mt-7 text-2xl font-bold">Welcome Back</h3>
-      <p className="mt-2 text-xs leading-5 text-white/45">Choose how you want to access the platform.</p>
+      <h3 className="mt-7 text-2xl font-bold">{mode === "clipper" ? "Welcome Back" : "Explore AA Clipping"}</h3>
+      <p className="mt-2 text-xs leading-5 text-white/45">{mode === "clipper" ? "Sign in as a clipper or continue publicly as a visitor." : "No account is needed. Explore our services, work and agency information."}</p>
 
       <div className="mt-6 grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.03] p-1 text-[11px]">
-        <div className="rounded-full bg-[#ff1020] px-3 py-2 text-center font-semibold">Login as Clipper</div>
-        <a href="#services" className="rounded-full px-3 py-2 text-center text-white/45 transition hover:text-white">Login as Visitor</a>
+        <button type="button" onClick={() => setMode("clipper")} className={`rounded-full px-3 py-2 text-center font-semibold transition ${mode === "clipper" ? "bg-[#ff1020] text-white" : "text-white/45 hover:text-white"}`}>Login as Clipper</button>
+        <button type="button" onClick={continueAsVisitor} className={`rounded-full px-3 py-2 text-center transition ${mode === "visitor" ? "bg-white/10 text-white" : "text-white/45 hover:text-white"}`}>Login as Visitor</button>
       </div>
 
-      <div className="mt-5 space-y-3">
-        <div className="rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-xs text-white/30">Email or Username</div>
-        <div className="rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-xs text-white/30">Password</div>
-        <div className="flex items-center justify-between text-[10px] text-white/35"><span>Remember me</span><span className="text-[#ff1020]">Forgot password?</span></div>
-      </div>
-
-      <Link href="/login" className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#ff1020] py-3 text-xs font-semibold shadow-[0_0_25px_rgba(255,16,32,0.22)] transition hover:bg-[#ff2635]">Sign In <ArrowRight size={14} /></Link>
-      <div className="my-4 flex items-center gap-3 text-[10px] text-white/20"><span className="h-px flex-1 bg-white/10" />OR<span className="h-px flex-1 bg-white/10" /></div>
-      <Link href="/register" className="flex items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-xs font-semibold text-white/75 transition hover:border-[#ff1020]/50 hover:text-white"><Users size={14} /> Create Clipper Account</Link>
-      <a href="#services" className="mt-3 flex items-center justify-center gap-2 rounded-full border border-white/10 py-3 text-xs font-semibold text-white/45 transition hover:border-white/20 hover:text-white"><Eye size={14} /> Continue as Visitor</a>
-      <p className="mt-5 text-center text-[9px] leading-4 text-white/25">No account needed for visitors. Explore services, work and agency information freely.</p>
+      {mode === "clipper" ? (
+        <form onSubmit={signIn} className="mt-5 space-y-3" noValidate>
+          <label className="block">
+            <span className="mb-1.5 block text-[11px] text-white/60">Email</span>
+            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="Enter your email" className="w-full rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-[#ff1020]/60" />
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-[11px] text-white/60">Password</span>
+            <div className="relative">
+              <input value={password} onChange={(e) => setPassword(e.target.value)} type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" className="w-full rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 pr-12 text-sm text-white outline-none placeholder:text-white/25 focus:border-[#ff1020]/60" />
+              <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/35 hover:text-white">
+                {showPassword ? <LockKeyhole size={15} /> : <Eye size={15} />}
+              </button>
+            </div>
+          </label>
+          <div className="flex items-center justify-end text-[10px]">
+            <Link href="/forgot-password" className="text-[#ff1020] hover:underline">Forgot password?</Link>
+          </div>
+          {error && <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-3 text-xs text-red-300">{error}</div>}
+          <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#ff1020] py-3 text-xs font-semibold shadow-[0_0_25px_rgba(255,16,32,0.22)] transition hover:bg-[#ff2635] disabled:cursor-not-allowed disabled:opacity-60">
+            {loading ? "Signing in…" : "Sign In"} <ArrowRight size={14} />
+          </button>
+          <div className="my-4 flex items-center gap-3 text-[10px] text-white/20"><span className="h-px flex-1 bg-white/10" />OR<span className="h-px flex-1 bg-white/10" /></div>
+          <Link href="/register" className="flex items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-xs font-semibold text-white/75 transition hover:border-[#ff1020]/50 hover:text-white"><Users size={14} /> Create Clipper Account</Link>
+        </form>
+      ) : (
+        <div className="mt-6 space-y-4">
+          <div className="rounded-2xl border border-[#ff1020]/20 bg-[#ff1020]/5 p-4">
+            <div className="flex items-center gap-2 text-sm font-semibold"><Eye size={16} className="text-[#ff1020]" /> Visitor access</div>
+            <p className="mt-2 text-xs leading-5 text-white/45">Browse AA Clipping without an account. Clippers, submissions and dashboard tools stay hidden.</p>
+          </div>
+          <button type="button" onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#ff1020] py-3 text-xs font-semibold shadow-[0_0_25px_rgba(255,16,32,0.22)] hover:bg-[#ff2635]">Continue as Visitor <ArrowRight size={14} /></button>
+          <button type="button" onClick={() => setMode("clipper")} className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-xs text-white/65 hover:text-white"><BadgeCheck size={14} /> Login as Clipper</button>
+        </div>
+      )}
     </motion.aside>
   );
 }
