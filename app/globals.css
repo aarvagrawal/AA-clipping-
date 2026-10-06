@@ -28,7 +28,7 @@ body {
 }
 
 :where(button, a, input, select, textarea):focus-visible {
-  outline: 2px solid #4DA6FF;
+  outline: 2px solid #ff1f35;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -52,16 +52,60 @@ body {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.7),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
   animation: shimmer 1.4s infinite;
 }
 @keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
+  100% { transform: translateX(100%); }
+}
+
+/* AA Clipping workspace theme. Landing/auth pages keep their existing styles. */
+.workspace-shell {
+  min-height: 100%;
+  color: #f5f7fa;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 18, 42, 0.12), transparent 28%),
+    radial-gradient(circle at 10% 35%, rgba(255, 18, 42, 0.06), transparent 24%),
+    #060708;
+}
+
+.workspace-shell .bg-white {
+  background: linear-gradient(145deg, rgba(20, 22, 25, 0.98), rgba(11, 12, 14, 0.98)) !important;
+}
+.workspace-shell .bg-bg { background: #0d0f12 !important; }
+.workspace-shell .bg-primary-soft { background: rgba(255, 22, 44, 0.10) !important; }
+.workspace-shell .border-border { border-color: rgba(255, 255, 255, 0.10) !important; }
+.workspace-shell .text-text { color: #f5f7fa !important; }
+.workspace-shell .text-text-soft { color: #98a0aa !important; }
+.workspace-shell .text-primary-dark { color: #ff5262 !important; }
+.workspace-shell .hover\:bg-bg:hover { background: rgba(255, 255, 255, 0.05) !important; }
+.workspace-shell .hover\:bg-primary-soft\/50:hover { background: rgba(255, 22, 44, 0.08) !important; }
+.workspace-shell .shadow-card,
+.workspace-shell .shadow-lift { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.30) !important; }
+
+.workspace-shell input,
+.workspace-shell textarea,
+.workspace-shell select {
+  color: #f5f7fa;
+  background: #0b0d10 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.workspace-shell input::placeholder,
+.workspace-shell textarea::placeholder { color: #69717c; }
+.workspace-shell .shimmer { background: linear-gradient(110deg, #111418 8%, #1a1d21 18%, #111418 33%); }
+.workspace-shell .shimmer::after { background: linear-gradient(90deg, transparent, rgba(255, 35, 55, 0.10), transparent); }
+
+.workspace-accent { position: relative; overflow: hidden; }
+.workspace-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 25, 48, 0.08), transparent 65%);
+}
+.workspace-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
