@@ -73,9 +73,6 @@ body { overflow-x: hidden; }
 .auth-shell input::placeholder,
 .auth-shell textarea::placeholder { color: rgba(255,255,255,.28) !important; }
 
-.workspace-shell .hover\\:bg-bg:hover { background: rgba(255,255,255,.045) !important; }
-.workspace-shell .hover\\:bg-primary-soft\\/50:hover { background: rgba(255,16,32,.10) !important; }
-
 .workspace-accent { position: relative; overflow: hidden; }
 .workspace-accent::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255,16,32,.075), transparent 72%); }
 .workspace-accent::after { content: ""; position: absolute; width: 280px; height: 280px; right: -120px; top: -130px; border-radius: 999px; background: rgba(255,16,32,.10); filter: blur(60px); pointer-events: none; }
