@@ -22,12 +22,10 @@ import {
   Youtube,
   Zap,
 } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { useState, type FormEvent } from "react";
 
 import { createClient } from "@/lib/supabase/client";
 import { useToast } from "@/lib/toast";
-
-const RED = "#ff1020";
 
 type LoginMode = "clipper" | "visitor";
 
@@ -362,7 +360,7 @@ function LoginPanel() {
       <p className="mt-2 text-xs leading-5 text-white/45">{mode === "clipper" ? "Sign in as a clipper or continue publicly as a visitor." : "No account is needed. Explore our services, work and agency information."}</p>
 
       <div className="mt-6 grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.03] p-1 text-[11px]">
-        <button type="button" onClick={() => setMode("clipper")} className={`rounded-full px-3 py-2 text-center font-semibold transition ${mode === "clipper" ? "bg-[#ff1020] text-white" : "text-white/45 hover:text-white"}`}>Login as Clipper</button>
+        <button type="button" onClick={() => { setMode("clipper"); setError(""); }} className={`rounded-full px-3 py-2 text-center font-semibold transition ${mode === "clipper" ? "bg-[#ff1020] text-white" : "text-white/45 hover:text-white"}`}>Login as Clipper</button>
         <button type="button" onClick={continueAsVisitor} className={`rounded-full px-3 py-2 text-center transition ${mode === "visitor" ? "bg-white/10 text-white" : "text-white/45 hover:text-white"}`}>Login as Visitor</button>
       </div>
 
