@@ -3,97 +3,109 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html,
 body {
-  background: #F6FAFF;
-  color: #0B2545;
+  margin: 0;
+  min-height: 100%;
+  background: #050505;
+  color: #f5f5f5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #DCE7F5 transparent;
-}
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-thumb {
-  background: #DCE7F5;
-  border-radius: 8px;
+body {
+  overflow-x: hidden;
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #292929 transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: #050505; }
+*::-webkit-scrollbar-thumb { background: #292929; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #ff1020; }
+
 :where(button, a, input, select, textarea):focus-visible {
-  outline: 2px solid #ff1f35;
-  outline-offset: 2px;
+  outline: 2px solid #ff1020;
+  outline-offset: 3px;
   border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 .shimmer {
   position: relative;
   overflow: hidden;
-  background: #EEF4FB;
+  background: #101010;
 }
 .shimmer::after {
   content: "";
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,16,32,.10), transparent);
   animation: shimmer 1.4s infinite;
 }
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
 
-/* AA Clipping workspace theme. Landing/auth pages keep their existing styles. */
-.workspace-shell {
+/* Shared AA Clipping / Stitch visual language. */
+.workspace-shell,
+.auth-shell {
   min-height: 100%;
-  color: #f5f7fa;
+  color: #f5f5f5;
   background:
-    radial-gradient(circle at 85% 0%, rgba(255, 18, 42, 0.12), transparent 28%),
-    radial-gradient(circle at 10% 35%, rgba(255, 18, 42, 0.06), transparent 24%),
-    #060708;
+    radial-gradient(circle at 82% 0%, rgba(255,16,32,.12), transparent 30%),
+    radial-gradient(circle at 8% 45%, rgba(255,16,32,.055), transparent 25%),
+    #050505;
 }
 
-.workspace-shell .bg-white {
-  background: linear-gradient(145deg, rgba(20, 22, 25, 0.98), rgba(11, 12, 14, 0.98)) !important;
+.workspace-shell .bg-white,
+.workspace-shell .bg-bg,
+.auth-shell .bg-white {
+  background: #0b0b0b !important;
 }
-.workspace-shell .bg-bg { background: #0d0f12 !important; }
-.workspace-shell .bg-primary-soft { background: rgba(255, 22, 44, 0.10) !important; }
-.workspace-shell .border-border { border-color: rgba(255, 255, 255, 0.10) !important; }
-.workspace-shell .text-text { color: #f5f7fa !important; }
-.workspace-shell .text-text-soft { color: #98a0aa !important; }
-.workspace-shell .text-primary-dark { color: #ff5262 !important; }
-.workspace-shell .hover\:bg-bg:hover { background: rgba(255, 255, 255, 0.05) !important; }
-.workspace-shell .hover\:bg-primary-soft\/50:hover { background: rgba(255, 22, 44, 0.08) !important; }
+.workspace-shell .border-border,
+.auth-shell .border-border { border-color: rgba(255,255,255,.10) !important; }
+.workspace-shell .text-text,
+.auth-shell .text-text { color: #f5f5f5 !important; }
+.workspace-shell .text-text-soft,
+.auth-shell .text-text-soft { color: rgba(255,255,255,.48) !important; }
+.workspace-shell .text-primary-dark,
+.auth-shell .text-primary-dark { color: #ff5262 !important; }
+.workspace-shell .bg-primary-soft,
+.auth-shell .bg-primary-soft { background: rgba(255,16,32,.09) !important; }
 .workspace-shell .shadow-card,
-.workspace-shell .shadow-lift { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.30) !important; }
+.workspace-shell .shadow-lift,
+.auth-shell .shadow-card { box-shadow: 0 20px 60px rgba(0,0,0,.34) !important; }
 
 .workspace-shell input,
 .workspace-shell textarea,
-.workspace-shell select {
-  color: #f5f7fa;
-  background: #0b0d10 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+.workspace-shell select,
+.auth-shell input,
+.auth-shell textarea,
+.auth-shell select {
+  color: #fff !important;
+  background: #0b0b0b !important;
+  border-color: rgba(255,255,255,.12) !important;
 }
 .workspace-shell input::placeholder,
-.workspace-shell textarea::placeholder { color: #69717c; }
-.workspace-shell .shimmer { background: linear-gradient(110deg, #111418 8%, #1a1d21 18%, #111418 33%); }
-.workspace-shell .shimmer::after { background: linear-gradient(90deg, transparent, rgba(255, 35, 55, 0.10), transparent); }
+.workspace-shell textarea::placeholder,
+.auth-shell input::placeholder,
+.auth-shell textarea::placeholder { color: rgba(255,255,255,.28) !important; }
+
+.workspace-shell .hover\\:bg-bg:hover { background: rgba(255,255,255,.045) !important; }
+.workspace-shell .hover\\:bg-primary-soft\\/50:hover { background: rgba(255,16,32,.08) !important; }
 
 .workspace-accent { position: relative; overflow: hidden; }
 .workspace-accent::before {
@@ -101,11 +113,21 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 25, 48, 0.08), transparent 65%);
+  background: linear-gradient(115deg, transparent 30%, rgba(255,16,32,.055), transparent 70%);
 }
 .workspace-grid {
   background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+/* Stitch-style utility surfaces for pages that still use the legacy components. */
+.stitch-surface {
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 24px 80px rgba(0,0,0,.30);
+}
+.stitch-red { color: #ff1020; }
+.stitch-red-bg { background: #ff1020; }
+.stitch-muted { color: rgba(255,255,255,.48); }
