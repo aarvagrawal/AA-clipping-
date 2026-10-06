@@ -15,27 +15,25 @@ const services = [
 
 export function LandingExperience() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#050505] text-white selection:bg-[#ff1020]">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/75 backdrop-blur-xl">
+    <div className="landing-root min-h-screen overflow-x-hidden bg-[#050505] text-white selection:bg-[#ff1020]">
+      <header className="landing-header fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/75 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-5 lg:px-12">
           <a href="#top" className="flex items-center gap-3"><b className="text-2xl text-[#ff1020]">AA</b><b className="tracking-[.12em]">CLIPPING</b></a>
-          <nav className="hidden gap-8 text-sm text-white/65 md:flex">
-            {[['Home','#top'],['Services','#services'],['Work','#work'],['About','#about'],['Contact','#contact']].map(([x,h]) => <a key={h} href={h} className="hover:text-white">{x}</a>)}
-          </nav>
+          <nav className="hidden gap-8 text-sm text-white/65 md:flex">{[['Home','#top'],['Services','#services'],['Work','#work'],['About','#about'],['Contact','#contact']].map(([x,h])=><a key={h} href={h} className="hover:text-white">{x}</a>)}</nav>
           <div className="hidden gap-3 md:flex"><Link href="/login" className="rounded-full border border-white/15 px-5 py-2.5 text-sm">Sign In</Link><Link href="/register" className="rounded-full bg-[#ff1020] px-5 py-2.5 text-sm font-semibold">Get Started →</Link></div>
           <div className="flex gap-2 md:hidden"><Link href="/login" className="rounded-full border border-white/15 px-4 py-2 text-xs">Sign In</Link><Link href="/visitor" className="rounded-full bg-[#ff1020] px-4 py-2 text-xs">Visitor</Link></div>
         </div>
       </header>
 
       <main id="top">
-        <section className="relative min-h-screen overflow-hidden border-b border-white/10 pt-20">
+        <section className="landing-hero relative min-h-screen overflow-hidden border-b border-white/10 pt-20">
           <div className="absolute inset-0 -z-10">
-            <motion.div initial={{opacity:0,scale:1.04}} animate={{opacity:1,scale:[1.04,1.08,1.04]}} transition={{opacity:{duration:1},scale:{duration:10,repeat:Infinity}}} className="absolute inset-0"><Image src={`${A}/aa-camera.webp`} alt="AA Clipping cinematic camera" fill priority className="object-cover object-[58%_50%]"/></motion.div>
+            <motion.div initial={{opacity:0,scale:1.04}} animate={{opacity:1,scale:[1.04,1.08,1.04]}} transition={{opacity:{duration:1},scale:{duration:10,repeat:Infinity}}} className="absolute inset-0"><Image src={`${A}/aa-camera.webp`} alt="AA Clipping cinematic camera" fill priority className="landing-hero-camera object-cover object-[58%_50%]"/></motion.div>
             <div className="absolute inset-0 bg-black/20"/><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.36)_38%,rgba(0,0,0,.08)_64%,rgba(0,0,0,.62))]"/><div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.5),transparent_32%,rgba(0,0,0,.84))]"/>
             <motion.div className="absolute left-[58%] top-[54%] h-[30vw] w-[30vw] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ff1020]/35 shadow-[0_0_90px_rgba(255,16,32,.35)]" animate={{rotate:360,scale:[.95,1.08,.95]}} transition={{rotate:{duration:24,repeat:Infinity,ease:'linear'},scale:{duration:5,repeat:Infinity}}}/>
             <motion.div className="absolute left-[58%] top-[54%] h-[45vw] w-[45vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff1020]/20 blur-3xl" animate={{scale:[.85,1.1,.9],opacity:[.35,.75,.4]}} transition={{duration:5,repeat:Infinity}}/>
           </div>
-          <div className="mx-auto grid min-h-[calc(100vh-80px)] max-w-[1500px] items-center gap-10 px-5 py-12 lg:grid-cols-[1fr_390px] lg:px-12">
+          <div className="landing-hero-content mx-auto grid min-h-[calc(100vh-80px)] max-w-[1500px] items-center gap-10 px-5 py-12 lg:grid-cols-[1fr_390px] lg:px-12">
             <div className="max-w-3xl">
               <p className="mb-6 text-xs font-semibold uppercase tracking-[.28em] text-[#ff1020]">— Video Editing & Short Form Agency</p>
               <h1 className="text-6xl font-black leading-[.88] tracking-[-.07em] sm:text-7xl lg:text-8xl"><span className="text-[#ff1020]">AA</span> CLIPPING</h1>
@@ -44,7 +42,7 @@ export function LandingExperience() {
               <div className="mt-8 flex flex-wrap gap-3"><Link href="/register" className="rounded-full bg-[#ff1020] px-6 py-3.5 font-semibold">Get Started →</Link><a href="#work" className="rounded-full border border-white/25 px-6 py-3.5 font-semibold">Explore Work</a></div>
               <div className="mt-12 grid max-w-2xl grid-cols-3 divide-x divide-white/15 border-y border-white/15 bg-black/25 py-5"><Metric value="50M+" label="Views Generated"/><Metric value="300+" label="Clippers"/><Metric value="Tier 1" label="Countries' Views"/></div>
             </div>
-            <div className="rounded-[28px] border border-[#ff1020]/35 bg-black/55 p-6 backdrop-blur-xl shadow-[0_0_60px_rgba(255,16,32,.15)]"><div className="text-xs font-semibold uppercase tracking-[.25em] text-[#ff1020]">AA Clipping Portal</div><h3 className="mt-3 text-2xl font-bold">Enter the network.</h3><p className="mt-2 text-sm leading-6 text-white/50">Clippers can submit and track content. Visitors can explore the agency.</p><div className="mt-7 grid gap-3"><Link href="/login" className="rounded-xl bg-[#ff1020] px-5 py-3.5 text-center text-sm font-semibold">Login as Clipper</Link><Link href="/visitor" className="rounded-xl border border-white/15 px-5 py-3.5 text-center text-sm font-semibold">Login as Visitor</Link></div><div className="mt-7 border-t border-white/10 pt-5 text-center text-[10px] uppercase tracking-[.2em] text-white/30">50M+ views · 300+ clippers</div></div>
+            <div className="landing-portal rounded-[28px] border border-[#ff1020]/35 bg-black/55 p-6 backdrop-blur-xl shadow-[0_0_60px_rgba(255,16,32,.15)]"><div className="text-xs font-semibold uppercase tracking-[.25em] text-[#ff1020]">AA Clipping Portal</div><h3 className="mt-3 text-2xl font-bold">Enter the network.</h3><p className="mt-2 text-sm leading-6 text-white/50">Clippers can submit and track content. Visitors can explore the agency.</p><div className="mt-7 grid gap-3"><Link href="/login" className="rounded-xl bg-[#ff1020] px-5 py-3.5 text-center text-sm font-semibold">Login as Clipper</Link><Link href="/visitor" className="rounded-xl border border-white/15 px-5 py-3.5 text-center text-sm font-semibold">Login as Visitor</Link></div><div className="mt-7 border-t border-white/10 pt-5 text-center text-[10px] uppercase tracking-[.2em] text-white/30">50M+ views · 300+ clippers</div></div>
           </div>
         </section>
 
