@@ -21,15 +21,7 @@ body { overflow-x: hidden; }
 @keyframes shimmer { 100% { transform: translateX(100%); } }
 
 .workspace-shell,
-.auth-shell {
-  min-height: 100%;
-  color: #f5f5f5;
-  background:
-    radial-gradient(circle at 82% 0%, rgba(255,16,32,.18), transparent 30%),
-    radial-gradient(circle at 8% 45%, rgba(255,16,32,.08), transparent 25%),
-    #050505;
-}
-
+.auth-shell { min-height: 100%; color: #f5f5f5; background: radial-gradient(circle at 82% 0%, rgba(255,16,32,.18), transparent 30%), radial-gradient(circle at 8% 45%, rgba(255,16,32,.08), transparent 25%), #050505; }
 .workspace-shell .bg-white,
 .workspace-shell .bg-bg,
 .auth-shell .bg-white { background: #0a0a0a !important; }
@@ -46,45 +38,76 @@ body { overflow-x: hidden; }
 .workspace-shell .shadow-card,
 .workspace-shell .shadow-lift,
 .auth-shell .shadow-card { box-shadow: 0 24px 80px rgba(0,0,0,.42), 0 0 40px rgba(255,16,32,.035) !important; }
-
 .workspace-shell input,
 .workspace-shell textarea,
 .workspace-shell select,
 .auth-shell input,
 .auth-shell textarea,
-.auth-shell select {
-  color: #fff !important;
-  background: #0a0a0a !important;
-  border-color: rgba(255,255,255,.13) !important;
-}
-
+.auth-shell select { color: #fff !important; background: #0a0a0a !important; border-color: rgba(255,255,255,.13) !important; }
 .workspace-shell input:focus,
 .workspace-shell textarea:focus,
 .workspace-shell select:focus,
 .auth-shell input:focus,
 .auth-shell textarea:focus,
-.auth-shell select:focus {
-  border-color: rgba(255,16,32,.55) !important;
-  box-shadow: 0 0 0 3px rgba(255,16,32,.10), 0 0 28px rgba(255,16,32,.08);
-}
-
+.auth-shell select:focus { border-color: rgba(255,16,32,.55) !important; box-shadow: 0 0 0 3px rgba(255,16,32,.10), 0 0 28px rgba(255,16,32,.08); }
 .workspace-shell input::placeholder,
 .workspace-shell textarea::placeholder,
 .auth-shell input::placeholder,
 .auth-shell textarea::placeholder { color: rgba(255,255,255,.28) !important; }
-
 .workspace-accent { position: relative; overflow: hidden; }
 .workspace-accent::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255,16,32,.075), transparent 72%); }
 .workspace-accent::after { content: ""; position: absolute; width: 280px; height: 280px; right: -120px; top: -130px; border-radius: 999px; background: rgba(255,16,32,.10); filter: blur(60px); pointer-events: none; }
 .workspace-grid { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 32px 32px; }
-
 .stitch-surface { background: #0a0a0a; border: 1px solid rgba(255,255,255,.10); box-shadow: 0 24px 80px rgba(0,0,0,.40); }
 .stitch-red { color: #ff1020; }
 .stitch-red-bg { background: #ff1020; }
 .stitch-muted { color: rgba(255,255,255,.48); }
-
-.workspace-shell [class*="rounded-2xl"],
-.workspace-shell [class*="rounded-3xl"],
-.auth-shell [class*="rounded-2xl"] { border-color: rgba(255,255,255,.09); }
+.workspace-shell [class*="rounded-2xl"], .workspace-shell [class*="rounded-3xl"], .auth-shell [class*="rounded-2xl"] { border-color: rgba(255,255,255,.09); }
 .workspace-shell a:hover { color: #ff5262; }
 .workspace-shell button:hover { border-color: rgba(255,16,32,.35); }
+
+/* Responsive-only adjustments: desktop layout remains unchanged. */
+@media (max-width: 767px) {
+  .landing-root { width: 100%; overflow-x: clip; }
+  .landing-header > div { height: 64px !important; padding-left: 16px !important; padding-right: 16px !important; }
+  .landing-header b:last-child { font-size: 14px; }
+  .landing-hero { padding-top: 64px !important; min-height: 0 !important; }
+  .landing-hero > div:first-child { position: absolute; height: 100%; min-height: 760px; }
+  .landing-hero-camera { object-position: 66% center !important; transform: scale(1.05); }
+  .landing-hero-content { min-height: 760px !important; grid-template-columns: 1fr !important; gap: 28px !important; padding: 86px 16px 40px !important; align-items: end !important; }
+  .landing-hero-content > div:first-child { max-width: 100% !important; }
+  .landing-hero-content h1 { font-size: clamp(48px, 15vw, 72px) !important; line-height: .9 !important; }
+  .landing-hero-content h2 { margin-top: 20px !important; font-size: clamp(20px, 6vw, 30px) !important; line-height: 1.05 !important; }
+  .landing-hero-content > div:first-child > p { line-height: 1.6 !important; }
+  .landing-hero-content .mt-8 { margin-top: 22px !important; }
+  .landing-hero-content .mt-12 { margin-top: 28px !important; }
+  .landing-hero-content .grid-cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+  .landing-hero-content .grid-cols-3 > div { min-width: 0; padding-left: 8px; padding-right: 8px; }
+  .landing-hero-content .grid-cols-3 > div:first-child { padding-left: 0; }
+  .landing-hero-content .grid-cols-3 .text-xl { font-size: 17px !important; }
+  .landing-hero-content .grid-cols-3 .text-\[10px\] { font-size: 8px !important; line-height: 1.25 !important; }
+  .landing-portal { width: 100%; max-width: 100%; padding: 20px !important; border-radius: 22px !important; }
+  .landing-portal h3 { font-size: 21px !important; }
+  .landing-root section:not(.landing-hero) { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .landing-root section > div { padding-left: 16px !important; padding-right: 16px !important; }
+  .landing-root section h2 { font-size: clamp(30px, 9vw, 46px) !important; line-height: .98 !important; }
+  .landing-root section p { max-width: 100%; }
+  .landing-root .min-h-\[390px\] { min-height: 260px !important; }
+  .landing-root footer { padding-top: 32px !important; padding-bottom: 32px !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .landing-header > div { padding-left: 28px !important; padding-right: 28px !important; }
+  .landing-hero-content { grid-template-columns: minmax(0, 1fr) 330px !important; padding-left: 28px !important; padding-right: 28px !important; gap: 28px !important; }
+  .landing-hero-camera { object-position: 60% center !important; }
+  .landing-root section > div { padding-left: 28px !important; padding-right: 28px !important; }
+  .landing-root section h2 { font-size: clamp(42px, 6vw, 60px); }
+}
+
+@media (max-width: 380px) {
+  .landing-header b:last-child { display: none; }
+  .landing-hero-content { padding-top: 76px !important; }
+  .landing-hero-content h1 { font-size: 45px !important; }
+  .landing-hero-content .grid-cols-3 .text-xl { font-size: 15px !important; }
+  .landing-portal { padding: 17px !important; }
+}
