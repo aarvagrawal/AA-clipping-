@@ -1,35 +1,95 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+
+const images = {
+  hero: "https://lh3.googleusercontent.com/aida-public/AB6AXuCztDL6yMOyuvNV12qcCmNFjiFaqmvj5E4yOrNRv1_6bckC_Pruq06Q0Ir1MnZTOAYI6l26729yqBJC3-MPR0D_hWxd2XUIUVKqpmdAPO5TaxS5ARJ0OoVLcxe8glLw7pHpCAECksho1XdKVeqYrWoYLPvzdu7ElbuKU16u5hOqXltrHdEuz-CH77x1sazyW8ejpz88Y9ipbkPLX16p5qsSka-A1DPJ4RxKiT1Q3D7hVrld5-kSOKQi",
+  edit: "https://lh3.googleusercontent.com/aida-public/AB6AXuC6gWrWWPljzvHz1s4p5M5IVk6Pqo1OYe_vRtUKWYvqqIf3efdNNxGKwrk-y22Izkj7sgCDn7oZ4xq7OZ16Dia4zeHYBoDAYVzfsR2IfiprbslcSjCSNi6Wp1_J29Z35GoymiAXi-bl2H-1Q6anp1V1ct6AzWfn3kioL_Raz_uPWKavxry0F8xe4FUX-p0UH7ctmg6qVUVam7ZiX-myLcdTQadTMDMJN3iGsiHm1p9hmKBSK1O28Ssc",
+  creator: "https://lh3.googleusercontent.com/aida-public/AB6AXuAwDBSMwtZ7l0217377UiXMbqOA0zzPowz0lRfwYPXZRoYLXC-c4Qsn-76rJm2q07sF3UhHeo0VyiqtG078JlMgk7tChjRH7xOdvpL-Mh1tZ8EJX1Ddc_x5VXQmJFQSiWGwfx6PwefQZJ4U8O3i1iAGxGh6JpBt_OlDbahBPNbAmx1olZe_0dGkjIyGFwzjbrtgQob0B5xUThiOMMp_4bS5efLFEk5bEa_slAW6U4QXeo73l_utHtQW",
+  case1: "https://lh3.googleusercontent.com/aida-public/AB6AXuDG-u4KJZ3nz8gl7C56MVfelokxcwhdyDPyjIYDjkFsdyb9oz_LCnJHMmC1eEoJ3aQ8ZJDcP1kwEnoVO6Gy_WJ28TU8ZtgslowiZOZ-XFE3rd-Y0jwiplQ02zm06INUqDrwCfBR_lqo5Kaf8FI0BA0jMFi6iTaFwzNKHHAASKBovL6X7DXJ7tENOVYJU2m-b27cCBmSZkz9dOU-9SZUxUXsJuVxF2z6No2KRUKNxpsFdMgWhOK9vG62",
+  case2: "https://lh3.googleusercontent.com/aida-public/AB6AXuCrzXOcBDQmhTRIzMTjrAY7fv2yQ2VfNiHuTIYagNP5giaGdoX384h5lD7Dw0ICEH_B7o8Ha9zC6mH0EKkv_535ta7Yfc4hN2pUAxz5Ckw6MwwoykSUQ0Zqu-PMzT5Vzsj8JdEQ1KfgweWvaZQNzbj1a8S8Amnjy3eavZnADJNckKou69xksc51wjr6t5J0JpKvWd_7skPDWR6p-EPjTQBWG3rkrct6eupvF88Vp4zskMZeHBfQW7c-",
+  case3: "https://lh3.googleusercontent.com/aida-public/AB6AXuB2nFD23Y8IOdsmnJOV_yAgeq_HbIgL4PhrJ_v7_RvP4j8FOT8Md2SxuFlqlg2ddDCVwRgj9CFMKrEkLR-NW4H_j7oHL801fof2J5eLVvQZl81E6-k1Eo0yDg_FGn2HraK61y5zDxHuNgG-lWvOJuo841PP6tIQsvbkWQ_U0w7MERmhTo_qy-pXl1DNp-EJo9_3Yz0H0qC5dnGiaTLLvrV6wyJINVUixJnsC3jQMIdK7DTibrWro3YL",
+  case4: "https://lh3.googleusercontent.com/aida-public/AB6AXuDDFmmGJY1Q_jFKGUbkPciqR0Nv12bS_trgYvcieiflpycLhmJDZRnDlrjB0fEbRU90FoI71JIqYRmd-6f6tEMVy3ZY0nBvebDKR7Ze_ISsjUL8NzMW9WU37FrnM_HauMfHrKgkt84kLWdXQg2Zpftdlv5pXQKpeXOdeIwy0TbIoXPvo1jVdoZXIqTGaXCHy3j1-CbBWuv029I1pcYwWSXU4X7IFxPx-U8xxdaLvR8tRIH_1EjQxZgh",
+};
+
+const nav = [
+  ["Home", "#home"], ["Services", "#services"], ["Work & Portfolio", "#portfolio"],
+  ["Results", "#results"], ["How It Works", "#how-it-works"], ["Clipper Portal", "/login"], ["Admin Portal", "/admin"],
+];
+
+const services = [
+  ["01 // Retain", "80%+ RETENTION", "Short-Form Virality Engine", "TikToks, Reels, and YouTube Shorts precision-cut to sub-millisecond cadence. Subtitled kinetic animations, psychoacoustic sound effects, and frame-rate shifts that trap user attention.", images.edit, "Keyframe Audio Sync", "graphic_eq"],
+  ["02 // Scale", "", "Streamer & Creator Repurposing", "Converting 6-hour Twitch & Kick livestreams into a 15-clip multi-channel distribution payload within 12 hours of broadcast.", images.creator, "Rapid 12H Delivery", "stream"],
+];
+
+const cases = [
+  [images.case1, "Streamer Campaign", "14.2M", "Views in 48 Hours", "Retention: 92%", "Case 01 // Viral Spike", "TikTok & Shorts", "Top 5 Twitch Streamer Syndication Blitz", "Isolated unscripted high-tension gameplay reaction, deployed multi-layered kinetic typographic subtitles, and syndicated through 42 decentralized clipping accounts simultaneously."],
+  [images.case2, "Brand Blitz", "380%", "ROAS Scale", "CAC Drop: -46%", "Case 02 // Performance Ad UGC", "Fintech Scale", "Next-Gen Neobank App Product Launch", "Engineered hook-first TikTok creative angles addressing immediate user pain points. Generated over 120,000 app installs within the initial 30 days of media spend."],
+  [images.case3, "Creator Growth", "0 → 500K", "Subscribers", "Timeline: 90 Days", "Case 03 // Repurposing", "YouTube Shorts", "Silicon Valley Tech Analyst Channel Takeover", "Extracted micro-insights from technical software reviews, transformed them into ultra-snappy 35-second explainer clips, multiplying subscriber velocity by 8x."],
+  [images.case4, "Podcast Expansion", "28.5M", "Total Reach", "Top 10 Business", "Case 04 // Syndication Fleet", "Reels & TikTok", "Global Tier-1 Business & Venture Podcast", "Weekly 2-hour longform podcast episodes fragmented into 25 high-leverage snippets distributed across 80+ fan-operated accounts, dominating TikTok's business category."],
+];
+
+function Icon({ children }: { children: string }) { return <span className="material-symbols-outlined">{children}</span>; }
 
 export default function LandingPage() {
+  const [mode, setMode] = useState<"clipper" | "visitor">("clipper");
+  const [views, setViews] = useState(82400);
+
   useEffect(() => {
-    // The Stitch export is the visual source of truth for the landing page.
-    // Execute the exported bundle directly in the Next.js document so the
-    // original DOM, CSS, assets and animations render without an iframe.
-    const existing = document.querySelector<HTMLScriptElement>(
-      'script[data-aa-stitch="landing"]'
-    );
-
-    if (existing) return;
-
-    const script = document.createElement("script");
-    script.src = "/stitch/landing.js";
-    script.async = false;
-    script.dataset.aaStitch = "landing";
-    document.body.appendChild(script);
-
-    return () => {
-      // Do not remove the generated Stitch DOM on normal client navigation;
-      // Next.js can remount this component during development/route changes.
-      // The bundle itself owns the generated landing markup.
+    const start = 82400, target = 84574, duration = 2000, started = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min((now - started) / duration, 1);
+      setViews(Math.floor(start + (target - start) * p));
+      if (p < 1) requestAnimationFrame(tick);
     };
+    requestAnimationFrame(tick);
   }, []);
 
   return (
-    <main
-      aria-label="AA Clipping landing page"
-      className="min-h-screen w-full overflow-x-hidden bg-[#131315]"
-    />
+    <div className="aa-site">
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+        html{scroll-behavior:smooth} body{margin:0;background:#131315;color:#e5e1e4} .aa-site{font-family:Inter,system-ui,sans-serif;background:#131315;min-height:100vh;color:#e5e1e4}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased}.outfit{font-family:Outfit,sans-serif}.space{font-family:'Space Grotesk',sans-serif}.card{background:#201f22;border-radius:1rem}.pill{border-radius:9999px}.red{color:#ff5451}.muted{color:#e4beba}.container{max-width:1280px;margin:auto;padding-left:24px;padding-right:24px}.glow{box-shadow:0 0 30px rgba(255,84,81,.35)}
+        @media(max-width:900px){.container{padding-left:16px;padding-right:16px}.desktop-nav{display:none!important}.hero-grid{grid-template-columns:1fr!important}.metric-grid{grid-template-columns:1fr 1fr!important}.case-grid{grid-template-columns:1fr!important}.service-grid{grid-template-columns:1fr!important}.hero-title{font-size:48px!important}.hero-card{margin-top:20px}.hide-mobile{display:none!important}}
+      `}</style>
+
+      <div className="fixed inset-0 pointer-events-none z-0"><div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#bb0112]/20 blur-3xl"/><div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#ff5451]/15 blur-3xl"/></div>
+
+      <header className="fixed top-0 left-0 w-full z-50 bg-[#0e0e10]/85 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,.85)]">
+        <div className="h-20 container flex items-center justify-between gap-5">
+          <a href="#home" className="flex items-center gap-3 shrink-0"><div className="w-10 h-10 rounded-xl bg-[#2a2a2c] flex items-center justify-center glow"><b className="outfit text-xl red">AA</b></div><div><div className="outfit font-bold tracking-wider">AA CLIPPING</div><div className="space text-[10px] tracking-[.2em] uppercase muted">Studio & Network</div></div></a>
+          <nav className="desktop-nav flex items-center gap-1 bg-[#1c1b1d]/80 px-3 py-1.5 pill">{nav.map(([label,href])=><a key={label} href={href} className="text-sm px-3 py-1.5 rounded-full text-[#e4beba] hover:text-white hover:bg-[#2a2a2c] transition">{label}</a>)}</nav>
+          <div className="flex items-center gap-2"><Link href="/login" className="hidden md:inline-flex px-4 py-2 rounded-full bg-[#201f22] text-sm">Sign In</Link><Link href="/register" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff5451] text-[#5c0008] font-bold text-sm glow">Get Started <Icon>arrow_forward</Icon></Link><div className="w-8 h-8 rounded-full bg-[#ffb3ad] flex items-center justify-center"><Icon>person</Icon></div></div>
+        </div>
+      </header>
+
+      <main className="relative z-10 pt-20">
+        <div className="container py-8">
+          <section id="home" className="relative min-h-[92vh] overflow-hidden rounded-2xl bg-[#0e0e10] py-10 px-6 lg:px-12 flex flex-col justify-between">
+            <div className="absolute inset-0 opacity-40 bg-cover bg-center mix-blend-screen scale-105" style={{backgroundImage:`url(${images.hero})`}}/>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(187,1,18,.35),transparent_38%),radial-gradient(circle_at_20%_90%,rgba(255,84,81,.12),transparent_40%)]"/>
+            <div className="relative z-10 hero-grid grid grid-cols-12 gap-10 items-center my-auto py-12">
+              <div className="col-span-7"><div className="flex items-center gap-3 mb-6"><span className="w-8 h-[2px] bg-[#ff5451]"/><span className="space text-[11px] tracking-[.22em] uppercase red font-bold">Video Editing & Short Form Agency</span></div><h1 className="hero-title outfit text-[72px] leading-[.95] font-black tracking-[-.04em] uppercase"><span className="red">AA</span><br/>CLIPPING</h1><h2 className="outfit text-4xl font-black uppercase mt-5 max-w-2xl">Turning Moments Into <span className="red">Viral</span> Stories.</h2><p className="text-base leading-7 text-[#e4beba] max-w-xl mt-5">We help creators, brands, and businesses turn raw footage into scroll-stopping short-form content. Turn content into attention with precision editorial pacing and algorithmic velocity.</p><div className="flex flex-wrap gap-4 mt-7"><Link href="/register" className="px-8 py-3.5 pill bg-[#ff5451] text-[#5c0008] font-bold glow inline-flex gap-2 items-center">Get Started <Icon>arrow_forward</Icon></Link><a href="#portfolio" className="px-7 py-3.5 pill bg-[#2a2a2c]/90 inline-flex gap-2 items-center">Explore Work <span className="red"><Icon>play_arrow</Icon></span></a></div></div>
+              <div className="col-span-5 flex justify-center lg:justify-end"><div className="hero-card w-full max-w-md bg-[#1c1b1d]/95 backdrop-blur-2xl rounded-2xl p-7 shadow-[0_20px_60px_rgba(0,0,0,.85)]"><div className="flex justify-between mb-5"><b className="outfit red">AA <span className="text-white">CLIPPING</span></b><span className="space text-[10px] uppercase red">● Clipper Gate</span></div><h3 className="outfit text-2xl font-bold">Welcome Back</h3><p className="text-xs muted mt-1 mb-6">Choose how you want to access your production hub.</p><div className="grid grid-cols-2 p-1 rounded-full bg-[#0e0e10] mb-6"><button onClick={()=>setMode("clipper")} className={`py-2 rounded-full text-[11px] font-bold uppercase ${mode==="clipper"?'bg-[#ff5451] text-[#5c0008]':'text-[#e4beba]'}`}>Login as Clipper</button><button onClick={()=>setMode("visitor")} className={`py-2 rounded-full text-[11px] font-bold uppercase ${mode==="visitor"?'bg-[#ff5451] text-[#5c0008]':'text-[#e4beba]'}`}>Login as Visitor</button></div>{mode==="clipper"?<><label className="space text-[11px] uppercase muted">Email</label><input className="w-full mt-1 mb-4 bg-[#0e0e10] rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#ff5451]" placeholder="Enter your email" type="email"/><label className="space text-[11px] uppercase muted">Password</label><input className="w-full mt-1 bg-[#0e0e10] rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#ff5451]" placeholder="Enter your password" type="password"/><div className="flex justify-end mt-2"><Link href="/forgot-password" className="text-xs red">Forgot password?</Link></div><Link href="/login" className="mt-5 w-full py-3.5 rounded-xl bg-[#ff5451] text-[#5c0008] font-bold uppercase text-sm flex justify-center">Sign In <Icon>arrow_forward</Icon></Link><Link href="/register" className="mt-4 w-full py-3 rounded-xl bg-[#2a2a2c] text-center text-xs uppercase">Create Clipper Account</Link></>:<><div className="p-5 rounded-xl bg-[#0e0e10] text-center"><Icon>visibility</Icon><p className="outfit text-xl font-bold mt-2">Visitor Access</p><p className="text-xs muted mt-2">Explore our work, services and results without clipper tools.</p></div><Link href="/visitor" className="mt-5 w-full py-3.5 rounded-xl bg-[#ff5451] text-[#5c0008] font-bold uppercase text-sm flex justify-center">Continue as Visitor <Icon>arrow_forward</Icon></Link></>}</div></div>
+            </div>
+            <div className="relative z-10 metric-grid grid grid-cols-4 gap-4 bg-[#0e0e10]/80 backdrop-blur-md p-4 rounded-2xl"><Metric icon="visibility" value="50M+" label="Views Generated"/><Metric icon="groups" value="300+" label="Active Clippers"/><Metric icon="bolt" value="Tier 1" label="Audience Reach"/><Metric icon="public" value="5+" label="Major Regions"/></div>
+          </section>
+
+          <section id="services" className="mt-24 space-y-12"><SectionTag text="Capabilities"/><h2 className="outfit text-4xl font-black uppercase">Precision Short-Form Engineering</h2><p className="muted max-w-md">Engineered for instant hooks, 80%+ retention velocity, and converting cold audiences into obsessive superfans.</p><div className="service-grid grid grid-cols-12 gap-6">{services.map((s,i)=><div key={s[0]} className={`${i===0?'col-span-7':'col-span-5'} card p-8 flex flex-col justify-between min-h-[340px] group`}><div><div className="flex justify-between mb-8"><span className="space text-[11px] red bg-[#2a2a2c] px-3 py-1 pill">{s[0]}</span><span className="space text-xs muted">{s[1]}</span></div><h3 className="outfit text-2xl font-bold">{s[2]}</h3><p className="text-sm leading-6 muted mt-3">{s[3]}</p></div><div className="relative h-44 mt-6 rounded-xl overflow-hidden"><img src={s[4]} className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition duration-500" alt=""/><div className="absolute inset-0 bg-gradient-to-t from-[#201f22] to-transparent"/><span className="absolute bottom-3 left-4 space text-[10px] uppercase bg-[#2a2a2c]/90 px-3 py-1 rounded-full">{s[5]}</span></div></div>)}<SmallService title="High-ROAS Brand UGC" icon="shopping_bag" text="Performance ad creatives disguised as native organic clips. Tuned precisely for low customer acquisition costs across Meta, TikTok, and YouTube Ads."/><SmallService title="Multi-Cam Podcast Syndication" icon="mic" text="Automated speaker-switching, animated word-level highlighting, B-roll overlays, and deep-topic hook identification for longform episodes."/><SmallService title="Decentralized Clipper Fleets" icon="hub" text="A private network of 300+ vetted clippers publishing synchronized clip batches across niche accounts."/></div></section>
+
+          <section id="portfolio" className="mt-28 space-y-12"><SectionTag text="Proven Deployments"/><h2 className="outfit text-4xl font-black uppercase">Work & Case Studies</h2><div className="case-grid grid grid-cols-2 gap-8">{cases.map(c=><CaseCard key={c[1]} data={c}/>)}</div></section>
+
+          <section id="results" className="mt-28 mb-12 space-y-12"><SectionTag text="Algorithmic Dominance"/><h2 className="outfit text-4xl font-black uppercase">Performance & Live Proof</h2><div className="grid grid-cols-12 gap-8"><div className="col-span-7 card p-8"><div className="flex justify-between"><span className="space text-xs uppercase font-bold">🔴 Live Stream Campaign Viewport</span><span className="space text-xs red">Simulated Stream</span></div><div className="py-12"><span className="space text-xs uppercase muted">Active Clip Velocity</span><div className="flex items-baseline gap-3"><span className="outfit text-7xl font-black tracking-tight">{views.toLocaleString()}</span><span className="outfit text-xl font-bold red">▲ +1,480/hr</span></div><p className="text-xs muted mt-2">Real-time aggregate consumption telemetry recorded across Tier-1 territories (US, UK, CA, AU).</p></div><div className="h-24 rounded-xl bg-[#0e0e10] p-3"><svg viewBox="0 0 400 60" className="w-full h-full"><path d="M0,50 C60,10 120,8 180,18 C240,28 320,12 400,5" stroke="#ff5451" strokeWidth="3" fill="none"/><path d="M0,50 C60,10 120,8 180,18 C240,28 320,12 400,5 L400,60 L0,60 Z" fill="#ff5451" opacity=".12"/></svg></div></div><div className="col-span-5 card p-8"><h3 className="outfit text-xl font-bold mb-6">Top Clipper Network Leaderboard</h3>{[['1','Kaelen_Edits','6.4M','Gaming & Reaction'],['2','VortexCuts','4.9M','Podcast Repurpose'],['3','NovaPulse','3.8M','SaaS & Tech UGC']].map(r=><div key={r[0]} className="flex justify-between p-3.5 rounded-xl bg-[#2a2a2c] mb-3"><div className="flex gap-3"><b className="w-8 h-8 rounded-full bg-[#353437] flex items-center justify-center">{r[0]}</b><div><b className="block">{r[1]}</b><span className="text-xs muted">{r[3]}</span></div></div><div className="text-right"><b className="outfit text-xl">{r[2]}</b><span className="block text-[10px] red uppercase">Views</span></div></div>)}<Link href="/register" className="text-xs red uppercase font-bold">Apply as Clipper →</Link></div></div><div className="bg-[#0e0e10] p-6 rounded-xl flex flex-col sm:flex-row justify-between gap-4"><div><span className="space text-[10px] uppercase muted">Quality Standard Guaranteed</span><p className="italic mt-1">“Curated with relentless craft, uncompromising frame rate fidelity, and viral intuition.”</p></div><div className="text-right"><span className="space text-sm red font-bold">Aarv Agrawal</span><span className="block text-[10px] uppercase muted">Founder & Managing Director</span></div></div><div className="card p-10 flex flex-col md:flex-row items-center justify-between gap-8"><div><span className="space text-[11px] red uppercase tracking-[.2em] font-bold">Unleash Your Content Pipeline</span><h3 className="outfit text-4xl font-black uppercase mt-2">Ready to Dominate the Algorithm?</h3><p className="muted max-w-xl mt-3">Whether you need a dedicated editing fleet for your brand or want to enlist as an authorized clipper, AA CLIPPING accelerates your output.</p></div><div className="flex flex-wrap gap-4"><Link href="/register" className="px-8 py-4 pill bg-[#ff5451] text-[#5c0008] font-bold">Start Clipping Campaign 🚀</Link><Link href="/register" className="px-7 py-4 pill bg-[#0e0e10]">Join as Clipper</Link></div></div></section>
+        </div>
+      </main>
+
+      <footer className="bg-[#0e0e10] py-16"><div className="container grid md:grid-cols-12 gap-10"><div className="md:col-span-5"><b className="outfit text-xl"><span className="red">AA</span> CLIPPING</b><h3 className="outfit text-xl font-semibold mt-5">Turn content into attention.</h3><p className="muted text-sm max-w-sm mt-2">High-octane viral syndication and precision post-production infrastructure powering elite streamers and digital creators globally.</p></div><div className="md:col-span-4"><span className="space text-[10px] uppercase muted">Performance Recap</span><div className="grid grid-cols-2 gap-4 mt-3"><Metric value="50M+" label="Aggregated Views"/><Metric value="300+" label="Active Clippers"/></div></div><div className="md:col-span-3"><span className="space text-[10px] uppercase muted">Quick Links</span><div className="flex flex-col gap-2 mt-3 text-sm muted"><a href="#services">Services</a><Link href="/login">Clipper Portal</Link><a href="#results">Creator Growth</a><a href="#results">API & Submissions</a></div></div></div><div className="container border-t border-[#353437] mt-10 pt-7 flex flex-col sm:flex-row justify-between gap-3 text-xs muted"><span>© 2025 AA CLIPPING Network. All rights reserved.</span><span className="uppercase tracking-widest">Founded by <b className="red">Aarv Agrawal</b></span></div></footer>
+    </div>
   );
 }
+
+function Metric({icon,value,label}:{icon?:string;value:string;label:string}){return <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-full bg-[#2a2a2c] flex items-center justify-center red">{icon&&<Icon>{icon}</Icon>}</div><div><b className="outfit text-2xl font-extrabold block">{value}</b><span className="space text-[10px] muted uppercase tracking-wider">{label}</span></div></div>}
+function SectionTag({text}:{text:string}){return <div className="flex items-center gap-2"><span className="w-6 h-[2px] bg-[#ff5451]"/><span className="space text-[11px] uppercase tracking-widest red font-bold">{text}</span></div>}
+function SmallService({title,icon,text}:{title:string;icon:string;text:string}){return <div className="col-span-4 card p-7 min-h-[220px] flex flex-col justify-between"><div><div className="flex justify-between"><span className="space text-[11px] red uppercase bg-[#2a2a2c] px-3 py-1 pill">Convert</span><span className="red"><Icon>{icon}</Icon></span></div><h3 className="outfit text-xl font-bold mt-6">{title}</h3><p className="text-sm muted leading-6 mt-2">{text}</p></div></div>}
+function CaseCard({data}:{data:string[]}){return <article className="card overflow-hidden group"><div className="relative h-72"><img src={data[0]} alt="" className="w-full h-full object-cover group-hover:scale-105 transition duration-700"/><div className="absolute inset-0 bg-gradient-to-t from-[#201f22] via-transparent to-transparent"/><span className="absolute top-4 left-4 bg-[#0e0e10]/90 px-3 py-1.5 rounded-full text-[10px] uppercase font-bold">● {data[1]}</span><div className="absolute bottom-4 left-6"><b className="outfit text-3xl bg-[#ff5451] text-[#5c0008] px-3 py-1 rounded-lg">{data[2]}</b><span className="block text-[10px] uppercase font-bold mt-1">{data[3]}</span></div></div><div className="p-6"><div className="flex justify-between text-[10px] uppercase muted"><span>{data[5]}</span><span>{data[6]}</span></div><h3 className="outfit text-xl font-bold mt-3">{data[7]}</h3><p className="text-sm muted leading-6 mt-2">{data[8]}</p></div></article>}
