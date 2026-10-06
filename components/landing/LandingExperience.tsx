@@ -76,22 +76,24 @@ function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){ret
 function Metric({icon:Icon,value,label}:{icon:typeof Eye;value:string;label:string}){return <div className="px-3 first:pl-0"><div className="flex items-center gap-2 text-[#ff1020]"><Icon size={16}/><span className="text-lg font-bold sm:text-xl">{value}</span></div><div className="mt-1 text-[10px] uppercase tracking-[.13em] text-white/35">{label}</div></div>}
 function SectionIntro({eyebrow,title,body}:{eyebrow:string;title:string;body:string}){return <div><div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.28em] text-[#ff1020]"><span className="h-px w-7 bg-[#ff1020]"/>{eyebrow}</div><h2 className="mt-4 text-4xl font-black uppercase tracking-[-.04em] sm:text-5xl">{title}</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-white/45 sm:text-base">{body}</p></div>}
 
-function CameraVisual(){return <div className="order-1 flex min-h-[390px] items-center justify-center lg:order-2 lg:min-h-[600px]"><motion.div initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.15}} style={{perspective:1200}} className="relative w-full max-w-[760px] [transform-style:preserve-3d]">
-  <motion.div animate={{scale:[1,.92,1.08,.96,1],opacity:[.42,.72,.5,.8,.42],rotate:[0,2,-3,1,0]}} transition={{duration:3.8,repeat:Infinity,ease:"easeInOut"}} className="absolute left-1/2 top-1/2 z-0 h-[48%] w-[48%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,45,45,.95)_0%,rgba(255,16,32,.72)_25%,rgba(255,65,25,.42)_46%,rgba(255,16,32,.08)_68%,transparent_76%)] blur-[14px]"/>
-  <motion.div animate={{scale:[1,1.12,.96,1.06,1],opacity:[.5,.9,.62,.82,.5]}} transition={{duration:2.7,repeat:Infinity,ease:"easeInOut"}} className="absolute left-1/2 top-1/2 z-0 h-[64%] w-[64%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2px] border-[#ff1020]/40 shadow-[0_0_55px_rgba(255,16,32,.55),0_0_110px_rgba(255,55,15,.28)]"/>
-  <motion.div animate={{rotate:360}} transition={{duration:5.5,repeat:Infinity,ease:"linear"}} className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[18px] border-transparent border-t-[#ff3b20]/55 border-r-[#ff1020]/25 blur-[8px]"/>
-  <motion.div animate={{rotateY:[-5,5,-5],rotateZ:[-.4,.4,-.4],y:[0,-7,0],scale:[1,1.012,1]}} transition={{duration:7.5,repeat:Infinity,ease:"easeInOut"}} className="relative z-10 [transform-style:preserve-3d]">
-    <div className="relative mx-auto h-[390px] w-full max-w-[700px] overflow-hidden rounded-3xl border border-[#ff1020]/35 bg-black/80 shadow-[0_35px_80px_rgba(0,0,0,.9)] sm:h-[470px] lg:h-[540px]">
-      <motion.img src="/landing/aa-camera.webp" alt="Cinematic AA Clipping camera" animate={{scale:[1.16,1.22,1.18,1.24,1.16],x:[0,-8,5,-4,0],y:[10,4,8,2,10]}} transition={{duration:11,repeat:Infinity,ease:"easeInOut"}} className="absolute inset-0 h-full w-full object-cover object-[50%_44%]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_58%_50%,transparent_25%,rgba(0,0,0,.18)_55%,rgba(0,0,0,.78)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent" />
+function CameraVisual(){return <div className="order-1 flex min-h-[430px] items-center justify-center lg:order-2 lg:min-h-[650px]">
+  <motion.div initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.15}} className="relative flex h-[440px] w-full max-w-[820px] items-center justify-center sm:h-[520px] lg:h-[650px]">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_50%,rgba(255,20,30,.26),transparent_36%),radial-gradient(circle_at_50%_55%,rgba(255,70,20,.13),transparent_62%)]" />
+    <div className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff1020]/25 shadow-[0_0_90px_rgba(255,16,32,.2)]" />
+    <div className="relative z-10 h-[92%] w-full overflow-hidden rounded-[34px] bg-[#070707] [mask-image:linear-gradient(to_bottom,black_0%,black_86%,transparent_100%)]">
+      <motion.img
+        src="/landing/aa-camera.webp"
+        alt="AA Clipping cinematic camera"
+        className="absolute left-1/2 top-1/2 h-[150%] w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-[50%_57%]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,transparent_27%,rgba(0,0,0,.08)_45%,rgba(0,0,0,.82)_78%,#050505_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050505]/30 via-transparent to-[#050505]/90" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[17%] bg-gradient-to-r from-[#050505] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-[20%] bg-gradient-to-l from-[#050505] to-transparent" />
+      <div className="pointer-events-none absolute bottom-10 left-1/2 h-px w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#ff1020]/45 to-transparent" />
     </div>
-    <motion.div animate={{rotate:360}} transition={{duration:16,repeat:Infinity,ease:"linear"}} className="pointer-events-none absolute left-[17%] top-[37%] z-20 h-[23%] w-[23%] rounded-full border-4 border-[#ff1020]/45 shadow-[0_0_45px_rgba(255,16,32,.35)]"/>
-    <div className="pointer-events-none absolute right-0 top-1/2 z-20 -translate-y-1/2 -rotate-6 text-2xl font-light italic text-[#ff1020] sm:text-3xl">More Views.<br/>More Growth.</div>
-    <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full border border-[#ff1020]/40 bg-black/70 p-3 text-[#ff1020]"><Camera size={18}/></div>
   </motion.div>
-</motion.div></div>}
+</div>}
 
 function LoginPanel(){const router=useRouter();const toast=useToast();const supabase=createClient();const [mode,setMode]=useState<LoginMode>("clipper");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [showPassword,setShowPassword]=useState(false);const [loading,setLoading]=useState(false);const [error,setError]=useState("");
  async function signIn(e:FormEvent<HTMLFormElement>){e.preventDefault();setError("");if(!email.trim()||!password){setError("Enter your email and password.");return;}setLoading(true);const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError||!data.user){setLoading(false);const msg=authError?.message?.toLowerCase().includes("invalid")?"Wrong email or password.":"Could not sign you in. Please try again.";setError(msg);toast.push("error",msg);return;}const {data:profile}=await supabase.from("profiles").select("role,status").eq("id",data.user.id).single();if(!profile){setLoading(false);setError("Your account profile is missing. Please contact support.");return;}toast.push("success","Welcome back.");router.push(profile.role==="admin"?"/admin":"/dashboard");router.refresh();}
