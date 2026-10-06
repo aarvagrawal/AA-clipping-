@@ -81,7 +81,12 @@ function CameraVisual(){return <div className="order-1 flex min-h-[390px] items-
   <motion.div animate={{scale:[1,1.12,.96,1.06,1],opacity:[.5,.9,.62,.82,.5]}} transition={{duration:2.7,repeat:Infinity,ease:"easeInOut"}} className="absolute left-1/2 top-1/2 z-0 h-[64%] w-[64%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2px] border-[#ff1020]/40 shadow-[0_0_55px_rgba(255,16,32,.55),0_0_110px_rgba(255,55,15,.28)]"/>
   <motion.div animate={{rotate:360}} transition={{duration:5.5,repeat:Infinity,ease:"linear"}} className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[18px] border-transparent border-t-[#ff3b20]/55 border-r-[#ff1020]/25 blur-[8px]"/>
   <motion.div animate={{rotateY:[-5,5,-5],rotateZ:[-.4,.4,-.4],y:[0,-7,0],scale:[1,1.012,1]}} transition={{duration:7.5,repeat:Infinity,ease:"easeInOut"}} className="relative z-10 [transform-style:preserve-3d]">
-    <img src="/landing/aa-camera.webp" alt="Cinematic AA Clipping camera" className="relative z-10 w-full rounded-3xl border border-[#ff1020]/35 object-cover drop-shadow-[0_35px_80px_rgba(0,0,0,.9)]"/>
+    <div className="relative mx-auto h-[390px] w-full max-w-[700px] overflow-hidden rounded-3xl border border-[#ff1020]/35 bg-black/80 shadow-[0_35px_80px_rgba(0,0,0,.9)] sm:h-[470px] lg:h-[540px]">
+      <motion.img src="/landing/aa-camera.webp" alt="Cinematic AA Clipping camera" animate={{scale:[1.16,1.22,1.18,1.24,1.16],x:[0,-8,5,-4,0],y:[10,4,8,2,10]}} transition={{duration:11,repeat:Infinity,ease:"easeInOut"}} className="absolute inset-0 h-full w-full object-cover object-[50%_44%]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_58%_50%,transparent_25%,rgba(0,0,0,.18)_55%,rgba(0,0,0,.78)_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent" />
+    </div>
     <motion.div animate={{rotate:360}} transition={{duration:16,repeat:Infinity,ease:"linear"}} className="pointer-events-none absolute left-[17%] top-[37%] z-20 h-[23%] w-[23%] rounded-full border-4 border-[#ff1020]/45 shadow-[0_0_45px_rgba(255,16,32,.35)]"/>
     <div className="pointer-events-none absolute right-0 top-1/2 z-20 -translate-y-1/2 -rotate-6 text-2xl font-light italic text-[#ff1020] sm:text-3xl">More Views.<br/>More Growth.</div>
     <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full border border-[#ff1020]/40 bg-black/70 p-3 text-[#ff1020]"><Camera size={18}/></div>
