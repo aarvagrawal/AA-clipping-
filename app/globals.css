@@ -2,132 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
+:root { color-scheme: dark; }
+html, body { margin:0; min-height:100%; background:#050505; color:#f5f5f5; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body { overflow-x:hidden; }
+* { scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+*::-webkit-scrollbar { width:9px; height:9px; }
+*::-webkit-scrollbar-track { background:#050505; }
+*::-webkit-scrollbar-thumb { background:#333; border-radius:999px; }
+*::-webkit-scrollbar-thumb:hover { background:#ff1020; }
+:where(button,a,input,select,textarea):focus-visible { outline:2px solid #ff1020; outline-offset:3px; border-radius:8px; }
 
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  background: #050505;
-  color: #f5f5f5;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important; } }
 
-body {
-  overflow-x: hidden;
-}
+.shimmer { position:relative; overflow:hidden; background:#0b0b0b; }
+.shimmer::after { content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg,transparent,rgba(255,16,32,.14),transparent); animation:shimmer 1.4s infinite; }
+@keyframes shimmer { 100% { transform:translateX(100%); } }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #292929 transparent;
-}
-*::-webkit-scrollbar { width: 9px; height: 9px; }
-*::-webkit-scrollbar-track { background: #050505; }
-*::-webkit-scrollbar-thumb { background: #292929; border-radius: 999px; }
-*::-webkit-scrollbar-thumb:hover { background: #ff1020; }
+/* AA Clipping workspace: same black/red visual language as the Stitch landing page. */
+.workspace-shell,.auth-shell { min-height:100%; color:#f5f5f5; background:radial-gradient(circle at 82% 0%,rgba(255,16,32,.18),transparent 30%),radial-gradient(circle at 8% 45%,rgba(255,16,32,.08),transparent 25%),#050505; }
+.workspace-shell .bg-white,.workspace-shell .bg-bg,.auth-shell .bg-white { background:#0a0a0a!important; }
+.workspace-shell .border-border,.auth-shell .border-border { border-color:rgba(255,255,255,.10)!important; }
+.workspace-shell .text-text,.auth-shell .text-text { color:#f5f5f5!important; }
+.workspace-shell .text-text-soft,.auth-shell .text-text-soft { color:rgba(255,255,255,.48)!important; }
+.workspace-shell .text-primary-dark,.auth-shell .text-primary-dark { color:#ff5262!important; }
+.workspace-shell .bg-primary-soft,.auth-shell .bg-primary-soft { background:rgba(255,16,32,.10)!important; }
+.workspace-shell .shadow-card,.workspace-shell .shadow-lift,.auth-shell .shadow-card { box-shadow:0 24px 80px rgba(0,0,0,.42),0 0 40px rgba(255,16,32,.035)!important; }
 
-:where(button, a, input, select, textarea):focus-visible {
-  outline: 2px solid #ff1020;
-  outline-offset: 3px;
-  border-radius: 8px;
-}
+.workspace-shell input,.workspace-shell textarea,.workspace-shell select,.auth-shell input,.auth-shell textarea,.auth-shell select { color:#fff!important; background:#0a0a0a!important; border-color:rgba(255,255,255,.13)!important; }
+.workspace-shell input:focus,.workspace-shell textarea:focus,.workspace-shell select:focus,.auth-shell input:focus,.auth-shell textarea:focus,.auth-shell select:focus { border-color:rgba(255,16,32,.55)!important; box-shadow:0 0 0 3px rgba(255,16,32,.10),0 0 28px rgba(255,16,32,.08); }
+.workspace-shell input::placeholder,.workspace-shell textarea::placeholder,.auth-shell input::placeholder,.auth-shell textarea::placeholder { color:rgba(255,255,255,.28)!important; }
+.workspace-shell .hover\\:bg-bg:hover { background:rgba(255,255,255,.045)!important; }
+.workspace-shell .hover\\:bg-primary-soft\\/50:hover { background:rgba(255,16,32,.10)!important; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+.workspace-accent { position:relative; overflow:hidden; }
+.workspace-accent::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 24%,rgba(255,16,32,.075),transparent 72%); }
+.workspace-accent::after { content:""; position:absolute; width:280px; height:280px; right:-120px; top:-130px; border-radius:999px; background:rgba(255,16,32,.10); filter:blur(60px); pointer-events:none; }
+.workspace-grid { background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:32px 32px; }
 
-.shimmer {
-  position: relative;
-  overflow: hidden;
-  background: #101010;
-}
-.shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255,16,32,.10), transparent);
-  animation: shimmer 1.4s infinite;
-}
-@keyframes shimmer { 100% { transform: translateX(100%); } }
+.stitch-surface { background:#0a0a0a; border:1px solid rgba(255,255,255,.10); box-shadow:0 24px 80px rgba(0,0,0,.40); }
+.stitch-red { color:#ff1020; }
+.stitch-red-bg { background:#ff1020; }
+.stitch-muted { color:rgba(255,255,255,.48); }
 
-/* Shared AA Clipping / Stitch visual language. */
-.workspace-shell,
-.auth-shell {
-  min-height: 100%;
-  color: #f5f5f5;
-  background:
-    radial-gradient(circle at 82% 0%, rgba(255,16,32,.12), transparent 30%),
-    radial-gradient(circle at 8% 45%, rgba(255,16,32,.055), transparent 25%),
-    #050505;
-}
-
-.workspace-shell .bg-white,
-.workspace-shell .bg-bg,
-.auth-shell .bg-white {
-  background: #0b0b0b !important;
-}
-.workspace-shell .border-border,
-.auth-shell .border-border { border-color: rgba(255,255,255,.10) !important; }
-.workspace-shell .text-text,
-.auth-shell .text-text { color: #f5f5f5 !important; }
-.workspace-shell .text-text-soft,
-.auth-shell .text-text-soft { color: rgba(255,255,255,.48) !important; }
-.workspace-shell .text-primary-dark,
-.auth-shell .text-primary-dark { color: #ff5262 !important; }
-.workspace-shell .bg-primary-soft,
-.auth-shell .bg-primary-soft { background: rgba(255,16,32,.09) !important; }
-.workspace-shell .shadow-card,
-.workspace-shell .shadow-lift,
-.auth-shell .shadow-card { box-shadow: 0 20px 60px rgba(0,0,0,.34) !important; }
-
-.workspace-shell input,
-.workspace-shell textarea,
-.workspace-shell select,
-.auth-shell input,
-.auth-shell textarea,
-.auth-shell select {
-  color: #fff !important;
-  background: #0b0b0b !important;
-  border-color: rgba(255,255,255,.12) !important;
-}
-.workspace-shell input::placeholder,
-.workspace-shell textarea::placeholder,
-.auth-shell input::placeholder,
-.auth-shell textarea::placeholder { color: rgba(255,255,255,.28) !important; }
-
-.workspace-shell .hover\\:bg-bg:hover { background: rgba(255,255,255,.045) !important; }
-.workspace-shell .hover\\:bg-primary-soft\\/50:hover { background: rgba(255,16,32,.08) !important; }
-
-.workspace-accent { position: relative; overflow: hidden; }
-.workspace-accent::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(255,16,32,.055), transparent 70%);
-}
-.workspace-grid {
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-/* Stitch-style utility surfaces for pages that still use the legacy components. */
-.stitch-surface {
-  background: #0b0b0b;
-  border: 1px solid rgba(255,255,255,.10);
-  box-shadow: 0 24px 80px rgba(0,0,0,.30);
-}
-.stitch-red { color: #ff1020; }
-.stitch-red-bg { background: #ff1020; }
-.stitch-muted { color: rgba(255,255,255,.48); }
+/* Workspace cards, tables and navs inherit the front-page red accent. */
+.workspace-shell [class*="rounded-2xl"],.workspace-shell [class*="rounded-3xl"],.auth-shell [class*="rounded-2xl"] { border-color:rgba(255,255,255,.09); }
+.workspace-shell a:hover { color:#ff5262; }
+.workspace-shell button:hover { border-color:rgba(255,16,32,.35); }
