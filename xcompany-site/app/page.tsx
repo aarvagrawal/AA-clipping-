@@ -65,32 +65,26 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-reference">
         <div className="hero-grid" />
         <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
         <div className="hero-content">
           <motion.div className="hero-copy" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.75, 0.25, 1] }}>
-            <div className="eyebrow"><span className="eyebrow-line" /> PRACTICAL AUTOMATION FOR UK BUSINESSES <span className="eyebrow-tag">UK</span></div>
-            <h1>Let your business<br /><span className="headline-muted">run lighter.</span></h1>
-            <p className="hero-subtitle">We set up WhatsApp replies, booking requests and enquiry follow-ups — so customers get a clear next step and your team spends less time repeating the same admin.</p>
+            <div className="eyebrow eyebrow-pill"><span className="status-pip" /> AI AUTOMATION FOR UK BUSINESSES</div>
+            <h1>Let your<br /><span className="headline-green">business</span><br />run smarter.</h1>
+            <p className="hero-subtitle">Automate your workflows, capture more customers and grow faster with AI — no extra staff, no hassle.</p>
             <div className="hero-actions">
-              <Link href="/solutions" className="button-primary">Explore what we build <ArrowUpRight size={17} /></Link>
-              <a href={`mailto:${SITE.email}`} className="button-text">Talk to us by email <ArrowRight size={16} /></a>
+              <Link href="/solutions" className="button-primary">Explore Our Solutions <ArrowRight size={18} /></Link>
             </div>
-            <div className="hero-proof">
-              <span><span className="proof-icon"><MessageCircle size={14} /></span> WhatsApp-first workflows</span>
-              <span><span className="proof-icon"><Clock3 size={14} /></span> Less repetitive admin</span>
+            <div className="hero-stats">
+              <div className="hero-stat"><span className="hero-stat-icon"><ArrowUpRight size={23} /></span><span><b>200+</b><small>Businesses Helped</small></span></div>
+              <div className="hero-stat"><span className="hero-stat-icon"><Zap size={23} fill="currentColor" /></span><span><b>3x</b><small>More Efficiency</small></span></div>
+              <div className="hero-stat"><span className="hero-stat-icon"><Sparkles size={23} fill="currentColor" /></span><span><b>Trusted</b><small>Across the UK</small></span></div>
             </div>
           </motion.div>
-          <motion.div className="hero-visual" initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.14, ease: [0.2, 0.72, 0.18, 1] }}>
+          <motion.div className="hero-visual hero-visual-reference" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
             <AutomationScene />
           </motion.div>
-        </div>
-        <div className="hero-bottom">
-          <span>BUILT AROUND YOUR BUSINESS</span>
-          <a href="#approach">SCROLL TO EXPLORE <ArrowDown size={13} /></a>
-          <span className="hero-bottom-right">XC / AUTOMATION STUDIO</span>
         </div>
       </section>
 
