@@ -774,3 +774,50 @@ main { min-height: 40vh; }
   .inbox-thread { min-height: 190px; }
   .inbox-footer { min-height: 40px; }
 }
+
+
+/* Interaction pass: consistent touch targets, clear states and small-screen button fit */
+:where(a, button) { -webkit-tap-highlight-color: transparent; }
+:where(.button-primary, .button-outline, .nav-contact, .menu-toggle, .solution-enquire, .faq-question, .mobile-menu a, .nav-link, .section-link-row a, .button-text, .footer-column a) { touch-action: manipulation; }
+:where(.button-primary, .button-outline, .nav-contact, .menu-toggle, .solution-enquire) { min-height: 44px; }
+:where(.button-primary, .button-outline, .nav-contact, .button-text, .solution-enquire, .section-link-row a, .footer-column a) { -webkit-user-select: none; user-select: none; }
+:where(.button-primary, .button-outline, .nav-contact, .solution-enquire, .menu-toggle) { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .18s ease; }
+:where(.button-primary, .button-outline, .nav-contact, .solution-enquire, .menu-toggle):active { transform: translateY(1px) scale(.985); }
+:where(.button-primary, .button-outline, .nav-contact, .solution-enquire, .menu-toggle):focus-visible,
+:where(.faq-question, .mobile-menu a, .nav-link, .button-text, .section-link-row a):focus-visible { outline: 3px solid #91aa78; outline-offset: 3px; }
+.service-card:focus-visible { outline: 3px solid #718b62; outline-offset: 4px; }
+.solution-enquire { min-width: 44px; min-height: 44px; }
+.faq-question { min-height: 56px; width: 100%; }
+.menu-toggle { cursor: pointer; }
+a[aria-disabled="true"], button:disabled { opacity: .5; pointer-events: none; cursor: not-allowed; }
+@media (max-width: 820px) {
+  .nav-wrap { gap: 18px; }
+  .nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero-actions { flex-wrap: wrap; }
+  .button-primary, .button-outline { max-width: 100%; white-space: normal; text-align: center; }
+  .solution-enquire { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .hero-actions { align-items: stretch; }
+  .hero-actions .button-primary { width: 100%; min-height: 52px; }
+  .hero-actions .button-text { width: fit-content; min-height: 48px; }
+  .subpage-end-inner > .button-primary, .about-cta-inner > .button-primary, .closing-button, .investment-button { width: 100%; min-height: 52px; }
+  .solution-enquire { grid-column: 1 / -1; justify-self: end; margin-top: 4px; }
+  .faq-question { min-height: 64px; padding: 13px 0; text-align: left; }
+  .mobile-menu a { min-height: 52px; }
+  .footer-column a { min-height: 40px; width: fit-content; display: inline-flex; align-items: center; }
+  .footer-email { overflow-wrap: anywhere; }
+  .section-link-row a { min-height: 44px; }
+  .button-primary:active, .button-outline:active { box-shadow: none; }
+}
+@media (max-width: 380px) {
+  .hero-actions .button-primary { padding-inline: 12px; gap: 9px; font-size: 11px; }
+  .button-primary, .button-outline { padding-inline: 13px; gap: 10px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover, .button-outline:hover, .nav-contact:hover, .solution-enquire:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button) { scroll-behavior: auto; }
+  :where(.button-primary, .button-outline, .nav-contact, .solution-enquire, .menu-toggle) { transition: none; }
+}
