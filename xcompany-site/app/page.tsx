@@ -71,7 +71,7 @@ export default function HomePage() {
         <div className="hero-glow hero-glow-two" />
         <div className="hero-content">
           <motion.div className="hero-copy" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.75, 0.25, 1] }}>
-            <div className="eyebrow"><span className="eyebrow-line" /> AI SYSTEMS FOR INDEPENDENT BUSINESS <span className="eyebrow-tag">UK</span></div>
+            <div className="eyebrow"><span className="eyebrow-line" /> PRACTICAL AUTOMATION FOR UK BUSINESSES <span className="eyebrow-tag">UK</span></div>
             <h1>Let your business<br /><span className="headline-muted">run lighter.</span></h1>
             <p className="hero-subtitle">The right conversations. The follow-ups. The everyday admin. We build AI systems that keep the work moving — while you focus on the people in front of you.</p>
             <div className="hero-actions">
@@ -83,7 +83,7 @@ export default function HomePage() {
               <span><span className="proof-icon"><Clock3 size={14} /></span> Less repetitive admin</span>
             </div>
           </motion.div>
-          <motion.div className="hero-visual" initial={reduce ? false : { opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.15, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.div className="hero-visual" initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.14, ease: [0.2, 0.72, 0.18, 1] }}>
             <AutomationScene />
           </motion.div>
         </div>
@@ -96,7 +96,7 @@ export default function HomePage() {
 
       <section className="local-intro" id="approach">
         <div className="section-shell local-intro-inner">
-          <Reveal><div className="section-kicker">01 / A MORE HUMAN KIND OF AUTOMATION</div></Reveal>
+          <Reveal><div className="section-kicker">WHY THIS MATTERS</div></Reveal>
           <Reveal delay={0.08}><p className="intro-statement">You built a business to serve people. <span>Not to spend every day answering the same messages, chasing details and moving information between apps.</span></p></Reveal>
           <Reveal delay={0.16}><div className="intro-foot"><span className="intro-mark">X.</span><p>We bring practical AI into the background — so the customer experience stays personal and the busywork gets lighter.</p></div></Reveal>
         </div>
@@ -105,7 +105,7 @@ export default function HomePage() {
       <section className="solutions-section section-pad" id="solutions">
         <div className="section-shell">
           <div className="section-heading-row">
-            <Reveal><div><div className="section-kicker">02 / WHAT WE BUILD</div><h2>Small tasks.<br /><span className="text-muted">Big difference.</span></h2></div></Reveal>
+            <Reveal><div><div className="section-kicker">WHAT WE TAKE OFF YOUR PLATE</div><h2>Small tasks.<br /><span className="text-muted">A calmer working day.</span></h2></div></Reveal>
             <Reveal delay={0.1}><p className="section-heading-note">Useful systems for the moments that keep a local business moving — from the first message to the final follow-up.</p></Reveal>
           </div>
           <div className="service-grid">
@@ -134,7 +134,7 @@ export default function HomePage() {
         <div className="section-shell workflow-layout">
           <div className="workflow-copy">
             <Reveal>
-              <div className="section-kicker">03 / HOW IT COMES TOGETHER</div>
+              <div className="section-kicker">A CUSTOMER ENQUIRY — STEP BY STEP</div>
               <h2>From first hello<br />to <span className="text-lime">handled.</span></h2>
               <p>Imagine a customer messaging after hours. Instead of waiting until tomorrow, the right workflow can acknowledge them, share approved information and leave your team a clear next step.</p>
             </Reveal>
@@ -154,7 +154,7 @@ export default function HomePage() {
       <section className="sectors-section section-pad" id="sectors">
         <div className="section-shell">
           <div className="sectors-head">
-            <Reveal><div className="section-kicker">04 / MADE FOR THE HIGH STREET</div><h2>Local business.<br /><span className="text-muted">Smarter by design.</span></h2></Reveal>
+            <Reveal><div className="section-kicker">BUILT AROUND LOCAL BUSINESS</div><h2>Local business.<br /><span className="text-muted">Smarter by design.</span></h2></Reveal>
             <Reveal delay={0.1}><p>Independent businesses have their own rhythm. We shape the automation around how your customers actually find you, ask questions and buy from you.</p></Reveal>
           </div>
           <div className="sector-grid">
@@ -172,7 +172,7 @@ export default function HomePage() {
 
       <section className="process-section section-pad">
         <div className="section-shell">
-          <Reveal><div className="section-kicker">05 / THE BUILDING PROCESS</div><h2>Thought through.<br /><span className="text-muted">Built to fit.</span></h2></Reveal>
+          <Reveal><div className="section-kicker">HOW WE WORK</div><h2>A clear plan.<br /><span className="text-muted">No black box.</span></h2></Reveal>
           <div className="process-line">
             {[
               { no: "01", title: "Understand", body: "We map the repetitive tasks, customer questions and handovers that slow things down." },
@@ -189,7 +189,7 @@ export default function HomePage() {
       <section className="investment-section">
         <div className="investment-glow" />
         <div className="section-shell investment-layout">
-          <Reveal><div className="section-kicker">06 / A CLEAR STARTING POINT</div><h2>Make room for<br /><span className="text-lime">better work.</span></h2></Reveal>
+          <Reveal><div className="section-kicker">A PRACTICAL PLACE TO START</div><h2>Make room for<br /><span className="text-lime">better work.</span></h2></Reveal>
           <Reveal delay={0.12}>
             <div className="investment-card">
               <span className="investment-label">PURPOSE-BUILT AUTOMATION</span>
@@ -209,7 +209,7 @@ export default function HomePage() {
 
       <section className="faq-section section-pad">
         <div className="section-shell faq-layout">
-          <Reveal><div className="section-kicker">07 / GOOD TO KNOW</div><h2>Questions,<br /><span className="text-muted">answered.</span></h2><p className="faq-aside">Not sure where AI fits into your business? Start with the practical questions.</p></Reveal>
+          <Reveal><div className="section-kicker">BEFORE YOU GET STARTED</div><h2>A few things<br /><span className="text-muted">worth knowing.</span></h2><p className="faq-aside">Not sure where AI fits into your business? Start with the practical questions.</p></Reveal>
           <Reveal delay={0.1}>
             <div className="faq-list">
               {faqs.map((faq, index) => (
@@ -225,7 +225,7 @@ export default function HomePage() {
         <div className="section-shell closing-inner">
           <Reveal>
             <div className="section-kicker">A SIMPLE CONVERSATION STARTS HERE</div>
-            <h2>Make your day<br /><span className="text-lime">work better.</span></h2>
+            <h2>What keeps taking<br /><span className="text-lime">you away from customers?</span></h2>
             <p>Tell us what takes too much time. We’ll help you see where a well-built AI system could make the difference.</p>
             <ContactLink className="button-primary closing-button" label="Send us an email" />
           </Reveal>
