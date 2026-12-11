@@ -1,0 +1,100 @@
+export const SITE = {
+  name: "XCompany",
+  email: "hello@xcompany.example", // Temporary placeholder — replace before public launch.
+  slogan: "Less busywork. More business.",
+  description:
+    "Practical AI automation for independent businesses across the UK. From WhatsApp receptionists to customer follow-ups, XCompany builds systems that keep work moving.",
+};
+
+export const services = [
+  {
+    number: "01",
+    title: "WhatsApp AI receptionist",
+    short: "A faster first response, even when the team is busy.",
+    description:
+      "An always-on first point of contact that answers approved questions, collects useful details and passes the right enquiries to your team.",
+    outcomes: ["Instant first responses", "Lead and enquiry capture", "Clear human handover"],
+  },
+  {
+    number: "02",
+    title: "AI customer support",
+    short: "Helpful answers without the constant inbox checking.",
+    description:
+      "Handle repeat questions, share the right information and route anything sensitive or uncertain to a person.",
+    outcomes: ["Frequently asked questions", "Enquiry sorting", "Human escalation"],
+  },
+  {
+    number: "03",
+    title: "Bookings & appointment flow",
+    short: "Turn new enquiries into organised booking requests.",
+    description:
+      "Capture booking details, send confirmations and reminders, and connect requests to the tools your team already uses.",
+    outcomes: ["Booking requests", "Appointment reminders", "Calendar workflows"],
+  },
+  {
+    number: "04",
+    title: "Lead follow-up automation",
+    short: "Make sure promising enquiries do not get forgotten.",
+    description:
+      "Connect messages, forms and customer records so leads are organised and follow-ups happen consistently.",
+    outcomes: ["Lead capture", "Follow-up sequences", "CRM updates"],
+  },
+  {
+    number: "05",
+    title: "Business workflow automation",
+    short: "Connect the everyday tools your business already uses.",
+    description:
+      "Reduce repetitive copying, chasing and status updates by connecting the steps that currently rely on someone remembering.",
+    outcomes: ["Admin task automation", "Connected tools", "Team notifications"],
+  },
+  {
+    number: "06",
+    title: "Custom AI assistants",
+    short: "A workflow shaped around the way your business works.",
+    description:
+      "Purpose-built assistants for the specific questions, handovers and routine processes that take time away from serving customers.",
+    outcomes: ["Custom workflows", "Knowledge-based answers", "Team handover"],
+  },
+];
+
+export const sectors = [
+  { title: "Cafés & restaurants", detail: "Opening hours, menus, table enquiries and repeat customer questions." },
+  { title: "Salons & barbers", detail: "Service enquiries, appointment requests and reminder workflows." },
+  { title: "Home & trade services", detail: "New job enquiries, quote details and customer updates." },
+  { title: "Independent shops", detail: "Product questions, availability requests and after-sales support." },
+  { title: "Hospitality & leisure", detail: "Guest questions, booking information and day-to-day admin." },
+  { title: "Local service businesses", detail: "Enquiry capture, qualification and consistent follow-up." },
+];
+
+export const faqs = [
+  {
+    question: "What does an AI receptionist actually do?",
+    answer:
+      "It handles the first layer of common customer conversations: answering approved questions, collecting useful details and directing the enquiry to the right person. Your team stays in control of decisions and exceptions.",
+  },
+  {
+    question: "Will it replace the people in my business?",
+    answer:
+      "No. The aim is to take repetitive admin and first-response tasks off your team's plate, not remove the human side of your service. We design clear handovers for anything that needs a person.",
+  },
+  {
+    question: "Do I need to change the software I already use?",
+    answer:
+      "Not necessarily. We first look at the tools and process you already rely on, then identify a practical way to connect them. Any required third-party subscription is discussed before work begins.",
+  },
+  {
+    question: "Can it work with WhatsApp?",
+    answer:
+      "Yes. WhatsApp-based reception and enquiry workflows are a core part of what we build. The exact setup depends on the account, permissions and integrations available to your business.",
+  },
+  {
+    question: "How much does a solution cost?",
+    answer:
+      "Projects start at €299. The final scope depends on the workflow, integrations and level of customisation involved, and is agreed before implementation begins.",
+  },
+  {
+    question: "What happens if the AI does not know an answer?",
+    answer:
+      "It should not guess. We define the information it can use and set up a clear route for uncertain or sensitive questions to reach your team.",
+  },
+];
