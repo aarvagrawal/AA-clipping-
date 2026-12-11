@@ -17,8 +17,8 @@ import TestimonialPlaceholder from "@/components/TestimonialPlaceholder";
 
 const serviceIcons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
 const sectorIcons = [Coffee, Scissors, Wrench, Store, Dumbbell, ShieldCheck];
-const whatsappReady = /^\\+?[0-9]{8,15}$/.test(SITE.whatsapp.replace(/[\\s()-]/g, ""));
-const whatsappHref = whatsappReady ? `https://wa.me/${SITE.whatsapp.replace(/\\D/g, "")}` : undefined;
+const whatsappReady = /^\+?[0-9]{8,15}$/.test(SITE.whatsapp.replace(/[\s()-]/g, ""));
+const whatsappHref = whatsappReady ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}` : undefined;
 
 function FlowCard() {
   return (
