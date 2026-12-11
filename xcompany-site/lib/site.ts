@@ -1,9 +1,13 @@
 export const SITE = {
-  name: "Calder Automition",
-  email: "hello@xcompany.example", // Temporary placeholder — replace before public launch.
+  name: "Calder Automation",
+  priceCurrency: "£",
+  priceAmount: 299,
+  email: "TODO_REPLACE_WITH_REAL_EMAIL",
+  whatsapp: "TODO_REPLACE_WITH_UK_WHATSAPP_NUMBER",
+  city: "TODO_REPLACE_WITH_CITY",
   slogan: "Less busywork. More business.",
   description:
-    "Practical AI automation for independent businesses across the UK. From WhatsApp receptionists to customer follow-ups, Calder Automition builds systems that keep work moving.",
+    "Practical AI automation for independent businesses across the UK. From WhatsApp receptionists to customer follow-ups, Calder Automation builds systems that keep work moving.",
 };
 
 export const services = [
@@ -102,7 +106,7 @@ export const faqs = [
   {
     question: "How much does a solution cost?",
     answer:
-      "Projects start at €299. The final scope depends on the workflow, integrations and level of customisation involved, and is agreed before implementation begins.",
+      "Projects start from £299. Final scope is agreed before work begins.",
   },
   {
     question: "What happens if the AI does not know an answer?",
