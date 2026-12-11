@@ -33,7 +33,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <Link key={link.href} href={link.href} className={pathname === link.href ? "nav-link active" : "nav-link"}>{link.label}</Link>
             ))}
           </nav>
-          <a className="nav-contact" href={`mailto:${SITE.email}`}>
+          <a className="nav-contact" href={pathname === "/" ? "#contact" : "/#contact"}>
             <span>Get in touch</span><ArrowUpRight size={15} />
           </a>
           <button className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -46,7 +46,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               {links.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={16} /></Link>
               ))}
-              <a href={`mailto:${SITE.email}`} onClick={() => setOpen(false)}>Email XCompany<ArrowUpRight size={16} /></a>
+              <a href={pathname === "/" ? "#contact" : "/#contact"} onClick={() => setOpen(false)}>Get in touch<ArrowUpRight size={16} /></a>
             </motion.nav>
           )}
         </AnimatePresence>
@@ -67,7 +67,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             <Link href="/about">About XCompany</Link>
             <Link href="/#sectors">Who we help</Link>
           </div>
-          <div className="footer-column">
+          <div className="footer-column" id="contact">
             <span className="footer-label">SAY HELLO</span>
             <a href={`mailto:${SITE.email}`} className="footer-email">{SITE.email}<ArrowUpRight size={14} /></a>
             <span className="footer-note">Email is the only contact channel on this site.</span>
