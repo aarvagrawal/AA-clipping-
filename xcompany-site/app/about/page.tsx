@@ -40,7 +40,7 @@ export default function AboutPage() {
         <div className="subpage-hero-grid" />
         <div className="section-shell subpage-hero-inner">
           <Reveal>
-            <div className="section-kicker">CALDER AUTOMITION / ABOUT</div>
+            <div className="section-kicker">CALDER AUTOMATION / ABOUT</div>
             <h1>Less admin.<br /><span className="text-muted">More human time.</span></h1>
             <p>We focus on the small jobs that pull owners and staff away from customers: repeated questions, booking requests and details that need copying from one place to another.</p>
             <div className="subpage-hero-meta"><span>FOR INDEPENDENT BUSINESSES</span><span>PRACTICAL BY DESIGN</span></div>
