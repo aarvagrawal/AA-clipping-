@@ -61,7 +61,7 @@ function FAQItem({ question, answer, open, onClick }: { question: string; answer
 
 export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [expandedFeatures, setExpandedFeatures] = useState(false);
+  const [expandedFeatures, setExpandedFeatures] = useState<number[]>([]);
   const reduce = useReducedMotion();
 
   return (
@@ -134,20 +134,20 @@ export default function HomePage() {
             <Link href="/solutions" className="reference-outline-button">Explore Our Features <ArrowRight size={16}/></Link>
           </div>
           <div className="feature-panel-card">
-            <div className="feature-panel-head"><span><i/> AUTOMATION FEATURES</span><button type="button" onClick={() => setExpandedFeatures(!expandedFeatures)}>{expandedFeatures ? "COLLAPSE ALL" : "EXPAND ALL"}</button></div>
+            <div className="feature-panel-head"><span><i/> AUTOMATION FEATURES</span><button type="button" onClick={() => setExpandedFeatures(expandedFeatures.length === 3 ? [] : [0,1,2])}>{expandedFeatures.length === 3 ? "COLLAPSE ALL" : "EXPAND ALL"}</button></div>
             <div className="feature-panel-list">
               {[
                 {title:"Customer support automation",desc:"Instantly answer FAQs and handle common queries",detail:"Answers routine questions using information your business approves. Anything unusual or sensitive can be passed to a person.",Icon:MessageCircle},
                 {title:"Lead management",desc:"Capture and nurture leads automatically",detail:"Collects new enquiry details, keeps them organised and prompts the right follow-up so promising customers are not forgotten.",Icon:Users},
                 {title:"Appointment booking",desc:"Let customers book meetings 24/7",detail:"Collects service and preferred-time details, checks your booking rules and sends the request to your team or connected calendar.",Icon:CalendarCheck},
               ].map(({title,desc,detail,Icon},index)=>(
-                <div className={expandedFeatures ? "feature-panel-row is-open" : "feature-panel-row"} key={title}>
-                  <button type="button" className="feature-panel-trigger" aria-expanded={expandedFeatures} onClick={() => setExpandedFeatures(!expandedFeatures)}>
+                <div className={expandedFeatures.includes(index) ? "feature-panel-row is-open" : "feature-panel-row"} key={title}>
+                  <button type="button" className="feature-panel-trigger" aria-expanded={expandedFeatures.includes(index)} onClick={() => setExpandedFeatures(expandedFeatures.includes(index) ? expandedFeatures.filter((item) => item !== index) : [...expandedFeatures,index])}>
                     <span className={`feature-panel-icon feature-icon-${index}`}><Icon size={21}/></span>
                     <span className="feature-panel-text"><b>{title}</b><small>{desc}</small></span>
-                    <span className="feature-panel-plus">{expandedFeatures ? "−" : "+"}</span>
+                    <span className="feature-panel-plus">{expandedFeatures.includes(index) ? "−" : "+"}</span>
                   </button>
-                  {expandedFeatures && <p className="feature-panel-detail">{detail}</p>}
+                  {expandedFeatures.includes(index) && <p className="feature-panel-detail">{detail}</p>}
                 </div>
               ))}
             </div>
