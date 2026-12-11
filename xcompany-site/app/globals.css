@@ -4,9 +4,9 @@
   color-scheme: light;
   --ink: #111711;
   --ink-soft: #5b655d;
-  --paper: #e9ebe3;
-  --paper-2: #e1e5dc;
-  --white: #f0f1eb;
+  --paper: #e3e6dd;
+  --paper-2: #dbe0d6;
+  --white: #e8ebe2;
   --night: #09110e;
   --night-2: #0d1914;
   --night-3: #14231b;
@@ -68,7 +68,7 @@ main { min-height: 40vh; }
 }
 .site-header {
   position: sticky; top: 0; z-index: 90; background: rgba(9,17,14,.94);
-  border-bottom: 1px solid rgba(255,255,255,.08); color: #f4f6f0;
+  border-bottom: 1px solid rgba(255,255,255,.08); color: #e8ebe2;
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
 }
 .nav-wrap {
@@ -100,7 +100,7 @@ main { min-height: 40vh; }
 /* Hero — dark, visual-first */
 .hero {
   min-height: min(790px, calc(100svh - 104px)); min-height: clamp(650px, calc(100svh - 104px), 850px);
-  position: relative; overflow: hidden; isolation: isolate; color: #f5f7f1;
+  position: relative; overflow: hidden; isolation: isolate; color: #e8ebe2;
   background:
     radial-gradient(ellipse at 76% 44%, rgba(55,106,73,.24), transparent 33%),
     radial-gradient(ellipse at 8% 100%, rgba(58,119,92,.13), transparent 36%),
@@ -258,7 +258,7 @@ main { min-height: 40vh; }
 .flow-demo-bottom span:first-child { color: #b4dca1; }
 
 /* Light local business sectors */
-.sectors-section { background: #e1e5dc; }
+.sectors-section { background: #dbe0d6; }
 .sectors-head { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 48px; }
 .sectors-head > div { max-width: 700px; }
 .sectors-head > p { max-width: 370px; margin: 0 0 5px; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
@@ -605,8 +605,8 @@ main { min-height: 40vh; }
 .brand-mark { transform: none; border-radius: 8px; background: rgba(181,196,154,.09); }
 .brand-mark span { border-radius: 2px; box-shadow: none; }
 .section-kicker, .footer-label, .investment-label { letter-spacing: .11em; }
-.service-card { background: rgba(243,244,237,.54); border-color: rgba(39,52,38,.13); }
-.service-card:hover { background: #eff0e9; box-shadow: 0 14px 34px rgba(28,39,28,.065); }
+.service-card { background: rgba(231,234,225,.66); border-color: rgba(39,52,38,.13); }
+.service-card:hover { background: #e7eae1; box-shadow: 0 14px 34px rgba(28,39,28,.065); }
 .service-card::before { background: linear-gradient(120deg, rgba(181,196,154,.075), transparent 70%); }
 .service-icon, .sector-icon, .solution-detail-icon, .principle-card > span { background: #dfe5d8; color: #58704e; }
 .service-plain-label { margin-top: 2px; color: #7b8775; font: 9px/1.4 "DM Mono", monospace; letter-spacing: .09em; }
@@ -636,7 +636,7 @@ main { min-height: 40vh; }
 
 /* Inbox visual — an understated example of the kind of software a business can use */
 .automation-scene { position: relative; width: 100%; height: 100%; min-height: 380px; display: flex; align-items: center; justify-content: center; padding: 18px 6px 28px; perspective: 1200px; }
-.inbox-window { position: relative; width: min(100%, 570px); overflow: hidden; border: 1px solid rgba(235,239,227,.19); border-radius: 13px; background: #e5e8df; color: #263228; box-shadow: 0 26px 78px rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.1); transform: rotateY(-5deg) rotateX(1deg); transform-origin: center; }
+.inbox-window { position: relative; width: min(100%, 570px); overflow: hidden; border: 1px solid rgba(235,239,227,.19); border-radius: 13px; background: #e5e8df; color: #263228; box-shadow: 0 26px 78px rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.1); transform: rotateY(-2deg) rotateX(.35deg); transform-origin: center; }
 .inbox-topbar { height: 57px; padding: 0 17px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d1d7cb; background: #eaede5; }
 .inbox-brand, .inbox-top-actions, .inbox-conversation-head { display: flex; align-items: center; gap: 10px; }
 .inbox-brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 7px; background: #72896b; color: #f0f1eb; font: 700 12px "Manrope", sans-serif; }
@@ -722,9 +722,10 @@ main { min-height: 40vh; }
 }
 @media (max-width: 640px) {
   .hero-grid, .workflow-grid-bg { opacity: .045; }
-  .automation-scene { min-height: 300px; padding: 7px 0 26px; }
+  .automation-scene { min-height: 300px; padding: 7px 0 10px; }
   .inbox-topbar { height: 48px; padding-inline: 10px; }
-  .inbox-content { grid-template-columns: 34% minmax(0,1fr); min-height: 270px; }
+  .inbox-content { grid-template-columns: 1fr; min-height: 270px; }
+  .inbox-sidebar { display: none; }
   .inbox-sidebar { padding-top: 12px; }
   .inbox-side-heading { padding-inline: 9px; font-size: 7px; }
   .inbox-filter { margin-inline: 5px; padding-inline: 5px; font-size: 7px; }
@@ -737,11 +738,39 @@ main { min-height: 40vh; }
   .message-bubble { font-size: 7px; padding: 8px; }
   .inbox-footer { padding-inline: 8px; font-size: 6px; }
   .inbox-footer-status { display: none !important; }
-  .inbox-side-note { right: 0; width: 78%; bottom: 0; }
+
   .closing-note-card { width: 100%; padding: 17px; margin-top: 26px; }
   .closing-note-row { min-height: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-node-active::after, .process-line::before { animation: none !important; }
   .automation-scene { transform: none !important; }
+}
+
+
+/* Final polish: less template rhythm, lower glare and responsive interface scale */
+.service-card { min-height: 310px; }
+.service-card p { font-size: 13px; }
+.service-card .service-tags { margin-top: auto; }
+.inbox-window { box-shadow: 0 18px 48px rgba(0,0,0,.23), 0 1px 3px rgba(0,0,0,.1); }
+.inbox-side-note { display: none; }
+.about-stamp {
+  width: min(100%, 240px); height: auto; min-height: 170px; margin-top: 30px; padding: 22px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  border: 1px solid #bdc7b6; border-radius: 10px; color: #657b5e; text-align: left;
+}
+.about-stamp span { font: 9px "DM Mono", monospace; letter-spacing: .12em; }
+.about-stamp b { max-width: 190px; margin: 24px 0; color: #28352b; font: 600 18px/1.35 "Manrope", sans-serif; letter-spacing: -.04em; }
+.about-stamp i { color: #84917e; font: normal 8px "DM Mono", monospace; letter-spacing: .08em; }
+.closing-note-card { border-color: rgba(225,237,216,.12); background: rgba(23,37,28,.44); }
+@media (max-width: 820px) {
+  .service-card { min-height: 280px; }
+  .about-stamp { width: 100%; max-width: 340px; min-height: 130px; margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .service-card { min-height: 0; }
+  .service-card p { max-width: none; }
+  .inbox-content { min-height: 0; }
+  .inbox-thread { min-height: 190px; }
+  .inbox-footer { min-height: 40px; }
 }
