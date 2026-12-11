@@ -23,7 +23,7 @@ export default function AboutPage() {
         <div className="section-shell subpage-hero-inner">
           <Reveal>
             <div className="section-kicker">XCOMPANY / ABOUT</div>
-            <h1>Technology that<br /><span className="text-muted">gets the human bit.</span></h1>
+            <h1>Less admin.<br /><span className="text-muted">More human time.</span></h1>
             <p>Independent businesses deserve the same operational breathing room as much bigger organisations — without the unnecessary complexity.</p>
             <div className="subpage-hero-meta"><span>BUILT FOR INDEPENDENT BUSINESS</span><span>ROOTED IN PRACTICALITY</span></div>
           </Reveal>
@@ -31,7 +31,7 @@ export default function AboutPage() {
       </section>
       <section className="about-story section-pad">
         <div className="section-shell about-story-grid">
-          <Reveal><div className="section-kicker">A DIFFERENT WAY TO THINK ABOUT AI</div><div className="about-stamp"><span>X</span><i> / </i> C</div></Reveal>
+          <Reveal><div className="section-kicker">A DIFFERENT WAY TO THINK ABOUT AI</div><div className="about-stamp"><span>THE PRINCIPLE</span><b>Technology should make the human part of business easier.</b><i>PEOPLE FIRST · PRACTICAL BY DESIGN</i></div></Reveal>
           <Reveal delay={0.12}>
             <div>
               <h2>Less time managing tools.<br /><span className="text-muted">More time running your business.</span></h2>
