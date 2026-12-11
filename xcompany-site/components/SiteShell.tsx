@@ -5,7 +5,6 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { SITE } from "@/lib/site";
 import LogoMark from "@/components/LogoMark";
 
 const links = [
