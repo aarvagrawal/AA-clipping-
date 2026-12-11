@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import { ContactLink } from "@/components/ContactLink";
 
 export const metadata: Metadata = {
-  title: "About XCompany",
+  title: "About Calder Automition",
   description: "Practical AI automation for independent shops, cafés, salons and local service businesses across the UK.",
 };
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
         <div className="subpage-hero-grid" />
         <div className="section-shell subpage-hero-inner">
           <Reveal>
-            <div className="section-kicker">XCOMPANY / ABOUT</div>
+            <div className="section-kicker">CALDER AUTOMITION / ABOUT</div>
             <h1>Less admin.<br /><span className="text-muted">More human time.</span></h1>
             <p>We focus on the small jobs that pull owners and staff away from customers: repeated questions, booking requests and details that need copying from one place to another.</p>
             <div className="subpage-hero-meta"><span>FOR INDEPENDENT BUSINESSES</span><span>PRACTICAL BY DESIGN</span></div>
@@ -106,7 +106,7 @@ export default function AboutPage() {
       <section className="about-cta">
         <div className="section-shell about-cta-inner">
           <div><div className="section-kicker">START WITH ONE EVERYDAY PROBLEM</div><h2>Make the routine<br /><span className="text-lime">work more smoothly.</span></h2></div>
-          <ContactLink className="button-primary" label="Email XCompany" />
+          <ContactLink className="button-primary" label="Email Calder Automition" />
         </div>
       </section>
     </>
