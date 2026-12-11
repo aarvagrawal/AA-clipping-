@@ -75,7 +75,6 @@ export default function HomePage() {
             <p className="hero-subtitle">Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
             <div className="hero-actions">
               <ContactLink className="button-primary" label="Send us an email" />
-              <ArrowRight size={18} className="hero-email-arrow" />
             </div>
           </motion.div>
           <motion.div className="hero-visual hero-visual-reference hero-exact-visual" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
