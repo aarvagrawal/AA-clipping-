@@ -28,6 +28,6 @@ export default function ContactForm() {
       {status === "error" && <p className="form-status">The form is not connected yet. Please use the contact details once configured.</p>}
       <p className="form-privacy">By submitting, you agree that we can use these details to respond to your enquiry. See our <a href="/privacy">privacy policy</a>.</p>
     </form>
-    <a className="button-secondary contact-whatsapp" href={whatsappReady ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}` : "#contact-form"} aria-disabled={!whatsappReady}>Chat on WhatsApp <ArrowUpRight size={16}/></a>
+    <a className="button-secondary contact-whatsapp" href={whatsappReady ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}` : undefined} aria-disabled={!whatsappReady} title={whatsappReady ? "Open WhatsApp chat" : "WhatsApp number must be configured before launch"}>Chat on WhatsApp <ArrowUpRight size={16}/></a>
   </div>;
 }
