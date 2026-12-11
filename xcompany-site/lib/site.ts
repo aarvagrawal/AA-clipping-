@@ -106,7 +106,7 @@ export const faqs = [
   {
     question: "How much does a solution cost?",
     answer:
-      "Projects start from £299. Final scope is agreed before work begins.",
+      "Projects start from the published starter price. Final scope is agreed before work begins.",
   },
   {
     question: "What happens if the AI does not know an answer?",
