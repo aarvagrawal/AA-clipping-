@@ -4,13 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown,
-  Clock3, Coffee, Headphones, MessageCircle, Network, Scissors, ShieldCheck,
+  ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown,
+  Coffee, Headphones, MessageCircle, Network, Scissors, ShieldCheck,
   Sparkles, Store, Wrench, Dumbbell, Zap, Users,
 } from "lucide-react";
 import AutomationScene from "@/components/AutomationScene";
 import Reveal from "@/components/Reveal";
-import { ContactLink } from "@/components/ContactLink";
 import { SITE, services, sectors, faqs } from "@/lib/site";
 import LogoMark from "@/components/LogoMark";
 import ContactForm from "@/components/ContactForm";
