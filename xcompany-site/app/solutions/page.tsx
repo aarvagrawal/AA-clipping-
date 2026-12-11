@@ -19,7 +19,7 @@ export default function SolutionsPage() {
         <div className="section-shell subpage-hero-inner">
           <Reveal>
             <div className="section-kicker">XCOMPANY / SOLUTIONS</div>
-            <h1>Useful AI.<br /><span className="text-muted">Real work.</span></h1>
+            <h1>Automation<br /><span className="text-muted">with a job to do.</span></h1>
             <p>Not technology for the sake of it. Practical automation for the conversations, admin and follow-ups that keep your business moving.</p>
             <div className="subpage-hero-meta"><span>01 — 06 / SYSTEMS</span><span>DESIGNED AROUND YOUR BUSINESS</span></div>
           </Reveal>
