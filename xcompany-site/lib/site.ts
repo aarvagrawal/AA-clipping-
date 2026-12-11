@@ -11,6 +11,8 @@ export const services = [
     number: "01",
     title: "WhatsApp AI receptionist",
     short: "A faster first response, even when the team is busy.",
+    plain: "It replies to common WhatsApp messages using your opening hours, services and other information you approve.",
+    example: "For example: someone asks if you are open on Sunday. They get the right hours without your team stopping what they are doing.",
     description:
       "An always-on first point of contact that answers approved questions, collects useful details and passes the right enquiries to your team.",
     outcomes: ["Instant first responses", "Lead and enquiry capture", "Clear human handover"],
@@ -19,6 +21,8 @@ export const services = [
     number: "02",
     title: "AI customer support",
     short: "Helpful answers without the constant inbox checking.",
+    plain: "It handles everyday customer questions and sends unusual or sensitive requests to a person.",
+    example: "For example: simple questions about your services get a quick answer. Anything the assistant is unsure about goes to your team.",
     description:
       "Handle repeat questions, share the right information and route anything sensitive or uncertain to a person.",
     outcomes: ["Frequently asked questions", "Enquiry sorting", "Human escalation"],
@@ -27,6 +31,8 @@ export const services = [
     number: "03",
     title: "Bookings & appointment flow",
     short: "Turn new enquiries into organised booking requests.",
+    plain: "It collects the service, preferred time and contact details, then organises the request and any agreed reminders.",
+    example: "For example: a customer asks for an appointment on Friday. Their preferred time is recorded so your team can confirm it.",
     description:
       "Capture booking details, send confirmations and reminders, and connect requests to the tools your team already uses.",
     outcomes: ["Booking requests", "Appointment reminders", "Calendar workflows"],
@@ -35,6 +41,8 @@ export const services = [
     number: "04",
     title: "Lead follow-up automation",
     short: "Make sure promising enquiries do not get forgotten.",
+    plain: "It keeps new enquiries organised and reminds your team to follow up when nobody has replied yet.",
+    example: "For example: someone asks for a quote. Their details are saved and a follow-up reminder helps the enquiry stay on your radar.",
     description:
       "Connect messages, forms and customer records so leads are organised and follow-ups happen consistently.",
     outcomes: ["Lead capture", "Follow-up sequences", "CRM updates"],
@@ -43,6 +51,8 @@ export const services = [
     number: "05",
     title: "Business workflow automation",
     short: "Connect the everyday tools your business already uses.",
+    plain: "It moves information between tools so staff do not have to copy the same details by hand.",
+    example: "For example: a website enquiry can be added to your customer list and the right person can be notified automatically.",
     description:
       "Reduce repetitive copying, chasing and status updates by connecting the steps that currently rely on someone remembering.",
     outcomes: ["Admin task automation", "Connected tools", "Team notifications"],
@@ -51,6 +61,8 @@ export const services = [
     number: "06",
     title: "Custom AI assistants",
     short: "A workflow shaped around the way your business works.",
+    plain: "It gives staff or customers a simple assistant that answers from the information you choose to provide.",
+    example: "For example: staff can ask where to find a process or customers can ask about your services without searching through long documents.",
     description:
       "Purpose-built assistants for the specific questions, handovers and routine processes that take time away from serving customers.",
     outcomes: ["Custom workflows", "Knowledge-based answers", "Team handover"],
