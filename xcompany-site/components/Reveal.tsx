@@ -7,7 +7,7 @@ export default function Reveal({
   children,
   delay = 0,
   className = "",
-  y = 18,
+  y = 16,
 }: {
   children: ReactNode;
   delay?: number;
