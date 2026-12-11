@@ -83,7 +83,7 @@ export default function HomePage() {
           </motion.div>
         </div>
         <div className="hero-exact-stats">
-          <div className="hero-exact-brand"><span className="hero-exact-brand-mark">X</span><b>XCOMPANY.</b></div>
+          <div className="hero-exact-brand"><span className="hero-exact-brand-mark">X</span><b>CALDER AUTOMITION.</b></div>
           <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Users size={24} fill="currentColor"/></span><span><b>200+</b><small>Businesses Helped</small></span></div>
           <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Zap size={24} fill="currentColor"/></span><span><b>3x</b><small>More Efficiency</small></span></div>
           <div className="hero-exact-stat hero-exact-trust"><span className="hero-exact-stat-icon"><ShieldCheck size={25} fill="currentColor"/></span><span><b>Trusted Across the UK</b></span></div>
@@ -95,7 +95,7 @@ export default function HomePage() {
           <div className="reference-panel-copy">
             <div className="reference-kicker">A SMARTER WAY TO WORK <span /></div>
             <h2>Make room for<br /><em>better work.</em></h2>
-            <p>Automate the busy work, focus on what matters, and let XCompany handle the rest.</p>
+            <p>Automate the busy work, focus on what matters, and let Calder Automition handle the rest.</p>
             <Link href="/solutions" className="reference-outline-button">Explore Our Solutions <ArrowRight size={16}/></Link>
           </div>
           <div className="pricing-art">
