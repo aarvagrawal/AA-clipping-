@@ -1634,3 +1634,10 @@ p,li{font-size:max(16px,1em)}small,.section-kicker,.hero-exact-kicker,.reference
 @media(prefers-reduced-motion:reduce){.hero-exact-hub .hub-cube-wrap,.hero-exact-hub .hub-node{animation:none!important;transition:none!important}}
 
 @media(min-width:701px){.reference-features .reference-panel-copy{order:2}.reference-features .feature-panel-card{order:1}}
+
+.hero-exact-hub .hub-cube .logo-mark{transform:none;color:inherit;text-shadow:none;background:none;font-size:0;line-height:0;letter-spacing:normal}
+.hero-exact .hero-visual{overflow:visible}
+@media(max-width:700px){.hero-exact .hero-visual{height:520px;min-height:520px}}
+@media(max-width:390px){.hero-exact .hero-visual{height:520px;min-height:520px}}
+svg.lucide{stroke-width:1.75}
+.reference-price{display:flex;align-items:baseline;gap:9px}
