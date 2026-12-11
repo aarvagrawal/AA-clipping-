@@ -37,7 +37,8 @@ export default function SolutionsPage() {
                   <div className="solution-detail-main">
                     <h2>{service.title}</h2>
                     <p className="solution-short">{service.short}</p>
-                    <p>{service.description}</p>
+                    <p>{service.plain}</p>
+                    <div className="solution-example"><span>HOW THAT LOOKS</span><p>{service.example}</p></div>
                     <div className="solution-tags">{service.outcomes.map(tag => <span key={tag}>{tag}</span>)}</div>
                   </div>
                   <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Enquiry about " + service.title)}`} className="solution-enquire" aria-label={`Email about ${service.title}`}><ArrowUpRight size={19} /></a>
