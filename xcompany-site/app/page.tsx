@@ -17,37 +17,35 @@ const serviceIcons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sp
 const sectorIcons = [Coffee, Scissors, Wrench, Store, Dumbbell, ShieldCheck];
 
 function FlowCard() {
-  const reduce = useReducedMotion();
   return (
     <div className="flow-demo">
       <div className="flow-demo-top">
-        <div><span className="live-dot" /> WORKFLOW / EXAMPLE 001</div>
+        <div><span className="live-dot" /> A CUSTOMER ENQUIRY / EXAMPLE</div>
         <span className="flow-demo-id">WHATSAPP</span>
       </div>
       <div className="flow-steps">
-        <motion.div className="flow-node" animate={reduce ? {} : { y: [0, -4, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
+        <div className="flow-node">
           <span className="flow-icon whatsapp"><MessageCircle size={18} /></span>
           <div><b>Customer message</b><small>“Hi, are you open today?”</small></div>
           <span className="flow-node-state">01</span>
-        </motion.div>
+        </div>
         <div className="flow-connector"><span /><i /></div>
-        <motion.div className="flow-node flow-node-active" animate={reduce ? {} : { y: [0, -4, 0] }} transition={{ duration: 4, delay: 0.55, repeat: Infinity, ease: "easeInOut" }}>
+        <div className="flow-node flow-node-active">
           <span className="flow-icon ai"><Sparkles size={18} /></span>
-          <div><b>AI receptionist</b><small>Checks approved business information</small></div>
+          <div><b>Checks the café's details</b><small>Uses the opening hours the owner provided</small></div>
           <span className="flow-node-state green">02</span>
-        </motion.div>
+        </div>
         <div className="flow-connector"><span /><i /></div>
         <div className="flow-node">
           <span className="flow-icon crm"><Check size={18} /></span>
-          <div><b>Helpful reply sent</b><small>Team can step in when needed</small></div>
+          <div><b>Reply is ready</b><small>A team member can review or take over</small></div>
           <span className="flow-node-state">03</span>
         </div>
       </div>
-      <div className="flow-demo-bottom"><span><Check size={13} /> Human handover stays available</span><span>Illustrative example</span></div>
+      <div className="flow-demo-bottom"><span><Check size={13} /> Your team stays in control</span><span>Illustrative example</span></div>
     </div>
   );
 }
-
 function FAQItem({ question, answer, open, onClick }: { question: string; answer: string; open: boolean; onClick: () => void }) {
   return (
     <div className={open ? "faq-item open" : "faq-item"}>
@@ -86,11 +84,7 @@ export default function HomePage() {
             </div>
           </motion.div>
           <motion.div className="hero-visual" initial={reduce ? false : { opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.15, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" />
             <AutomationScene />
-            <div className="visual-label visual-label-top"><span className="label-cross">✳</span><span>INTELLIGENCE<br />IN MOTION</span></div>
-            <div className="visual-label visual-label-bottom"><span className="visual-signal" /><span>CONNECTED SYSTEMS<br /><b>RUNNING IN SYNC</b></span></div>
-            <div className="visual-index">01 <span>/</span> 04</div>
           </motion.div>
         </div>
         <div className="hero-bottom">
@@ -123,7 +117,8 @@ export default function HomePage() {
                     <div className="service-card-top"><span>{service.number} / 06</span><span className="service-arrow"><ArrowUpRight size={17} /></span></div>
                     <div className="service-icon"><Icon size={22} strokeWidth={1.5} /></div>
                     <h3>{service.title}</h3>
-                    <p>{service.short}</p>
+                    <div className="service-plain-label">IN PLAIN ENGLISH</div>
+                    <p>{service.plain}</p>
                     <div className="service-tags">{service.outcomes.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div>
                   </Link>
                 </Reveal>
@@ -234,7 +229,12 @@ export default function HomePage() {
             <p>Tell us what takes too much time. We’ll help you see where a well-built AI system could make the difference.</p>
             <ContactLink className="button-primary closing-button" label="Send us an email" />
           </Reveal>
-          <div className="closing-orbit" aria-hidden="true"><div className="closing-orbit-core">X<span>.</span></div><i /><b /></div>
+          <div className="closing-note-card" aria-label="Example of a simple enquiry workflow">
+            <div className="closing-note-head"><span>WHAT HAPPENS NEXT</span><span>EXAMPLE</span></div>
+            <div className="closing-note-row"><span className="closing-note-number">01</span><span><b>Customer gets in touch</b><small>A message or website enquiry arrives</small></span><Check size={15} /></div>
+            <div className="closing-note-row"><span className="closing-note-number">02</span><span><b>Details are organised</b><small>The right information is saved</small></span><Check size={15} /></div>
+            <div className="closing-note-row"><span className="closing-note-number">03</span><span><b>Your team is kept informed</b><small>A person takes over when needed</small></span><ArrowUpRight size={15} /></div>
+          </div>
         </div>
       </section>
     </>
