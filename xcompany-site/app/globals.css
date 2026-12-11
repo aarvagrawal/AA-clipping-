@@ -425,7 +425,7 @@ main { min-height: 40vh; }
   .faq-layout { grid-template-columns: 1fr; gap: 34px; }
   .faq-aside { max-width: 500px; }
   .investment-layout { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .closing-orbit { width: 220px; }
+
   .footer-main { grid-template-columns: 1.2fr .8fr; }
   .footer-brand-block { grid-column: 1 / -1; }
 }
@@ -503,7 +503,7 @@ main { min-height: 40vh; }
   .closing-inner { min-height: 0; padding-top: 74px; padding-bottom: 78px; display: block; }
   .closing-inner h2 { font-size: clamp(48px, 13vw, 67px); }
   .closing-inner > div:first-child > p { font-size: 13px; }
-  .closing-orbit { width: 155px; margin: 42px auto 0; }
+
   .site-footer { padding-top: 42px; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 34px 20px; padding-bottom: 36px; }
   .footer-brand-block { grid-column: 1 / -1; }
@@ -658,13 +658,6 @@ main { min-height: 40vh; }
 .inbox-footer { min-height: 35px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #d1d7cb; background: #e9ece4; color: #7a8576; font-size: 7px; }
 .inbox-footer > span, .inbox-footer-status { display: inline-flex; align-items: center; gap: 6px; }
 .inbox-footer-status { color: #697d61; white-space: nowrap; }
-.inbox-side-note { position: absolute; right: -1px; bottom: 3px; min-height: 54px; width: min(275px, 66%); padding: 9px 12px; display: flex; align-items: center; gap: 9px; border: 1px solid rgba(228,235,220,.18); border-radius: 8px; background: rgba(20,32,24,.96); color: #e8ece2; box-shadow: 0 13px 32px rgba(0,0,0,.23); }
-.inbox-note-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: rgba(181,196,154,.13); color: #c1cdae; }
-.inbox-side-note > span:nth-child(2) { min-width: 0; flex: 1; }
-.inbox-side-note b { display: block; font-size: 9px; font-weight: 600; }
-.inbox-side-note small { display: block; margin-top: 3px; color: rgba(235,241,229,.52); font-size: 7px; }
-.inbox-side-note > svg { color: #b5c49a; }
-
 /* A real-world workflow note replaces the floating orbital logo */
 .closing-note-card { width: min(100%, 390px); flex: 0 0 auto; padding: 20px 21px; border: 1px solid rgba(225,237,216,.16); border-radius: 11px; background: rgba(23,37,28,.62); }
 .closing-note-head { display: flex; justify-content: space-between; margin-bottom: 12px; color: #91a087; font: 8px "DM Mono", monospace; letter-spacing: .1em; }
@@ -729,7 +722,7 @@ main { min-height: 40vh; }
 .service-card p { font-size: 13px; }
 .service-card .service-tags { margin-top: auto; }
 .inbox-window { box-shadow: 0 18px 48px rgba(0,0,0,.23), 0 1px 3px rgba(0,0,0,.1); }
-.inbox-side-note { display: none; }
+
 .about-stamp {
   width: min(100%, 240px); height: auto; min-height: 170px; margin-top: 30px; padding: 22px;
   display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
