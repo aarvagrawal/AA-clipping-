@@ -19,7 +19,7 @@ A responsive marketing website for Calder Automation, a UK-focused AI automation
 
 ## Before public launch
 
-1. Replace `hello@xcompany.example` in `lib/site.ts` with the confirmed business email.
+1. Replace the `TODO_REPLACE_*` values in `lib/site.ts` with the confirmed business email, UK WhatsApp number and city. Set `NEXT_PUBLIC_SITE_URL` to the real production domain.
 2. Confirm the final brand name and domain.
 3. Review the privacy and terms drafts against the real legal entity, hosting configuration, cookies, analytics and actual data practices.
 4. Set metadataBase to the final domain and enable indexing when the site is ready.
