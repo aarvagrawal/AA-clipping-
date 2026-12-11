@@ -1,4 +1,4 @@
-# XCompany design quality gates
+# Calder Automition design quality gates
 
 Apply all three checks to every page, component and visual change.
 
