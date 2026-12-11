@@ -15,7 +15,7 @@ export default function TermsPage() {
           <h2>1. Website information</h2>
           <p>The website provides general information about AI automation services and examples of possible business workflows. Content is provided for information only. A website description is not a binding service proposal or a promise that a particular integration will be available for every business.</p>
           <h2>2. Service scope and pricing</h2>
-          <p>Solutions are scoped individually. The displayed starting price is from £299 and is an indicative starting point, not a quote for every project. Any agreed work, deliverables, fees, dependencies and payment arrangements will be set out separately before a project begins.</p>
+          <p>Solutions are scoped individually. The displayed starting price is from {SITE.priceCurrency}{SITE.priceAmount} and is an indicative starting point, not a quote for every project. Any agreed work, deliverables, fees, dependencies and payment arrangements will be set out separately before a project begins.</p>
           <h2>3. Acceptable use</h2>
           <p>You must not misuse the site, attempt to gain unauthorised access, introduce malicious code, disrupt its operation or use its content in a way that infringes another person's rights.</p>
           <h2>4. Intellectual property</h2>
