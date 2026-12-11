@@ -922,3 +922,21 @@ a[aria-disabled="true"], button:disabled { opacity: .5; pointer-events: none; cu
   .solution-expanded-steps ol, .solution-expanded-footer { grid-template-columns: 1fr; }
   .solution-expanded-cta { width: 100%; white-space: normal; }
 }
+
+
+/* Native disclosure controls for the six solution explainers */
+.solution-detail-card { display: block; }
+.solution-detail-toggle { list-style: none; }
+.solution-detail-toggle::-webkit-details-marker { display: none; }
+.solution-detail-toggle::marker { content: ""; }
+.solution-detail-card[open] .solution-enquire-icon { background: #dfe5d8; transform: rotate(180deg); }
+.solution-detail-card[open] .solution-open-hint > svg { transform: rotate(180deg); }
+.solution-open-hint .hint-open { display: none; }
+.solution-detail-card[open] .solution-open-hint .hint-closed { display: none; }
+.solution-detail-card[open] .solution-open-hint .hint-open { display: inline; }
+.solution-expanded { grid-column: auto; }
+.solution-detail-toggle:focus-visible { outline: 3px solid #829875; outline-offset: 7px; border-radius: 8px; }
+@media (max-width: 640px) {
+  .solution-detail-card { padding: 25px 0; }
+  .solution-detail-toggle { padding: 0; }
+}
