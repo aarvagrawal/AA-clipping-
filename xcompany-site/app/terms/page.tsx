@@ -7,7 +7,7 @@ export default function TermsPage() {
   return (
     <section className="legal-page">
       <div className="section-shell legal-shell">
-        <div className="section-kicker">CALDER AUTOMITION / LEGAL</div>
+        <div className="section-kicker">CALDER AUTOMATION / LEGAL</div>
         <h1>Terms of <span className="text-muted">use.</span></h1>
         <p className="legal-updated">Last updated: 11 December 2026</p>
         <div className="legal-content">
