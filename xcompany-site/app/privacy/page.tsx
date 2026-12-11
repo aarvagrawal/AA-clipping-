@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
@@ -13,7 +12,7 @@ export default function PrivacyPage() {
         <div className="legal-content">
           <p>This draft explains how Calder Automation may handle information when you visit this website or contact us by email. The final business identity and contact details will be added before the site is launched publicly.</p>
           <h2>1. Information you provide</h2>
-          <p>The website includes an enquiry form that asks for your name, email address, business type and message. These details are collected so we can review and respond to your enquiry. The form endpoint is not yet connected to an email provider; it must be configured before the form is used for live enquiries. If you choose to contact us by email or WhatsApp after those details are configured, we will also receive the information you choose to share.</p>
+          <p>The website includes an enquiry form that asks for your name, email address, business type and message. The form endpoint is not yet connected to an email provider; submissions currently return an error and are not saved or forwarded. Once the provider is connected, these details will be used to review and respond to your enquiry. If you choose to contact us by email or WhatsApp after those details are configured, we will also receive the information you choose to share.</p>
           <h2>2. Website and technical information</h2>
           <p>The hosting platform may process limited technical information needed to deliver and protect the site, such as request details, timestamps, browser information and security logs. This draft site does not intentionally set advertising or behavioural analytics cookies.</p>
           <h2>3. How information is used</h2>
