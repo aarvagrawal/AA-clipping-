@@ -84,11 +84,71 @@ export default function HomePage() {
         </div>
         <div className="hero-exact-stats">
           <div className="hero-exact-brand"><span className="hero-exact-brand-mark">X</span><b>XCOMPANY.</b></div>
-          <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><ArrowUpRight size={24}/></span><span><b>200+</b><small>Businesses Helped</small></span></div>
+          <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Users size={24} fill="currentColor"/></span><span><b>200+</b><small>Businesses Helped</small></span></div>
           <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Zap size={24} fill="currentColor"/></span><span><b>3x</b><small>More Efficiency</small></span></div>
           <div className="hero-exact-stat hero-exact-trust"><span className="hero-exact-stat-icon"><ShieldCheck size={25} fill="currentColor"/></span><span><b>Trusted Across the UK</b></span></div>
         </div>
       </section>
+
+      <section className="reference-panel reference-pricing" id="pricing">
+        <div className="reference-panel-inner reference-two-column">
+          <div className="reference-panel-copy">
+            <div className="reference-kicker">A SMARTER WAY TO WORK <span /></div>
+            <h2>Make room for<br /><em>better work.</em></h2>
+            <p>Automate the busy work, focus on what matters, and let XCompany handle the rest.</p>
+            <Link href="/solutions" className="reference-outline-button">Explore Our Solutions <ArrowRight size={16}/></Link>
+          </div>
+          <div className="pricing-art">
+            <div className="pricing-glass-shape pricing-shape-one"/>
+            <div className="pricing-glass-shape pricing-shape-two"/>
+            <div className="pricing-growth-arrow"><ArrowUpRight size={150} strokeWidth={1.1}/></div>
+            <div className="reference-price-card">
+              <div className="reference-price-kicker"><i/> LIMITED-TIME OFFER</div>
+              <div className="reference-price"><span>/month</span><strong>€299</strong></div>
+              <p>Start with one smart automation and see the difference.</p>
+              <div className="reference-price-benefits">
+                <span><Check size={17}/> Automate routine tasks</span>
+                <span><Check size={17}/> Save hours every week</span>
+                <span><Check size={17}/> Scale your business faster</span>
+              </div>
+              <a href={`mailto:${SITE.email}`} className="reference-price-button">Start Now <ArrowRight size={16}/></a>
+              <small>No hidden fees. Cancel anytime.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section className="reference-panel reference-features" id="features">
+        <div className="reference-panel-inner reference-two-column">
+          <div className="reference-panel-copy">
+            <div className="reference-kicker">BUILT FOR YOUR BUSINESS <span /></div>
+            <h2>From first hello<br /><em>to handled.</em></h2>
+            <p>Imagine a customer reaching out after hours, instead of waiting until tomorrow. We help you respond, book, follow up and close more business — automatically.</p>
+            <Link href="/solutions" className="reference-outline-button">Explore Our Features <ArrowRight size={16}/></Link>
+          </div>
+          <div className="feature-panel-card">
+            <div className="feature-panel-head"><span><i/> AUTOMATION FEATURES</span><button type="button" onClick={() => setExpandedFeatures(expandedFeatures.length === 3 ? [] : [0,1,2])}>{expandedFeatures.length === 3 ? "COLLAPSE ALL" : "EXPAND ALL"}</button></div>
+            <div className="feature-panel-list">
+              {[
+                {title:"Customer support automation",desc:"Instantly answer FAQs and handle common queries",detail:"Answers routine questions using information your business approves. Anything unusual or sensitive can be passed to a person.",Icon:MessageCircle},
+                {title:"Lead management",desc:"Capture and nurture leads automatically",detail:"Collects new enquiry details, keeps them organised and prompts the right follow-up so promising customers are not forgotten.",Icon:Users},
+                {title:"Appointment booking",desc:"Let customers book meetings 24/7",detail:"Collects service and preferred-time details, checks your booking rules and sends the request to your team or connected calendar.",Icon:CalendarCheck},
+              ].map(({title,desc,detail,Icon},index)=>(
+                <div className={expandedFeatures.includes(index) ? "feature-panel-row is-open" : "feature-panel-row"} key={title}>
+                  <button type="button" className="feature-panel-trigger" aria-expanded={expandedFeatures.includes(index)} onClick={() => setExpandedFeatures(expandedFeatures.includes(index) ? expandedFeatures.filter((item) => item !== index) : [...expandedFeatures,index])}>
+                    <span className={`feature-panel-icon feature-icon-${index}`}><Icon size={21}/></span>
+                    <span className="feature-panel-text"><b>{title}</b><small>{desc}</small></span>
+                    <span className="feature-panel-plus">{expandedFeatures.includes(index) ? "−" : "+"}</span>
+                  </button>
+                  {expandedFeatures.includes(index) && <p className="feature-panel-detail">{detail}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       <section className="local-intro" id="approach">
         <div className="section-shell local-intro-inner">
@@ -125,35 +185,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="reference-panel reference-features" id="features">
-        <div className="reference-panel-inner reference-two-column">
-          <div className="reference-panel-copy">
-            <div className="reference-kicker">BUILT FOR YOUR BUSINESS <span /></div>
-            <h2>From first hello<br /><em>to handled.</em></h2>
-            <p>Imagine a customer reaching out after hours, instead of waiting until tomorrow. We help you respond, book, follow up and close more business — automatically.</p>
-            <Link href="/solutions" className="reference-outline-button">Explore Our Features <ArrowRight size={16}/></Link>
-          </div>
-          <div className="feature-panel-card">
-            <div className="feature-panel-head"><span><i/> AUTOMATION FEATURES</span><button type="button" onClick={() => setExpandedFeatures(expandedFeatures.length === 3 ? [] : [0,1,2])}>{expandedFeatures.length === 3 ? "COLLAPSE ALL" : "EXPAND ALL"}</button></div>
-            <div className="feature-panel-list">
-              {[
-                {title:"Customer support automation",desc:"Instantly answer FAQs and handle common queries",detail:"Answers routine questions using information your business approves. Anything unusual or sensitive can be passed to a person.",Icon:MessageCircle},
-                {title:"Lead management",desc:"Capture and nurture leads automatically",detail:"Collects new enquiry details, keeps them organised and prompts the right follow-up so promising customers are not forgotten.",Icon:Users},
-                {title:"Appointment booking",desc:"Let customers book meetings 24/7",detail:"Collects service and preferred-time details, checks your booking rules and sends the request to your team or connected calendar.",Icon:CalendarCheck},
-              ].map(({title,desc,detail,Icon},index)=>(
-                <div className={expandedFeatures.includes(index) ? "feature-panel-row is-open" : "feature-panel-row"} key={title}>
-                  <button type="button" className="feature-panel-trigger" aria-expanded={expandedFeatures.includes(index)} onClick={() => setExpandedFeatures(expandedFeatures.includes(index) ? expandedFeatures.filter((item) => item !== index) : [...expandedFeatures,index])}>
-                    <span className={`feature-panel-icon feature-icon-${index}`}><Icon size={21}/></span>
-                    <span className="feature-panel-text"><b>{title}</b><small>{desc}</small></span>
-                    <span className="feature-panel-plus">{expandedFeatures.includes(index) ? "−" : "+"}</span>
-                  </button>
-                  {expandedFeatures.includes(index) && <p className="feature-panel-detail">{detail}</p>}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="sectors-section section-pad" id="sectors">
         <div className="section-shell">
@@ -190,33 +221,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="reference-panel reference-pricing" id="pricing">
-        <div className="reference-panel-inner reference-two-column">
-          <div className="reference-panel-copy">
-            <div className="reference-kicker">A SMARTER WAY TO WORK <span /></div>
-            <h2>Make room for<br /><em>better work.</em></h2>
-            <p>Automate the busy work, focus on what matters, and let XCompany handle the rest.</p>
-            <Link href="/solutions" className="reference-outline-button">Explore Our Solutions <ArrowRight size={16}/></Link>
-          </div>
-          <div className="pricing-art">
-            <div className="pricing-glass-shape pricing-shape-one"/>
-            <div className="pricing-glass-shape pricing-shape-two"/>
-            <div className="pricing-growth-arrow"><ArrowUpRight size={150} strokeWidth={1.1}/></div>
-            <div className="reference-price-card">
-              <div className="reference-price-kicker"><i/> LIMITED-TIME OFFER</div>
-              <div className="reference-price"><span>/month</span><strong>€299</strong></div>
-              <p>Start with one smart automation and see the difference.</p>
-              <div className="reference-price-benefits">
-                <span><Check size={17}/> Automate routine tasks</span>
-                <span><Check size={17}/> Save hours every week</span>
-                <span><Check size={17}/> Scale your business faster</span>
-              </div>
-              <a href={`mailto:${SITE.email}`} className="reference-price-button">Start Now <ArrowRight size={16}/></a>
-              <small>No hidden fees. Cancel anytime.</small>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="faq-section section-pad">
         <div className="section-shell faq-layout">
@@ -231,25 +235,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="reference-panel reference-contact" id="contact-panel">
-        <div className="reference-contact-main">
-          <div className="reference-contact-copy">
-            <div className="reference-kicker">A SIMPLE CONVERSATION STARTS HERE <span /></div>
-            <h2>What keeps taking<br /><em>you away from</em><br /><em>customers?</em></h2>
-            <p>Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
-            <ContactLink className="reference-email-button" label="Send us an email" />
-          </div>
-          <div className="reference-contact-visual">
-            <AutomationScene />
-          </div>
-        </div>
-        <div className="reference-stats">
-          <div className="reference-stat-brand"><span className="reference-brand-icon">▰</span><b>XCOMPANY.</b></div>
-          <div className="reference-stat"><Users size={27} fill="currentColor"/><span><b>200+</b><small>Businesses Helped</small></span></div>
-          <div className="reference-stat"><Zap size={27} fill="currentColor"/><span><b>3x</b><small>More Efficiency</small></span></div>
-          <div className="reference-stat reference-stat-trust"><ShieldCheck size={27} fill="currentColor"/><span><b>Trusted Across the UK</b></span></div>
-        </div>
-      </section>
+
     </>
   );
 }
