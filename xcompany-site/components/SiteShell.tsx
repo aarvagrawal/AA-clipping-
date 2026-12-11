@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
+import LogoMark from "@/components/LogoMark";
 
 const links = [
   { href: "/solutions", label: "Solutions" },
@@ -24,9 +25,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {pathname !== "/" && <div className="topline"><span className="status-pip" /> Built for independent businesses across the UK</div>}
       <header className={pathname === "/" ? "site-header site-header-home" : "site-header"}>
         <div className="nav-wrap">
-          <Link href="/" className="brand" aria-label="Calder Automition home" onClick={() => setOpen(false)}>
-            <span className="brand-mark"><img className="brand-logo-image" src="/ca-logo.svg" alt="" /></span>
-            <span className="brand-name">CALDER AUTOMITION<span className="brand-period">.</span></span>
+          <Link href="/" className="brand" aria-label="Calder Automation home" onClick={() => setOpen(false)}>
+            <LogoMark size="md" />
+            <span className="brand-name">CALDER AUTOMATION<span className="brand-period">.</span></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {links.map((link) => (
@@ -56,25 +57,25 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="footer-main">
           <div className="footer-brand-block">
             <Link href="/" className="brand footer-brand">
-              <span className="brand-mark"><img className="brand-logo-image" src="/ca-logo.svg" alt="" /></span>
-              <span className="brand-name">CALDER AUTOMITION<span className="brand-period">.</span></span>
+              <LogoMark size="sm" />
+              <span className="brand-name">CALDER AUTOMATION<span className="brand-period">.</span></span>
             </Link>
             <p>Less busywork. More business.<br />Practical AI systems for the people<br />who keep local business moving.</p>
           </div>
           <div className="footer-column">
             <span className="footer-label">EXPLORE</span>
             <Link href="/solutions">Solutions</Link>
-            <Link href="/about">About Calder Automition</Link>
+            <Link href="/about">About Calder Automation</Link>
             <Link href="/#sectors">Who we help</Link>
           </div>
           <div className="footer-column">
             <span className="footer-label">SAY HELLO</span>
-            <a href={`mailto:${SITE.email}`} className="footer-email">{SITE.email}<ArrowUpRight size={14} /></a>
-            <span className="footer-note">Email is the only contact channel on this site.</span>
+            <span className="footer-email">{SITE.email}</span>
+            <span className="footer-note">Contact details will be published before launch.</span>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Calder Automition. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Calder Automation. All rights reserved.</span>
           <div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
           <span className="footer-location">Made for local business.</span>
         </div>
