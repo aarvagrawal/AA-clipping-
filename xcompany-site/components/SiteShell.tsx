@@ -34,7 +34,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <Link key={link.href} href={link.href} className={pathname === link.href ? "nav-link active" : "nav-link"}>{link.label}</Link>
             ))}
           </nav>
-          <a className="nav-contact" href="/#contact">
+          <a className="nav-contact" href="/#contact-form">
             <span>Get in touch</span><ArrowUpRight size={15} />
           </a>
           <button className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -47,7 +47,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               {links.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={16} /></Link>
               ))}
-              <a href="/#contact" onClick={() => setOpen(false)}>Get in touch<ArrowUpRight size={16} /></a>
+              <a href="/#contact-form" onClick={() => setOpen(false)}>Get in touch<ArrowUpRight size={16} /></a>
             </motion.nav>
           )}
         </AnimatePresence>
