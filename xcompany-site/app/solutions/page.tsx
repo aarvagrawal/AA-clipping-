@@ -6,7 +6,7 @@ import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Practical automation for local businesses",
-  description: "Explore Calder Automition's WhatsApp AI reception, customer support, booking flows, lead follow-ups and custom business automation.",
+  description: "Explore Calder Automation's WhatsApp AI reception, customer support, booking flows, lead follow-ups and custom business automation.",
 };
 
 const icons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
@@ -108,7 +108,7 @@ export default function SolutionsPage() {
       <section className="subpage-end section-pad">
         <div className="section-shell subpage-end-inner">
           <div><span className="section-kicker">START WITH ONE USEFUL CHANGE</span><h2>What could you<br /><span className="text-muted">hand over?</span></h2></div>
-          <ContactLink className="button-primary" label="Email Calder Automition" />
+          <ContactLink className="button-primary" label="Email Calder Automation" />
         </div>
       </section>
     </>
