@@ -21,11 +21,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <motion.div className="scroll-progress" style={{ scaleX }} />
-      <div className="topline"><span className="status-pip" /> Built for independent businesses across the UK</div>
-      <header className="site-header">
+      {pathname !== "/" && <div className="topline"><span className="status-pip" /> Built for independent businesses across the UK</div>}
+      <header className={pathname === "/" ? "site-header site-header-home" : "site-header"}>
         <div className="nav-wrap">
           <Link href="/" className="brand" aria-label="XCompany home" onClick={() => setOpen(false)}>
-            <span className="brand-mark"><span /></span>
+            <span className="brand-mark"><b>X</b></span>
             <span className="brand-name">XCOMPANY<span className="brand-period">.</span></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
