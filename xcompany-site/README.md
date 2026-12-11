@@ -1,6 +1,6 @@
-# Calder Automition website
+# Calder Automation website
 
-A responsive marketing website for Calder Automition, a UK-focused AI automation agency serving independent local businesses.
+A responsive marketing website for Calder Automation, a UK-focused AI automation agency serving independent local businesses.
 
 ## Stack
 
