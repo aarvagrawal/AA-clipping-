@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Calder Automation | Less busywork. More business.",
     description: SITE.description,
     type: "website",
-    images: [{ url: "/ca-logo.svg", alt: "Calder Automation CA monogram" }],
+    images: [{ url: "/og.svg", alt: "Calder Automation — Practical AI for UK local businesses" }],
   },
   icons: { icon: "/icon.svg", apple: "/apple-icon.svg" },
   // Keep previews out of search; production is indexable once the real business details are configured.
