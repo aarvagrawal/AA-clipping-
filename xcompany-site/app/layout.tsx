@@ -4,10 +4,10 @@ import SiteShell from "@/components/SiteShell";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: "XCompany — AI automation for local businesses", template: "%s | XCompany" },
+  title: { default: "Calder Automition — AI automation for local businesses", template: "%s | Calder Automition" },
   description: SITE.description,
   openGraph: {
-    title: "XCompany — Less busywork. More business.",
+    title: "Calder Automition — Less busywork. More business.",
     description: SITE.description,
     type: "website",
   },
