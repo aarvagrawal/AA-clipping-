@@ -6,7 +6,7 @@ import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Practical automation for local businesses",
-  description: "Explore XCompany's WhatsApp AI reception, customer support, booking flows, lead follow-ups and custom business automation.",
+  description: "Explore Calder Automition's WhatsApp AI reception, customer support, booking flows, lead follow-ups and custom business automation.",
 };
 
 const icons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
@@ -51,7 +51,7 @@ export default function SolutionsPage() {
         <div className="subpage-hero-grid" />
         <div className="section-shell subpage-hero-inner">
           <Reveal>
-            <div className="section-kicker">XCOMPANY / SOLUTIONS</div>
+            <div className="section-kicker">CALDER AUTOMITION / SOLUTIONS</div>
             <h1>Automation<br /><span className="text-muted">with a job to do.</span></h1>
             <p>Not technology for the sake of it. Practical automation for the conversations, admin and follow-ups that keep your business moving.</p>
             <div className="subpage-hero-meta"><span>01 — 06 / SYSTEMS</span><span>SELECT ANY SYSTEM TO SEE HOW IT WORKS</span></div>
@@ -108,7 +108,7 @@ export default function SolutionsPage() {
       <section className="subpage-end section-pad">
         <div className="section-shell subpage-end-inner">
           <div><span className="section-kicker">START WITH ONE USEFUL CHANGE</span><h2>What could you<br /><span className="text-muted">hand over?</span></h2></div>
-          <ContactLink className="button-primary" label="Email XCompany" />
+          <ContactLink className="button-primary" label="Email Calder Automition" />
         </div>
       </section>
     </>
