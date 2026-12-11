@@ -17,6 +17,8 @@ import TestimonialPlaceholder from "@/components/TestimonialPlaceholder";
 
 const serviceIcons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
 const sectorIcons = [Coffee, Scissors, Wrench, Store, Dumbbell, ShieldCheck];
+const whatsappReady = /^\\+?[0-9]{8,15}$/.test(SITE.whatsapp.replace(/[\\s()-]/g, ""));
+const whatsappHref = whatsappReady ? `https://wa.me/${SITE.whatsapp.replace(/\\D/g, "")}` : undefined;
 
 function FlowCard() {
   return (
@@ -77,7 +79,7 @@ export default function HomePage() {
             <h1>What keeps taking<br /><span className="headline-green">you away from</span><br /><span className="headline-green">customers?</span></h1>
             <p className="hero-subtitle">Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
             <div className="hero-actions">
-              <a className="button-primary" href="#contact-form">Book a free 15-min call <ArrowUpRight size={16}/></a><a className="button-secondary" href="#contact-form">Chat on WhatsApp <MessageCircle size={16}/></a>
+              <a className="button-primary" href="#contact-form">Book a free 15-min call <ArrowUpRight size={16}/></a><a className="button-secondary" href={whatsappHref} aria-disabled={!whatsappReady} title={whatsappReady ? "Open WhatsApp chat" : "Add your WhatsApp number in lib/site.ts before launch"}>Chat on WhatsApp <MessageCircle size={16}/></a>
             </div>
           </motion.div>
           <motion.div className="hero-visual hero-visual-reference hero-exact-visual" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
