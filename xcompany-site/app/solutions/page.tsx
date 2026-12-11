@@ -51,7 +51,7 @@ export default function SolutionsPage() {
         <div className="subpage-hero-grid" />
         <div className="section-shell subpage-hero-inner">
           <Reveal>
-            <div className="section-kicker">CALDER AUTOMITION / SOLUTIONS</div>
+            <div className="section-kicker">CALDER AUTOMATION / SOLUTIONS</div>
             <h1>Automation<br /><span className="text-muted">with a job to do.</span></h1>
             <p>Not technology for the sake of it. Practical automation for the conversations, admin and follow-ups that keep your business moving.</p>
             <div className="subpage-hero-meta"><span>01 — 06 / SYSTEMS</span><span>SELECT ANY SYSTEM TO SEE HOW IT WORKS</span></div>
