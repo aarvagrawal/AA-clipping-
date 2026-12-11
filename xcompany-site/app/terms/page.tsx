@@ -27,7 +27,7 @@ export default function TermsPage() {
           <h2>7. Changes</h2>
           <p>We may update the website or these terms from time to time. The version displayed here applies from its stated update date.</p>
           <h2>8. Contact</h2>
-          <p>Questions about these terms can be sent to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. This is a temporary placeholder address and must be replaced before public launch.</p>
+          <p>Business contact details will be added here before the website launches publicly.</p>
           <p className="legal-note">These draft terms are limited to a public information website. They are not a client services agreement and should be checked for the final business entity and applicable jurisdiction before publication.</p>
         </div>
       </div>
