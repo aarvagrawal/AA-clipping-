@@ -12,6 +12,9 @@ import AutomationScene from "@/components/AutomationScene";
 import Reveal from "@/components/Reveal";
 import { ContactLink } from "@/components/ContactLink";
 import { SITE, services, sectors, faqs } from "@/lib/site";
+import LogoMark from "@/components/LogoMark";
+import ContactForm from "@/components/ContactForm";
+import TestimonialPlaceholder from "@/components/TestimonialPlaceholder";
 
 const serviceIcons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
 const sectorIcons = [Coffee, Scissors, Wrench, Store, Dumbbell, ShieldCheck];
@@ -75,7 +78,7 @@ export default function HomePage() {
             <h1>What keeps taking<br /><span className="headline-green">you away from</span><br /><span className="headline-green">customers?</span></h1>
             <p className="hero-subtitle">Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
             <div className="hero-actions">
-              <ContactLink className="button-primary" label="Send us an email" />
+              <a className="button-primary" href="#contact">Book a free 15-min call <ArrowUpRight size={16}/></a><a className="button-secondary" href="#contact">Chat on WhatsApp <MessageCircle size={16}/></a>
             </div>
           </motion.div>
           <motion.div className="hero-visual hero-visual-reference hero-exact-visual" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
@@ -83,10 +86,11 @@ export default function HomePage() {
           </motion.div>
         </div>
         <div className="hero-exact-stats">
-          <div className="hero-exact-brand"><span className="hero-exact-brand-mark">X</span><b>CALDER AUTOMITION.</b></div>
-          <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Users size={24} fill="currentColor"/></span><span><b>200+</b><small>Businesses Helped</small></span></div>
-          <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Zap size={24} fill="currentColor"/></span><span><b>3x</b><small>More Efficiency</small></span></div>
-          <div className="hero-exact-stat hero-exact-trust"><span className="hero-exact-stat-icon"><ShieldCheck size={25} fill="currentColor"/></span><span><b>Trusted Across the UK</b></span></div>
+          <div className="hero-exact-stat hero-exact-stat-logo"><LogoMark size="sm" /></div>
+          <div className="hero-exact-stat"><span><b>6</b><small>Automation systems</small></span></div>
+          <div className="hero-exact-stat"><span><b>24/7</b><small>First response</small></span></div>
+          <div className="hero-exact-stat"><span><b>You approve</b><small>Every answer</small></span></div>
+          <div className="hero-exact-stat hero-exact-trust"><span><b>Built for UK</b><small>Local businesses</small></span></div>
         </div>
       </section>
 
@@ -95,7 +99,7 @@ export default function HomePage() {
           <div className="reference-panel-copy">
             <div className="reference-kicker">A SMARTER WAY TO WORK <span /></div>
             <h2>Make room for<br /><em>better work.</em></h2>
-            <p>Automate the busy work, focus on what matters, and let Calder Automition handle the rest.</p>
+            <p>Automate the busy work, focus on what matters, and let Calder Automation handle the rest.</p>
             <Link href="/solutions" className="reference-outline-button">Explore Our Solutions <ArrowRight size={16}/></Link>
           </div>
           <div className="pricing-art">
@@ -103,15 +107,15 @@ export default function HomePage() {
             <div className="pricing-glass-shape pricing-shape-two"/>
             <div className="pricing-growth-arrow"><ArrowUpRight size={150} strokeWidth={1.1}/></div>
             <div className="reference-price-card">
-              <div className="reference-price-kicker"><i/> LIMITED-TIME OFFER</div>
-              <div className="reference-price"><span>/month</span><strong>€299</strong></div>
-              <p>Start with one smart automation and see the difference.</p>
+              <div className="reference-price-kicker"><i/> STARTER PLAN</div>
+              <div className="reference-price"><strong>From {SITE.priceCurrency}{SITE.priceAmount}</strong><span>/month</span></div>
+              <p>Start with one useful automation. Final scope agreed before work begins.</p>
               <div className="reference-price-benefits">
                 <span><Check size={17}/> Automate routine tasks</span>
                 <span><Check size={17}/> Save hours every week</span>
                 <span><Check size={17}/> Scale your business faster</span>
               </div>
-              <a href={`mailto:${SITE.email}`} className="reference-price-button">Start Now <ArrowRight size={16}/></a>
+              <a href="#contact" className="reference-price-button">Discuss your workflow <ArrowRight size={16}/></a>
               <small>No hidden fees. Cancel anytime.</small>
             </div>
           </div>
@@ -125,7 +129,7 @@ export default function HomePage() {
             <div className="reference-kicker">BUILT FOR YOUR BUSINESS <span /></div>
             <h2>From first hello<br /><em>to handled.</em></h2>
             <p>Imagine a customer reaching out after hours, instead of waiting until tomorrow. We help you respond, book, follow up and close more business — automatically.</p>
-            <Link href="/solutions" className="reference-outline-button">Explore Our Features <ArrowRight size={16}/></Link>
+            <Link href="#approach" className="reference-outline-button">How We Work <ArrowRight size={16}/></Link>
           </div>
           <div className="feature-panel-card">
             <div className="feature-panel-head"><span><i/> AUTOMATION FEATURES</span><button type="button" onClick={() => setExpandedFeatures(expandedFeatures.length === 3 ? [] : [0,1,2])}>{expandedFeatures.length === 3 ? "COLLAPSE ALL" : "EXPAND ALL"}</button></div>
@@ -154,7 +158,7 @@ export default function HomePage() {
         <div className="section-shell local-intro-inner">
           <Reveal><div className="section-kicker">WHY THIS MATTERS</div></Reveal>
           <Reveal delay={0.08}><p className="intro-statement">A busy business needs fewer loose ends. <span>Fewer messages left waiting. Fewer booking details copied by hand. Fewer promising enquiries lost in a crowded inbox.</span></p></Reveal>
-          <Reveal delay={0.16}><div className="intro-foot"><span className="intro-mark">X.</span><p>We bring practical AI into the background — so the customer experience stays personal and the busywork gets lighter.</p></div></Reveal>
+          <Reveal delay={0.16}><div className="intro-foot"><span className="intro-mark"><LogoMark size="sm" dark /></span><p>We bring practical AI into the background — so the customer experience stays personal and the busywork gets lighter.</p></div></Reveal>
         </div>
       </section>
 
@@ -173,7 +177,7 @@ export default function HomePage() {
                     <div className="service-card-top"><span>{service.number} / 06</span><span className="service-arrow"><ArrowUpRight size={17} /></span></div>
                     <div className="service-icon"><Icon size={22} strokeWidth={1.5} /></div>
                     <h3>{service.title}</h3>
-                    <div className="service-plain-label">IN PLAIN ENGLISH</div>
+                    
                     <p>{service.plain}</p>
                     <div className="service-tags">{service.outcomes.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div>
                   </Link>
@@ -235,6 +239,14 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="contact-section section-pad" id="contact-form">
+        <div className="section-shell contact-section-grid">
+          <div><div className="section-kicker">LET'S MAKE WORK EASIER</div><h2>Start with one<br/><span className="text-muted">repetitive task.</span></h2><p>Tell us what keeps taking time away from customers. We’ll review the workflow and come back with a practical next step.</p></div>
+          <ContactForm />
+        </div>
+      </section>
+      <section className="section-shell"><TestimonialPlaceholder /></section>
 
     </>
   );
