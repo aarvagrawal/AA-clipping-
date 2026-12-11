@@ -17,7 +17,6 @@ import TestimonialPlaceholder from "@/components/TestimonialPlaceholder";
 
 const serviceIcons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
 const sectorIcons = [Coffee, Scissors, Wrench, Store, Dumbbell, ShieldCheck];
-const whatsappHref = whatsappReady ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}` : undefined;
 const bookingHref = SITE.bookingUrl.startsWith("https://") ? SITE.bookingUrl : "#contact-form";
 
 function FlowCard() {
