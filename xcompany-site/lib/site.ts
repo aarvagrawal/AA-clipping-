@@ -1,9 +1,9 @@
 export const SITE = {
-  name: "XCompany",
+  name: "Calder Automition",
   email: "hello@xcompany.example", // Temporary placeholder — replace before public launch.
   slogan: "Less busywork. More business.",
   description:
-    "Practical AI automation for independent businesses across the UK. From WhatsApp receptionists to customer follow-ups, XCompany builds systems that keep work moving.",
+    "Practical AI automation for independent businesses across the UK. From WhatsApp receptionists to customer follow-ups, Calder Automition builds systems that keep work moving.",
 };
 
 export const services = [
