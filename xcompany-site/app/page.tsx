@@ -65,26 +65,28 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero hero-reference">
+      <section className="hero hero-reference hero-exact">
         <div className="hero-grid" />
         <div className="hero-glow hero-glow-one" />
-        <div className="hero-content">
-          <motion.div className="hero-copy" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.75, 0.25, 1] }}>
-            <div className="eyebrow eyebrow-pill"><span className="status-pip" /> AI AUTOMATION FOR UK BUSINESSES</div>
-            <h1>Let your<br /><span className="headline-green">business</span><br />run smarter.</h1>
-            <p className="hero-subtitle">Automate your workflows, capture more customers and grow faster with AI — no extra staff, no hassle.</p>
+        <div className="hero-content hero-exact-content">
+          <motion.div className="hero-copy hero-exact-copy" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.75, 0.25, 1] }}>
+            <div className="hero-exact-kicker">A SIMPLE CONVERSATION STARTS HERE</div>
+            <h1>What keeps taking<br /><span className="headline-green">you away from</span><br /><span className="headline-green">customers?</span></h1>
+            <p className="hero-subtitle">Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
             <div className="hero-actions">
-              <Link href="/solutions" className="button-primary">Explore Our Solutions <ArrowRight size={18} /></Link>
-            </div>
-            <div className="hero-stats">
-              <div className="hero-stat"><span className="hero-stat-icon"><ArrowUpRight size={23} /></span><span><b>200+</b><small>Businesses Helped</small></span></div>
-              <div className="hero-stat"><span className="hero-stat-icon"><Zap size={23} fill="currentColor" /></span><span><b>3x</b><small>More Efficiency</small></span></div>
-              <div className="hero-stat"><span className="hero-stat-icon"><Sparkles size={23} fill="currentColor" /></span><span><b>Trusted</b><small>Across the UK</small></span></div>
+              <ContactLink className="button-primary" label="Send us an email" />
+              <ArrowRight size={18} className="hero-email-arrow" />
             </div>
           </motion.div>
-          <motion.div className="hero-visual hero-visual-reference" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
+          <motion.div className="hero-visual hero-visual-reference hero-exact-visual" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
             <AutomationScene />
           </motion.div>
+        </div>
+        <div className="hero-exact-stats">
+          <div className="hero-exact-brand"><span className="hero-exact-brand-mark">X</span><b>XCOMPANY.</b></div>
+          <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><ArrowUpRight size={24}/></span><span><b>200+</b><small>Businesses Helped</small></span></div>
+          <div className="hero-exact-stat"><span className="hero-exact-stat-icon"><Zap size={24} fill="currentColor"/></span><span><b>3x</b><small>More Efficiency</small></span></div>
+          <div className="hero-exact-stat hero-exact-trust"><span className="hero-exact-stat-icon"><ShieldCheck size={25} fill="currentColor"/></span><span><b>Trusted Across the UK</b></span></div>
         </div>
       </section>
 
