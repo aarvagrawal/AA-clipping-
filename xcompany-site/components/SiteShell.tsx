@@ -25,7 +25,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <header className={pathname === "/" ? "site-header site-header-home" : "site-header"}>
         <div className="nav-wrap">
           <Link href="/" className="brand" aria-label="Calder Automition home" onClick={() => setOpen(false)}>
-            <span className="brand-mark"><b>C</b></span>
+            <span className="brand-mark"><img className="brand-logo-image" src="/ca-logo.svg" alt="" /></span>
             <span className="brand-name">CALDER AUTOMITION<span className="brand-period">.</span></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -56,7 +56,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="footer-main">
           <div className="footer-brand-block">
             <Link href="/" className="brand footer-brand">
-              <span className="brand-mark"><span /></span>
+              <span className="brand-mark"><img className="brand-logo-image" src="/ca-logo.svg" alt="" /></span>
               <span className="brand-name">CALDER AUTOMITION<span className="brand-period">.</span></span>
             </Link>
             <p>Less busywork. More business.<br />Practical AI systems for the people<br />who keep local business moving.</p>
