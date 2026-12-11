@@ -1,11 +1,13 @@
-"use client";
-
 import type { Metadata } from "next";
-import { useState } from "react";
-import { ArrowDown, ArrowUpRight, MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles, Check, UserRound, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles, UserRound, ChevronDown } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { ContactLink } from "@/components/ContactLink";
 import { services } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Practical automation for local businesses",
+  description: "Explore XCompany's WhatsApp AI reception, customer support, booking flows, lead follow-ups and custom business automation.",
+};
 
 const icons = [MessageCircle, Headphones, CalendarCheck, Zap, Network, Sparkles];
 
@@ -43,8 +45,6 @@ const detail = [
 ];
 
 export default function SolutionsPage() {
-  const [expanded, setExpanded] = useState<number | null>(null);
-
   return (
     <>
       <section className="subpage-hero">
@@ -62,17 +62,10 @@ export default function SolutionsPage() {
         <div className="section-shell">
           {services.map((service, index) => {
             const Icon = icons[index];
-            const isOpen = expanded === index;
             return (
               <Reveal key={service.number}>
-                <article className={isOpen ? "solution-detail-card expanded" : "solution-detail-card"}>
-                  <button
-                    type="button"
-                    className="solution-detail-toggle"
-                    aria-expanded={isOpen}
-                    aria-controls={`solution-detail-${service.number}`}
-                    onClick={() => setExpanded(isOpen ? null : index)}
-                  >
+                <details className="solution-detail-card">
+                  <summary className="solution-detail-toggle">
                     <span className="solution-detail-index">{service.number}<span> / 06</span></span>
                     <span className="solution-detail-icon"><Icon size={23} /></span>
                     <span className="solution-detail-main">
@@ -80,29 +73,27 @@ export default function SolutionsPage() {
                       <span className="solution-short">{service.short}</span>
                       <span className="solution-summary">{service.description}</span>
                       <span className="solution-tags">{service.outcomes.map(tag => <span key={tag}>{tag}</span>)}</span>
-                      <span className="solution-open-hint">{isOpen ? "CLOSE DETAILS" : "CLICK TO SEE HOW IT WORKS"} <ChevronDown size={14} /></span>
+                      <span className="solution-open-hint"><span className="hint-closed">CLICK TO SEE HOW IT WORKS</span><span className="hint-open">CLOSE DETAILS</span> <ChevronDown size={14} /></span>
                     </span>
                     <span className="solution-enquire-icon" aria-hidden="true"><ArrowDown size={18} /></span>
-                  </button>
-                  {isOpen && (
-                    <div className="solution-expanded" id={`solution-detail-${service.number}`}>
-                      <div className="solution-expanded-intro">
-                        <span className="solution-expanded-label">WHAT THIS DOES IN PRACTICE</span>
-                        <p>{service.plain}</p>
-                        <div className="solution-example"><span>REAL-WORLD EXAMPLE</span><p>{service.example}</p></div>
-                      </div>
-                      <div className="solution-expanded-steps">
-                        <span className="solution-expanded-label">HOW IT WORKS</span>
-                        <ol>{detail[index].steps.map((step, stepIndex) => <li key={stepIndex}><span>{String(stepIndex + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
-                      </div>
-                      <div className="solution-expanded-footer">
-                        <div><span className="solution-expanded-label">A GOOD FIT FOR</span><p>{detail[index].bestFor}</p></div>
-                        <div><span className="solution-expanded-label"><UserRound size={13} /> WHERE YOUR TEAM STAYS INVOLVED</span><p>{detail[index].human}</p></div>
-                        <ContactLink className="button-primary solution-expanded-cta" label="Ask about this automation" />
-                      </div>
+                  </summary>
+                  <div className="solution-expanded">
+                    <div className="solution-expanded-intro">
+                      <span className="solution-expanded-label">WHAT THIS DOES IN PRACTICE</span>
+                      <p>{service.plain}</p>
+                      <div className="solution-example"><span>REAL-WORLD EXAMPLE</span><p>{service.example}</p></div>
                     </div>
-                  )}
-                </article>
+                    <div className="solution-expanded-steps">
+                      <span className="solution-expanded-label">HOW IT WORKS</span>
+                      <ol>{detail[index].steps.map((step, stepIndex) => <li key={stepIndex}><span>{String(stepIndex + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
+                    </div>
+                    <div className="solution-expanded-footer">
+                      <div><span className="solution-expanded-label">A GOOD FIT FOR</span><p>{detail[index].bestFor}</p></div>
+                      <div><span className="solution-expanded-label"><UserRound size={13} /> WHERE YOUR TEAM STAYS INVOLVED</span><p>{detail[index].human}</p></div>
+                      <ContactLink className="button-primary solution-expanded-cta" label="Ask about this automation" />
+                    </div>
+                  </div>
+                </details>
               </Reveal>
             );
           })}
