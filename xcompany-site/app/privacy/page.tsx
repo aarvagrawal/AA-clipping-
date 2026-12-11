@@ -7,11 +7,11 @@ export default function PrivacyPage() {
   return (
     <section className="legal-page">
       <div className="section-shell legal-shell">
-        <div className="section-kicker">XCOMPANY / LEGAL</div>
+        <div className="section-kicker">CALDER AUTOMITION / LEGAL</div>
         <h1>Privacy <span className="text-muted">policy.</span></h1>
         <p className="legal-updated">Last updated: 11 December 2026</p>
         <div className="legal-content">
-          <p>This draft explains how XCompany may handle information when you visit this website or contact us by email. The final business identity and contact details will be added before the site is launched publicly.</p>
+          <p>This draft explains how Calder Automition may handle information when you visit this website or contact us by email. The final business identity and contact details will be added before the site is launched publicly.</p>
           <h2>1. Information you provide</h2>
           <p>This website does not currently include an enquiry form, account registration or online checkout. If you choose to email us, we will receive the information in your message, including your email address and anything else you choose to share.</p>
           <h2>2. Website and technical information</h2>
