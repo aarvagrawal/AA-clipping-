@@ -5,7 +5,7 @@ import { ContactLink } from "@/components/ContactLink";
 import { services, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "AI automation solutions for local businesses",
+  title: "Practical automation for local businesses",
   description: "Explore XCompany's WhatsApp AI reception, customer support, booking flows, lead follow-ups and custom business automation.",
 };
 

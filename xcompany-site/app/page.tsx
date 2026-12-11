@@ -73,7 +73,7 @@ export default function HomePage() {
           <motion.div className="hero-copy" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.75, 0.25, 1] }}>
             <div className="eyebrow"><span className="eyebrow-line" /> PRACTICAL AUTOMATION FOR UK BUSINESSES <span className="eyebrow-tag">UK</span></div>
             <h1>Let your business<br /><span className="headline-muted">run lighter.</span></h1>
-            <p className="hero-subtitle">The right conversations. The follow-ups. The everyday admin. We build AI systems that keep the work moving — while you focus on the people in front of you.</p>
+            <p className="hero-subtitle">We set up WhatsApp replies, booking requests and enquiry follow-ups — so customers get a clear next step and your team spends less time repeating the same admin.</p>
             <div className="hero-actions">
               <Link href="/solutions" className="button-primary">Explore what we build <ArrowUpRight size={17} /></Link>
               <a href={`mailto:${SITE.email}`} className="button-text">Talk to us by email <ArrowRight size={16} /></a>
@@ -97,7 +97,7 @@ export default function HomePage() {
       <section className="local-intro" id="approach">
         <div className="section-shell local-intro-inner">
           <Reveal><div className="section-kicker">WHY THIS MATTERS</div></Reveal>
-          <Reveal delay={0.08}><p className="intro-statement">You built a business to serve people. <span>Not to spend every day answering the same messages, chasing details and moving information between apps.</span></p></Reveal>
+          <Reveal delay={0.08}><p className="intro-statement">A busy business needs fewer loose ends. <span>Fewer messages left waiting. Fewer booking details copied by hand. Fewer promising enquiries lost in a crowded inbox.</span></p></Reveal>
           <Reveal delay={0.16}><div className="intro-foot"><span className="intro-mark">X.</span><p>We bring practical AI into the background — so the customer experience stays personal and the busywork gets lighter.</p></div></Reveal>
         </div>
       </section>
@@ -106,7 +106,7 @@ export default function HomePage() {
         <div className="section-shell">
           <div className="section-heading-row">
             <Reveal><div><div className="section-kicker">WHAT WE TAKE OFF YOUR PLATE</div><h2>Small tasks.<br /><span className="text-muted">A calmer working day.</span></h2></div></Reveal>
-            <Reveal delay={0.1}><p className="section-heading-note">Useful systems for the moments that keep a local business moving — from the first message to the final follow-up.</p></Reveal>
+            <Reveal delay={0.1}><p className="section-heading-note">Practical help with the jobs that keep coming back: answering common questions, collecting booking details and making sure enquiries reach the right person.</p></Reveal>
           </div>
           <div className="service-grid">
             {services.map((service, index) => {
@@ -194,7 +194,7 @@ export default function HomePage() {
             <div className="investment-card">
               <span className="investment-label">PURPOSE-BUILT AUTOMATION</span>
               <div className="investment-price"><span>From</span><strong>€299</strong></div>
-              <p>Start with one useful system. We scope the workflow around what your business actually needs before anything is built.</p>
+              <p>Start with one task that keeps interrupting the day. We agree what it should handle, what it should leave to a person and which tools it needs to connect to.</p>
               <div className="investment-includes">
                 <span><Check size={14} /> Focused on a real business task</span>
                 <span><Check size={14} /> Designed around your process</span>
@@ -226,7 +226,7 @@ export default function HomePage() {
           <Reveal>
             <div className="section-kicker">A SIMPLE CONVERSATION STARTS HERE</div>
             <h2>What keeps taking<br /><span className="text-lime">you away from customers?</span></h2>
-            <p>Tell us what takes too much time. We’ll help you see where a well-built AI system could make the difference.</p>
+            <p>Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
             <ContactLink className="button-primary closing-button" label="Send us an email" />
           </Reveal>
           <div className="closing-note-card" aria-label="Example of a simple enquiry workflow">
