@@ -69,8 +69,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="footer-column">
             <span className="footer-label">SAY HELLO</span>
-            <span className="footer-email">Email address to be added</span>
-            <span className="footer-note">Contact details will be published before launch.</span>
+            <a className="footer-email" href="mailto:contactcalderautomation@gmail.com">contactcalderautomation@gmail.com</a>
+            <span className="footer-note">Send us a note about your business.</span>
           </div>
         </div>
         <div className="footer-bottom">
