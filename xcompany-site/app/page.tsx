@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown,
   Clock3, Coffee, Headphones, MessageCircle, Network, Scissors, ShieldCheck,
-  Sparkles, Store, Wrench, Dumbbell, Zap,
+  Sparkles, Store, Wrench, Dumbbell, Zap, Users,
 } from "lucide-react";
 import AutomationScene from "@/components/AutomationScene";
 import Reveal from "@/components/Reveal";
@@ -61,6 +61,7 @@ function FAQItem({ question, answer, open, onClick }: { question: string; answer
 
 export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [expandedFeatures, setExpandedFeatures] = useState(false);
   const reduce = useReducedMotion();
 
   return (
@@ -124,25 +125,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="workflow-section section-pad">
-        <div className="workflow-grid-bg" />
-        <div className="section-shell workflow-layout">
-          <div className="workflow-copy">
-            <Reveal>
-              <div className="section-kicker">A CUSTOMER ENQUIRY — STEP BY STEP</div>
-              <h2>From first hello<br />to <span className="text-lime">handled.</span></h2>
-              <p>Imagine a customer messaging after hours. Instead of waiting until tomorrow, the right workflow can acknowledge them, share approved information and leave your team a clear next step.</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="workflow-benefits">
-                <div><Check size={15} /> Respond consistently</div>
-                <div><Check size={15} /> Keep useful details together</div>
-                <div><Check size={15} /> Escalate when a person is needed</div>
-              </div>
-            </Reveal>
-            <Reveal delay={0.15}><Link href="/solutions" className="button-outline">Explore the systems <ArrowUpRight size={16} /></Link></Reveal>
+      <section className="reference-panel reference-features" id="features">
+        <div className="reference-panel-inner reference-two-column">
+          <div className="reference-panel-copy">
+            <div className="reference-kicker">BUILT FOR YOUR BUSINESS <span /></div>
+            <h2>From first hello<br /><em>to handled.</em></h2>
+            <p>Imagine a customer reaching out after hours, instead of waiting until tomorrow. We help you respond, book, follow up and close more business — automatically.</p>
+            <Link href="/solutions" className="reference-outline-button">Explore Our Features <ArrowRight size={16}/></Link>
           </div>
-          <Reveal delay={0.1} className="workflow-visual-wrap"><FlowCard /></Reveal>
+          <div className="feature-panel-card">
+            <div className="feature-panel-head"><span><i/> AUTOMATION FEATURES</span><button type="button" onClick={() => setExpandedFeatures(!expandedFeatures)}>{expandedFeatures ? "COLLAPSE ALL" : "EXPAND ALL"}</button></div>
+            <div className="feature-panel-list">
+              {[
+                {title:"Customer support automation",desc:"Instantly answer FAQs and handle common queries",detail:"Answers routine questions using information your business approves. Anything unusual or sensitive can be passed to a person.",Icon:MessageCircle},
+                {title:"Lead management",desc:"Capture and nurture leads automatically",detail:"Collects new enquiry details, keeps them organised and prompts the right follow-up so promising customers are not forgotten.",Icon:Users},
+                {title:"Appointment booking",desc:"Let customers book meetings 24/7",detail:"Collects service and preferred-time details, checks your booking rules and sends the request to your team or connected calendar.",Icon:CalendarCheck},
+              ].map(({title,desc,detail,Icon},index)=>(
+                <div className={expandedFeatures ? "feature-panel-row is-open" : "feature-panel-row"} key={title}>
+                  <button type="button" className="feature-panel-trigger" aria-expanded={expandedFeatures} onClick={() => setExpandedFeatures(!expandedFeatures)}>
+                    <span className={`feature-panel-icon feature-icon-${index}`}><Icon size={21}/></span>
+                    <span className="feature-panel-text"><b>{title}</b><small>{desc}</small></span>
+                    <span className="feature-panel-plus">{expandedFeatures ? "−" : "+"}</span>
+                  </button>
+                  {expandedFeatures && <p className="feature-panel-detail">{detail}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -181,24 +190,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="investment-section">
-        <div className="investment-glow" />
-        <div className="section-shell investment-layout">
-          <Reveal><div className="section-kicker">A PRACTICAL PLACE TO START</div><h2>Make room for<br /><span className="text-lime">better work.</span></h2></Reveal>
-          <Reveal delay={0.12}>
-            <div className="investment-card">
-              <span className="investment-label">PURPOSE-BUILT AUTOMATION</span>
-              <div className="investment-price"><span>From</span><strong>€299</strong></div>
-              <p>Start with one task that keeps interrupting the day. We agree what it should handle, what it should leave to a person and which tools it needs to connect to.</p>
-              <div className="investment-includes">
-                <span><Check size={14} /> Focused on a real business task</span>
-                <span><Check size={14} /> Designed around your process</span>
-                <span><Check size={14} /> Clear human handovers</span>
+      <section className="reference-panel reference-pricing" id="pricing">
+        <div className="reference-panel-inner reference-two-column">
+          <div className="reference-panel-copy">
+            <div className="reference-kicker">A SMARTER WAY TO WORK <span /></div>
+            <h2>Make room for<br /><em>better work.</em></h2>
+            <p>Automate the busy work, focus on what matters, and let XCompany handle the rest.</p>
+            <Link href="/solutions" className="reference-outline-button">Explore Our Solutions <ArrowRight size={16}/></Link>
+          </div>
+          <div className="pricing-art">
+            <div className="pricing-glass-shape pricing-shape-one"/>
+            <div className="pricing-glass-shape pricing-shape-two"/>
+            <div className="pricing-growth-arrow"><ArrowUpRight size={150} strokeWidth={1.1}/></div>
+            <div className="reference-price-card">
+              <div className="reference-price-kicker"><i/> LIMITED-TIME OFFER</div>
+              <div className="reference-price"><span>/month</span><strong>€299</strong></div>
+              <p>Start with one smart automation and see the difference.</p>
+              <div className="reference-price-benefits">
+                <span><Check size={17}/> Automate routine tasks</span>
+                <span><Check size={17}/> Save hours every week</span>
+                <span><Check size={17}/> Scale your business faster</span>
               </div>
-              <a href={`mailto:${SITE.email}`} className="button-primary investment-button">Email to get started <ArrowUpRight size={16} /></a>
-              <small>Final scope is agreed before implementation.</small>
+              <a href={`mailto:${SITE.email}`} className="reference-price-button">Start Now <ArrowRight size={16}/></a>
+              <small>No hidden fees. Cancel anytime.</small>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -215,21 +231,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="closing-section">
-        <div className="closing-aura" />
-        <div className="section-shell closing-inner">
-          <Reveal>
-            <div className="section-kicker">A SIMPLE CONVERSATION STARTS HERE</div>
-            <h2>What keeps taking<br /><span className="text-lime">you away from customers?</span></h2>
+      <section className="reference-panel reference-contact" id="contact-panel">
+        <div className="reference-contact-main">
+          <div className="reference-contact-copy">
+            <div className="reference-kicker">A SIMPLE CONVERSATION STARTS HERE <span /></div>
+            <h2>What keeps taking<br /><em>you away from</em><br /><em>customers?</em></h2>
             <p>Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
-            <ContactLink className="button-primary closing-button" label="Send us an email" />
-          </Reveal>
-          <div className="closing-note-card" aria-label="Example of a simple enquiry workflow">
-            <div className="closing-note-head"><span>WHAT HAPPENS NEXT</span><span>EXAMPLE</span></div>
-            <div className="closing-note-row"><span className="closing-note-number">01</span><span><b>Customer gets in touch</b><small>A message or website enquiry arrives</small></span><Check size={15} /></div>
-            <div className="closing-note-row"><span className="closing-note-number">02</span><span><b>Details are organised</b><small>The right information is saved</small></span><Check size={15} /></div>
-            <div className="closing-note-row"><span className="closing-note-number">03</span><span><b>Your team is kept informed</b><small>A person takes over when needed</small></span><ArrowUpRight size={15} /></div>
+            <ContactLink className="reference-email-button" label="Send us an email" />
           </div>
+          <div className="reference-contact-visual">
+            <AutomationScene />
+          </div>
+        </div>
+        <div className="reference-stats">
+          <div className="reference-stat-brand"><span className="reference-brand-icon">▰</span><b>XCOMPANY.</b></div>
+          <div className="reference-stat"><Users size={27} fill="currentColor"/><span><b>200+</b><small>Businesses Helped</small></span></div>
+          <div className="reference-stat"><Zap size={27} fill="currentColor"/><span><b>3x</b><small>More Efficiency</small></span></div>
+          <div className="reference-stat reference-stat-trust"><ShieldCheck size={27} fill="currentColor"/><span><b>Trusted Across the UK</b></span></div>
         </div>
       </section>
     </>
