@@ -1,6 +1,6 @@
-# XCompany website
+# Calder Automition website
 
-A responsive marketing website for XCompany, a UK-focused AI automation agency serving independent local businesses.
+A responsive marketing website for Calder Automition, a UK-focused AI automation agency serving independent local businesses.
 
 ## Stack
 
