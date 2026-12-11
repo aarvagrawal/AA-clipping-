@@ -1,4 +1,4 @@
-# Calder Automition design quality gates
+# Calder Automation design quality gates
 
 Apply all three checks to every page, component and visual change.
 
