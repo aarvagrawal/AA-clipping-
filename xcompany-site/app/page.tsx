@@ -112,11 +112,11 @@ export default function HomePage() {
               <p>Start with one useful automation. Final scope agreed before work begins.</p>
               <div className="reference-price-benefits">
                 <span><Check size={17}/> Automate routine tasks</span>
-                <span><Check size={17}/> Save hours every week</span>
-                <span><Check size={17}/> Scale your business faster</span>
+                <span><Check size={17}/> Keep enquiries organised</span>
+                <span><Check size={17}/> Your team stays in control</span>
               </div>
               <a href="#contact-form" className="reference-price-button">Discuss your workflow <ArrowRight size={16}/></a>
-              <small>No hidden fees. Cancel anytime.</small>
+              <small>Final scope and terms agreed before work begins.</small>
             </div>
           </div>
         </div>
