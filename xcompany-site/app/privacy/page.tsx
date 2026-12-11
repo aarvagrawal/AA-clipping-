@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <h2>7. Changes to this policy</h2>
           <p>We may update this policy when the website or the way it operates changes. The latest version will appear on this page.</p>
           <h2>8. Contact</h2>
-          <p>For privacy questions, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. This is a temporary placeholder address and must be replaced before public launch.</p>
+          <p>Business contact details will be added here before the website launches publicly.</p>
           <p className="legal-note">This is a draft for the current brochure-site concept, not legal advice. It must be checked against the final business identity, hosting configuration, analytics, cookies and actual data practices before publication.</p>
         </div>
       </div>
