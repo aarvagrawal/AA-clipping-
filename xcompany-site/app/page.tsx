@@ -78,7 +78,7 @@ export default function HomePage() {
             <h1>What keeps taking<br /><span className="headline-green">you away from</span><br /><span className="headline-green">customers?</span></h1>
             <p className="hero-subtitle">Tell us about one repetitive job in your business. We’ll map what could be handled automatically and where a person should stay involved.</p>
             <div className="hero-actions">
-              <a className="button-primary" href="#contact">Book a free 15-min call <ArrowUpRight size={16}/></a><a className="button-secondary" href="#contact">Chat on WhatsApp <MessageCircle size={16}/></a>
+              <a className="button-primary" href="#contact-form">Book a free 15-min call <ArrowUpRight size={16}/></a><a className="button-secondary" href="#contact-form">Chat on WhatsApp <MessageCircle size={16}/></a>
             </div>
           </motion.div>
           <motion.div className="hero-visual hero-visual-reference hero-exact-visual" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .12 }}>
@@ -115,7 +115,7 @@ export default function HomePage() {
                 <span><Check size={17}/> Save hours every week</span>
                 <span><Check size={17}/> Scale your business faster</span>
               </div>
-              <a href="#contact" className="reference-price-button">Discuss your workflow <ArrowRight size={16}/></a>
+              <a href="#contact-form" className="reference-price-button">Discuss your workflow <ArrowRight size={16}/></a>
               <small>No hidden fees. Cancel anytime.</small>
             </div>
           </div>
