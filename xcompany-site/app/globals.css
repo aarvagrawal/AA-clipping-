@@ -1157,3 +1157,8 @@ a[aria-disabled="true"], button:disabled { opacity: .5; pointer-events: none; cu
  .hero-exact-hub .hub-node {width:32%;min-height:53px;}
  .hero-exact-hub .hub-node-copy b {font-size:8px;}
 }
+
+/* Metallic 3D X mark refinement */
+.hero-exact-hub .hub-cube {border:0;border-radius:0;background:transparent;box-shadow:none;transform:perspective(800px) rotateX(5deg) rotateY(-7deg);backdrop-filter:none;}
+.hero-exact-hub .hub-cube::before {inset:0;border:0;border-radius:0;background:none;transform:none;}
+.hero-exact-hub .hub-cube span {font-size:clamp(150px,19vw,260px);font-weight:800;letter-spacing:-.13em;line-height:1;background:linear-gradient(118deg,#f4ffe9 2%,#a5c99b 19%,#e9f5dc 33%,#557b59 48%,#e5f6d8 62%,#779d70 77%,#f1ffe6 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 7px 2px #1b3922) drop-shadow(0 0 20px rgba(171,255,165,.85));transform:scaleX(1.08);}
