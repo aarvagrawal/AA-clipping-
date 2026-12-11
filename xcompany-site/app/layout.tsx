@@ -4,18 +4,20 @@ import SiteShell from "@/components/SiteShell";
 import { SITE } from "@/lib/site";
 
 const isPreview = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV !== "production";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   title: { default: "Calder Automation | Practical AI for UK local businesses", template: "%s | Calder Automation" },
   description: SITE.description,
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://calderautomation.co.uk"),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   openGraph: {
     title: "Calder Automation | Less busywork. More business.",
     description: SITE.description,
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Calder Automation" }],
+    images: [{ url: "/ca-logo.svg", alt: "Calder Automation CA monogram" }],
   },
   icons: { icon: "/icon.svg", apple: "/apple-icon.svg" },
+  // Keep previews out of search; production is indexable once the real business details are configured.
   robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
 };
 
