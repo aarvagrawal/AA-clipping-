@@ -1,47 +1,36 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { Check, Clock3, MessageCircle, MoreHorizontal, Paperclip, Send } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CalendarDays, Headphones, Mail, MessageCircle, TrendingUp } from "lucide-react";
+
+const nodes = [
+  { className: "node-whatsapp", title: "WhatsApp", subtitle: "Receptionist", note: "Never miss a lead again", Icon: MessageCircle },
+  { className: "node-bookings", title: "Bookings &", subtitle: "Appointments", note: "Let clients book instantly", Icon: CalendarDays },
+  { className: "node-support", title: "AI Customer", subtitle: "Support", note: "Answer queries 24/7", Icon: Headphones },
+  { className: "node-leads", title: "Lead Follow-Ups", subtitle: "", note: "Turn more leads into sales", Icon: TrendingUp },
+  { className: "node-email", title: "Automated", subtitle: "Emails", note: "Keep your customers in the loop", Icon: Mail },
+];
 
 export default function AutomationScene() {
-  const host = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: host, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [16, -16]);
-
   return (
-    <motion.div ref={host} className="automation-scene" style={reduce ? undefined : { y }} aria-label="Example customer inbox showing an enquiry and suggested reply">
-      <div className="inbox-window">
-        <div className="inbox-topbar">
-          <div className="inbox-brand"><span className="inbox-brand-mark">N</span><span><b>North Street Café</b><small>Example workspace</small></span></div>
-          <div className="inbox-top-actions"><span className="inbox-open"><i /> Open</span><MoreHorizontal size={17} /></div>
-        </div>
-        <div className="inbox-content">
-          <aside className="inbox-sidebar">
-            <div className="inbox-side-heading"><span>INBOX</span><span>03</span></div>
-            <div className="inbox-filter active">All messages <b>3</b></div>
-            <div className="inbox-filter">Needs a reply <b>1</b></div>
-            <div className="inbox-filter">Bookings <b>2</b></div>
-            <div className="inbox-list-label">RECENT</div>
-            <div className="inbox-person selected"><span className="inbox-avatar avatar-sage">J</span><span><b>Jamie R.</b><small>Opening times?</small></span><i>09:41</i></div>
-            <div className="inbox-person"><span className="inbox-avatar avatar-sand">A</span><span><b>Alex M.</b><small>Table for two</small></span><i>09:28</i></div>
-            <div className="inbox-person"><span className="inbox-avatar avatar-blue">S</span><span><b>Sam P.</b><small>Menu question</small></span><i>Yesterday</i></div>
-          </aside>
-          <section className="inbox-conversation">
-            <div className="inbox-conversation-head"><span className="inbox-avatar avatar-sage">J</span><span><b>Jamie R.</b><small>WhatsApp enquiry · Today</small></span><span className="inbox-assigned">ASSISTED REPLY</span></div>
-            <div className="inbox-thread">
-              <span className="inbox-date">TODAY · 09:41</span>
-              <div className="message-bubble incoming">Hi! Are you open on Sunday?</div>
-              <div className="reply-note"><span><Check size={12} /> Suggested reply</span><small>Based on the café's saved opening hours</small></div>
-              <div className="message-bubble outgoing">Hi Jamie! Yes — we're open Sunday from 9am to 4pm. Would you like me to share the menu?</div>
-              <div className="inbox-message-meta"><Check size={11} /> Ready to send <span>09:41</span></div>
-            </div>
-            <div className="inbox-compose"><span><Paperclip size={14} /> Reply to Jamie…</span><span className="send-icon"><Send size={14} /></span></div>
-          </section>
-        </div>
-        <div className="inbox-footer"><span><Clock3 size={12} /> Replies use information approved by the business</span><span className="inbox-footer-status"><i /> Human handover available</span></div>
-      </div>
-    </motion.div>
+    <div className="automation-scene automation-hub" aria-label="Three dimensional XCompany automation hub connected to five business automation services">
+      <div className="hub-aura" />
+      <div className="hub-orbit orbit-one" />
+      <div className="hub-orbit orbit-two" />
+      <div className="hub-orbit orbit-three" />
+      <div className="hub-platform platform-base"><span /></div>
+      <div className="hub-platform platform-top"><span /></div>
+      <motion.div className="hub-cube-wrap" animate={reduce ? undefined : { y: [0, -9, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
+        <div className="hub-cube"><span>X</span></div>
+      </motion.div>
+      {nodes.map(({ className, title, subtitle, note, Icon }, i) => (
+        <motion.div key={className} className={`hub-node ${className}`} animate={reduce ? undefined : { y: [0, i % 2 ? -5 : 5, 0] }} transition={{ duration: 4 + i * .35, repeat: Infinity, ease: "easeInOut", delay: i * .18 }}>
+          <span className="hub-node-icon"><Icon size={24} strokeWidth={2.2} /></span>
+          <span className="hub-node-copy"><b>{title}<br />{subtitle}</b><small>{note}</small></span>
+        </motion.div>
+      ))}
+      <div className="hub-floor-glow" />
+    </div>
   );
 }
