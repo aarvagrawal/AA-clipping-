@@ -7,11 +7,11 @@ export default function TermsPage() {
   return (
     <section className="legal-page">
       <div className="section-shell legal-shell">
-        <div className="section-kicker">XCOMPANY / LEGAL</div>
+        <div className="section-kicker">CALDER AUTOMITION / LEGAL</div>
         <h1>Terms of <span className="text-muted">use.</span></h1>
         <p className="legal-updated">Last updated: 11 December 2026</p>
         <div className="legal-content">
-          <p>These draft terms apply to use of the XCompany website. By accessing the site, you agree to use it lawfully and in a way that does not interfere with other visitors or the operation of the website.</p>
+          <p>These draft terms apply to use of the Calder Automition website. By accessing the site, you agree to use it lawfully and in a way that does not interfere with other visitors or the operation of the website.</p>
           <h2>1. Website information</h2>
           <p>The website provides general information about AI automation services and examples of possible business workflows. Content is provided for information only. A website description is not a binding service proposal or a promise that a particular integration will be available for every business.</p>
           <h2>2. Service scope and pricing</h2>
@@ -19,9 +19,9 @@ export default function TermsPage() {
           <h2>3. Acceptable use</h2>
           <p>You must not misuse the site, attempt to gain unauthorised access, introduce malicious code, disrupt its operation or use its content in a way that infringes another person's rights.</p>
           <h2>4. Intellectual property</h2>
-          <p>Unless otherwise stated, the text, visual design, branding and other materials on this site belong to XCompany or are used with permission. You may view and share links to the site, but may not copy or republish substantial parts of its content or design as your own.</p>
+          <p>Unless otherwise stated, the text, visual design, branding and other materials on this site belong to Calder Automition or are used with permission. You may view and share links to the site, but may not copy or republish substantial parts of its content or design as your own.</p>
           <h2>5. Third-party services</h2>
-          <p>Some services discussed on this website may depend on third-party platforms, accounts, APIs or subscriptions. Those services are governed by their own terms and availability. XCompany does not control third-party products or changes they make.</p>
+          <p>Some services discussed on this website may depend on third-party platforms, accounts, APIs or subscriptions. Those services are governed by their own terms and availability. Calder Automition does not control third-party products or changes they make.</p>
           <h2>6. Availability and liability</h2>
           <p>We aim to keep the website accurate and available, but do not guarantee uninterrupted access or that every item of information will always be complete or current. Nothing in these terms excludes or limits liability where doing so would be unlawful, including liability that cannot be excluded under applicable law.</p>
           <h2>7. Changes</h2>
