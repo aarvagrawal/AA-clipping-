@@ -4,6 +4,7 @@ export const SITE = {
   priceAmount: 299,
   email: "TODO_REPLACE_WITH_REAL_EMAIL",
   whatsapp: "TODO_REPLACE_WITH_UK_WHATSAPP_NUMBER",
+  bookingUrl: "TODO_REPLACE_WITH_BOOKING_URL",
   city: "TODO_REPLACE_WITH_CITY",
   slogan: "Less busywork. More business.",
   description:
