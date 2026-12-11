@@ -86,8 +86,7 @@ export default function HomePage() {
           </motion.div>
         </div>
         <div className="hero-exact-stats">
-          <div className="hero-exact-stat hero-exact-stat-logo"><LogoMark size="sm" /></div>
-          <div className="hero-exact-stat"><span><b>6</b><small>Automation systems</small></span></div>
+          <div className="hero-exact-stat"><LogoMark size="sm" /><span><b>6</b><small>Automation systems</small></span></div>
           <div className="hero-exact-stat"><span><b>24/7</b><small>First response</small></span></div>
           <div className="hero-exact-stat"><span><b>You approve</b><small>Every answer</small></span></div>
           <div className="hero-exact-stat hero-exact-trust"><span><b>Built for UK</b><small>Local businesses</small></span></div>
