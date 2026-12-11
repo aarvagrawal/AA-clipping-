@@ -1641,3 +1641,8 @@ p,li{font-size:max(16px,1em)}small,.section-kicker,.hero-exact-kicker,.reference
 @media(max-width:390px){.hero-exact .hero-visual{height:520px;min-height:520px}}
 svg.lucide{stroke-width:1.75}
 .reference-price{display:flex;align-items:baseline;gap:9px}
+
+/* Keep the emblem clear of all five floating automation cards. */
+.hero-exact-hub .hub-cube-wrap{top:23%;width:32%}
+.hero-exact-hub .node-bookings,.hero-exact-hub .node-data{top:52%}
+.hero-exact-hub .node-sales{bottom:5%}
