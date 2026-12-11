@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { ArrowUpRight, Check, Clock3, MessageCircle, MoreHorizontal, Paperclip, Send } from "lucide-react";
+import { Check, Clock3, MessageCircle, MoreHorizontal, Paperclip, Send } from "lucide-react";
 
 export default function AutomationScene() {
   const host = useRef<HTMLDivElement>(null);
@@ -42,9 +42,6 @@ export default function AutomationScene() {
         </div>
         <div className="inbox-footer"><span><Clock3 size={12} /> Replies use information approved by the business</span><span className="inbox-footer-status"><i /> Human handover available</span></div>
       </div>
-      <motion.div className="inbox-side-note" initial={false} animate={reduce ? {} : { y: [0, -4, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-        <span className="inbox-note-icon"><MessageCircle size={15} /></span><span><b>One less message to manage</b><small>A simple example of a first response</small></span><ArrowUpRight size={14} />
-      </motion.div>
     </motion.div>
   );
 }
